@@ -7,12 +7,29 @@ public class PollOption {
     private final UUID id;
     private final String text;
 
+    // Konstruktor për opsion të ri
     public PollOption(String text) {
+
         if (text == null || text.isBlank()) {
             throw new IllegalArgumentException("Option text cannot be empty.");
         }
 
         this.id = UUID.randomUUID();
+        this.text = text.trim();
+    }
+
+    // Konstruktor për rikthimin nga databaza
+    public PollOption(UUID id, String text) {
+
+        if (id == null) {
+            throw new IllegalArgumentException("Option ID cannot be null.");
+        }
+
+        if (text == null || text.isBlank()) {
+            throw new IllegalArgumentException("Option text cannot be empty.");
+        }
+
+        this.id = id;
         this.text = text.trim();
     }
 

@@ -17,6 +17,7 @@ public class Poll {
     private final List<PollOption> options;
     private final List<Vote> votes;
 
+    // Konstruktor për krijimin e sondazhit të ri
     public Poll(
             String question,
             String description,
@@ -49,6 +50,47 @@ public class Poll {
         this.anonymous = anonymous;
         this.options = new ArrayList<>(options);
         this.votes = new ArrayList<>();
+    }
+
+    // Konstruktor për rikthimin e sondazhit nga databaza
+    public Poll(
+            UUID id,
+            String question,
+            String description,
+            LocalDateTime startDate,
+            LocalDateTime endDate,
+            boolean anonymous,
+            List<PollOption> options,
+            List<Vote> votes
+    ) {
+        if (id == null) {
+            throw new IllegalArgumentException("Poll ID cannot be null.");
+        }
+
+        if (question == null || question.isBlank()) {
+            throw new IllegalArgumentException("Poll question cannot be empty.");
+        }
+
+        if (startDate == null || endDate == null) {
+            throw new IllegalArgumentException("Poll dates cannot be null.");
+        }
+
+        if (!endDate.isAfter(startDate)) {
+            throw new IllegalArgumentException("End date must be after start date.");
+        }
+
+        if (options == null || options.size() < 2) {
+            throw new IllegalArgumentException("Poll must have at least two options.");
+        }
+
+        this.id = id;
+        this.question = question.trim();
+        this.description = description;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.anonymous = anonymous;
+        this.options = new ArrayList<>(options);
+        this.votes = new ArrayList<>(votes);
     }
 
     public Vote castVote(UUID optionId, String residentId, LocalDateTime now) {
