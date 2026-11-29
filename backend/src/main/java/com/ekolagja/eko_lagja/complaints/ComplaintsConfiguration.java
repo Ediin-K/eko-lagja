@@ -9,6 +9,7 @@ import com.ekolagja.eko_lagja.complaints.application.port.out.ComplaintCategorie
 import com.ekolagja.eko_lagja.complaints.application.port.out.Complaints;
 import com.ekolagja.eko_lagja.complaints.application.port.out.CurrentUser;
 import com.ekolagja.eko_lagja.complaints.application.port.out.NeighbourhoodDirectory;
+import com.ekolagja.eko_lagja.complaints.application.service.AccessRules;
 import com.ekolagja.eko_lagja.complaints.application.service.ComplaintService;
 
 @Configuration
@@ -20,5 +21,10 @@ class ComplaintsConfiguration {
 	ComplaintService complaintService(Complaints complaints, ComplaintCategories categories,
 			NeighbourhoodDirectory neighbourhoods, CurrentUser currentUser) {
 		return new ComplaintService(complaints, categories, neighbourhoods, currentUser, clock);
+	}
+
+	@Bean
+	AccessRules accessRules() {
+		return new AccessRules();
 	}
 }
