@@ -47,6 +47,19 @@ public class Complaint {
 				ComplaintStatus.RECEIVED, List.of());
 	}
 
+	public static Complaint restore(Long id, String title, String description, String address,
+			Double latitude, Double longitude, Instant submittedAt,
+			Long residentId, Long categoryId, Long neighbourhoodId,
+			ComplaintStatus status, List<StatusChange> statusChanges) {
+		Objects.requireNonNull(id, "id");
+		Objects.requireNonNull(status, "status");
+		Objects.requireNonNull(statusChanges, "statusChanges");
+		requireHistoryLeadsTo(status, statusChanges);
+		return new Complaint(id, title, description, address, latitude, longitude,
+				submittedAt, residentId, categoryId, neighbourhoodId,
+				status, statusChanges);
+	}
+
 	public StatusChange changeStatus(ComplaintStatus newStatus, String note, Instant changedAt) {
 		Objects.requireNonNull(newStatus, "newStatus");
 		if (!status.canChangeTo(newStatus)) {
@@ -115,6 +128,20 @@ public class Complaint {
 			throw new IllegalArgumentException(name + " must not be blank");
 		}
 		return value;
+	}
+
+	private static void requireHistoryLeadsTo(ComplaintStatus status, List<StatusChange> statusChanges) {
+		ComplaintStatus current = ComplaintStatus.RECEIVED;
+		for (StatusChange change : statusChanges) {
+			Objects.requireNonNull(change, "statusChange");
+			if (change.fromStatus() != current) {
+				throw new IllegalArgumentException("status history does not continue from " + current);
+			}
+			current = change.toStatus();
+		}
+		if (current != status) {
+			throw new IllegalArgumentException("status " + status + " does not match the history");
+		}
 	}
 
 	private static void requireValidPin(Double latitude, Double longitude) {

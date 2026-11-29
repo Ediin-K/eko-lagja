@@ -10,6 +10,7 @@ import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -213,6 +214,98 @@ class ComplaintTest {
 		assertThatThrownBy(() -> complaint.getStatusChanges().add(fake))
 				.isInstanceOf(UnsupportedOperationException.class);
 		assertThat(complaint.getStatusChanges()).isEmpty();
+	}
+
+	@Test
+	void restoreKeepsIdStatusAndHistory() {
+		List<StatusChange> history = List.of(
+				new StatusChange(RECEIVED, IN_PROGRESS, SETUP_AT, null),
+				new StatusChange(IN_PROGRESS, RESOLVED, CHANGED_AT, "Pothole filled"));
+
+		Complaint complaint = restore(42L, RESOLVED, history);
+
+		assertThat(complaint.getId()).isEqualTo(42L);
+		assertThat(complaint.getStatus()).isEqualTo(RESOLVED);
+		assertThat(complaint.getStatusChanges()).isEqualTo(history);
+		assertThat(complaint.getTitle()).isEqualTo(TITLE);
+		assertThat(complaint.getDescription()).isEqualTo(DESCRIPTION);
+		assertThat(complaint.getAddress()).isEqualTo(ADDRESS);
+		assertThat(complaint.getLatitude()).isEqualTo(LATITUDE);
+		assertThat(complaint.getLongitude()).isEqualTo(LONGITUDE);
+		assertThat(complaint.getSubmittedAt()).isEqualTo(SUBMITTED_AT);
+		assertThat(complaint.getResidentId()).isEqualTo(RESIDENT_ID);
+		assertThat(complaint.getCategoryId()).isEqualTo(CATEGORY_ID);
+		assertThat(complaint.getNeighbourhoodId()).isEqualTo(NEIGHBOURHOOD_ID);
+	}
+
+	@Test
+	void restoredComplaintFollowsTheSameRules() {
+		Complaint complaint = restore(42L, RESOLVED, List.of(
+				new StatusChange(RECEIVED, IN_PROGRESS, SETUP_AT, null),
+				new StatusChange(IN_PROGRESS, RESOLVED, SETUP_AT, null)));
+
+		assertThatThrownBy(() -> complaint.changeStatus(REJECTED, "Reason", CHANGED_AT))
+				.isInstanceOf(StatusChangeNotAllowedException.class);
+		assertThatThrownBy(() -> complaint.changeStatus(IN_PROGRESS, null, CHANGED_AT))
+				.isInstanceOf(ReopenNoteRequiredException.class);
+
+		complaint.changeStatus(IN_PROGRESS, "Not fixed after all", CHANGED_AT);
+
+		assertThat(complaint.getStatus()).isEqualTo(IN_PROGRESS);
+		assertThat(complaint.getStatusChanges()).hasSize(3);
+	}
+
+	@Test
+	void restoreKeepsItsOwnCopyOfTheHistory() {
+		List<StatusChange> history = new ArrayList<>(List.of(
+				new StatusChange(RECEIVED, IN_PROGRESS, SETUP_AT, null)));
+		Complaint complaint = restore(42L, IN_PROGRESS, history);
+
+		history.add(new StatusChange(IN_PROGRESS, RESOLVED, CHANGED_AT, null));
+
+		assertThat(complaint.getStatusChanges()).hasSize(1);
+	}
+
+	@Test
+	void restoreNeedsIdStatusAndHistory() {
+		assertThatNullPointerException().isThrownBy(() -> restore(null, RECEIVED, List.of()));
+		assertThatNullPointerException().isThrownBy(() -> restore(42L, null, List.of()));
+		assertThatNullPointerException().isThrownBy(() -> restore(42L, RECEIVED, null));
+	}
+
+	@Test
+	void restoreChecksTheSameFieldsAsSubmit() {
+		assertThatIllegalArgumentException().isThrownBy(() -> Complaint.restore(42L,
+				" ", DESCRIPTION, ADDRESS, LATITUDE, LONGITUDE, SUBMITTED_AT,
+				RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, RECEIVED, List.of()));
+		assertThatIllegalArgumentException().isThrownBy(() -> Complaint.restore(42L,
+				TITLE, DESCRIPTION, ADDRESS, LATITUDE, null, SUBMITTED_AT,
+				RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, RECEIVED, List.of()));
+		assertThatNullPointerException().isThrownBy(() -> Complaint.restore(42L,
+				TITLE, DESCRIPTION, ADDRESS, LATITUDE, LONGITUDE, SUBMITTED_AT,
+				null, CATEGORY_ID, NEIGHBOURHOOD_ID, RECEIVED, List.of()));
+	}
+
+	@Test
+	void restoreRefusesStatusThatDoesNotMatchTheHistory() {
+		assertThatIllegalArgumentException().isThrownBy(() -> restore(42L, IN_PROGRESS, List.of()));
+		assertThatIllegalArgumentException().isThrownBy(() -> restore(42L, RESOLVED, List.of(
+				new StatusChange(RECEIVED, IN_PROGRESS, SETUP_AT, null))));
+	}
+
+	@Test
+	void restoreRefusesBrokenHistory() {
+		assertThatIllegalArgumentException().isThrownBy(() -> restore(42L, RESOLVED, List.of(
+				new StatusChange(IN_PROGRESS, RESOLVED, SETUP_AT, null))));
+		assertThatIllegalArgumentException().isThrownBy(() -> restore(42L, RESOLVED, List.of(
+				new StatusChange(RECEIVED, IN_PROGRESS, SETUP_AT, null),
+				new StatusChange(RECEIVED, REJECTED, SETUP_AT, null),
+				new StatusChange(IN_PROGRESS, RESOLVED, CHANGED_AT, null))));
+	}
+
+	private static Complaint restore(Long id, ComplaintStatus status, List<StatusChange> history) {
+		return Complaint.restore(id, TITLE, DESCRIPTION, ADDRESS, LATITUDE, LONGITUDE, SUBMITTED_AT,
+				RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, status, history);
 	}
 
 	private static Complaint newComplaint() {
