@@ -17,9 +17,3 @@ export const noticesApi = {
   create: (data) => request('/notices', { method: 'POST', body: JSON.stringify(data) }),
   remove: (id) => request(`/notices/${id}`, { method: 'DELETE' }),
 }
-
-export const complaintsApi = {
-  list: () => request('/complaints'),
-  create: (data) => request('/complaints', { method: 'POST', body: JSON.stringify(data) }),
-  updateStatus: (id, status) => request(`/complaints/${id}/status?status=${status}`, { method: 'PATCH' }),
-}
