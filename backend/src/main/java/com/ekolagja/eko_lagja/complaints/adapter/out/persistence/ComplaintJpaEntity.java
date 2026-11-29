@@ -16,6 +16,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 
+import com.ekolagja.eko_lagja.complaints.domain.Complaint;
 import com.ekolagja.eko_lagja.complaints.domain.ComplaintStatus;
 
 @Entity
@@ -26,13 +27,13 @@ class ComplaintJpaEntity {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(name = "title", nullable = false, length = 200)
+	@Column(name = "title", nullable = false, length = Complaint.TITLE_MAX_LENGTH)
 	private String title;
 
-	@Column(name = "description", nullable = false, length = 4000)
+	@Column(name = "description", nullable = false, length = Complaint.DESCRIPTION_MAX_LENGTH)
 	private String description;
 
-	@Column(name = "address", nullable = false, length = 255)
+	@Column(name = "address", nullable = false, length = Complaint.ADDRESS_MAX_LENGTH)
 	private String address;
 
 	@Column(name = "latitude")

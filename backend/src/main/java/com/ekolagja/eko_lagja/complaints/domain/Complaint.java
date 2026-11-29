@@ -7,6 +7,10 @@ import java.util.Objects;
 
 public class Complaint {
 
+	public static final int TITLE_MAX_LENGTH = 200;
+	public static final int DESCRIPTION_MAX_LENGTH = 4000;
+	public static final int ADDRESS_MAX_LENGTH = 255;
+
 	private final Long id;
 	private final String title;
 	private final String description;
@@ -25,9 +29,9 @@ public class Complaint {
 			Long residentId, Long categoryId, Long neighbourhoodId,
 			ComplaintStatus status, List<StatusChange> statusChanges) {
 		this.id = id;
-		this.title = requireText(title, "title");
-		this.description = requireText(description, "description");
-		this.address = requireText(address, "address");
+		this.title = requireText(title, "title", TITLE_MAX_LENGTH);
+		this.description = requireText(description, "description", DESCRIPTION_MAX_LENGTH);
+		this.address = requireText(address, "address", ADDRESS_MAX_LENGTH);
 		requireValidPin(latitude, longitude);
 		this.latitude = latitude;
 		this.longitude = longitude;
@@ -123,9 +127,12 @@ public class Complaint {
 		return List.copyOf(statusChanges);
 	}
 
-	private static String requireText(String value, String name) {
+	private static String requireText(String value, String name, int maxLength) {
 		if (value == null || value.isBlank()) {
-			throw new IllegalArgumentException(name + " must not be blank");
+			throw new InvalidComplaintException(name, InvalidComplaintException.Reason.MISSING);
+		}
+		if (value.length() > maxLength) {
+			throw new InvalidComplaintException(name, InvalidComplaintException.Reason.TOO_LONG);
 		}
 		return value;
 	}
@@ -148,11 +155,9 @@ public class Complaint {
 		if (latitude == null && longitude == null) {
 			return;
 		}
-		if (latitude == null || longitude == null) {
-			throw new IllegalArgumentException("latitude and longitude must be given together");
-		}
-		if (!(latitude >= -90 && latitude <= 90) || !(longitude >= -180 && longitude <= 180)) {
-			throw new IllegalArgumentException("latitude or longitude out of range");
+		if (latitude == null || longitude == null
+				|| !(latitude >= -90 && latitude <= 90) || !(longitude >= -180 && longitude <= 180)) {
+			throw new InvalidComplaintException("location", InvalidComplaintException.Reason.INVALID);
 		}
 	}
 }

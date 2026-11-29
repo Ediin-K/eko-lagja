@@ -25,14 +25,14 @@
         <mxCell id="svc" value="ComplaintService&lt;br&gt;(implements the use cases,&lt;br&gt;publishes ComplaintStatusChanged)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#555555;strokeColor=#A0A0A0;fontSize=11;fontColor=#FFFFFF;" parent="1" vertex="1">
           <mxGeometry x="600" y="530" width="220" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="pout" value="port/out&lt;br&gt;Complaints&lt;br&gt;ComplaintCategories&lt;br&gt;CurrentUser&lt;br&gt;ResidentDirectory&lt;br&gt;ResponsibleStaff&lt;br&gt;AttachmentStorage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#555555;strokeColor=#A0A0A0;fontSize=10;fontColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="846" y="345" width="118" height="110" as="geometry" />
+        <mxCell id="pout" value="port/out&lt;br&gt;Complaints&lt;br&gt;ComplaintCategories&lt;br&gt;CurrentUser&lt;br&gt;ResidentDirectory&lt;br&gt;ResponsibleStaff&lt;br&gt;NeighbourhoodDirectory&lt;br&gt;AttachmentStorage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#555555;strokeColor=#A0A0A0;fontSize=10;fontColor=#FFFFFF;" parent="1" vertex="1">
+          <mxGeometry x="840" y="340" width="130" height="120" as="geometry" />
         </mxCell>
         <mxCell id="persist" value="Persistence&lt;br&gt;adapter (JPA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#555555;strokeColor=#A0A0A0;fontSize=11;fontColor=#FFFFFF;" parent="1" vertex="1">
           <mxGeometry x="1035" y="375" width="110" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="resad" value="SharedPartAdapter&lt;br&gt;(current user, residents,&lt;br&gt;responsible staff)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#555555;strokeColor=#A0A0A0;fontSize=11;fontColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="770" y="90" width="170" height="60" as="geometry" />
+        <mxCell id="resad" value="SharedPartAdapter&lt;br&gt;(current user, residents,&lt;br&gt;responsible staff,&lt;br&gt;neighbourhoods)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#555555;strokeColor=#A0A0A0;fontSize=11;fontColor=#FFFFFF;" parent="1" vertex="1">
+          <mxGeometry x="770" y="84" width="170" height="72" as="geometry" />
         </mxCell>
         <mxCell id="notad" value="NoticesAdapter&lt;br&gt;(attachments)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#555555;strokeColor=#A0A0A0;fontSize=11;fontColor=#FFFFFF;" parent="1" vertex="1">
           <mxGeometry x="770" y="650" width="170" height="55" as="geometry" />
