@@ -245,6 +245,37 @@ class AttachmentServiceTest {
 		assertThat(service.openComplaintPhoto(COMPLAINT_ID, photo).content()).isEqualTo(JPEG);
 	}
 
+	@Test
+	void complaintPhotoIdsListOnlyThatComplaintsPhotos() {
+		Long first = attachments.seed(AttachmentOwner.ofComplaint(COMPLAINT_ID), "a.jpg", FileType.JPEG, JPEG, fileStore);
+		Long second = attachments.seed(AttachmentOwner.ofComplaint(COMPLAINT_ID), "b.png", FileType.PNG, PNG, fileStore);
+		attachments.seed(AttachmentOwner.ofComplaint(OTHER_COMPLAINT_ID), "c.jpg", FileType.JPEG, JPEG, fileStore);
+		Long noticeId = notices.seed(TODAY.plusDays(7), null);
+		attachments.seed(AttachmentOwner.ofNotice(noticeId), "plan.pdf", FileType.PDF, PDF, fileStore);
+		currentUser.logInAsResident();
+		complaintAccess.allowView(RESIDENT_ID, COMPLAINT_ID);
+		complaintAccess.allowView(RESIDENT_ID, 404L);
+
+		assertThat(service.complaintPhotoIds(COMPLAINT_ID)).containsExactlyInAnyOrder(first, second);
+		assertThat(service.complaintPhotoIds(404L)).isEmpty();
+	}
+
+	@Test
+	void complaintPhotoIdsNeedTheComplaintsModulesViewPermission() {
+		attachments.seed(AttachmentOwner.ofComplaint(COMPLAINT_ID), "a.jpg", FileType.JPEG, JPEG, fileStore);
+		complaintAccess.allowAddPhoto(RESIDENT_ID, COMPLAINT_ID);
+		complaintAccess.allowView(OFFICIAL_ID, COMPLAINT_ID);
+
+		currentUser.logOut();
+		assertThatThrownBy(() -> service.complaintPhotoIds(COMPLAINT_ID)).isInstanceOf(NotAllowedException.class);
+
+		currentUser.logInAsResident();
+		assertThatThrownBy(() -> service.complaintPhotoIds(COMPLAINT_ID)).isInstanceOf(NotAllowedException.class);
+
+		currentUser.logInAsOfficial();
+		assertThat(service.complaintPhotoIds(COMPLAINT_ID)).hasSize(1);
+	}
+
 	private record Grant(Long userId, Long complaintId) {
 	}
 
