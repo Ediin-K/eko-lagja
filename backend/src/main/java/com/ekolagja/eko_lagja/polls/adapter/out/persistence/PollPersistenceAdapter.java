@@ -1,5 +1,7 @@
 package com.ekolagja.eko_lagja.polls.adapter.out.persistence;
 
+import org.springframework.stereotype.Component;
+
 import com.ekolagja.eko_lagja.polls.application.port.out.Polls;
 import com.ekolagja.eko_lagja.polls.adapter.out.persistence.entity.PollEntity;
 import com.ekolagja.eko_lagja.polls.adapter.out.persistence.entity.PollOptionEntity;
@@ -12,6 +14,7 @@ import com.ekolagja.eko_lagja.polls.domain.Vote;
 import java.util.Optional;
 import java.util.UUID;
 
+@Component
 public class PollPersistenceAdapter implements Polls {
 
     private final PollRepository pollRepository;

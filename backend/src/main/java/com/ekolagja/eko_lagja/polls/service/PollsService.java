@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.stereotype.Service;
+
 import com.ekolagja.eko_lagja.polls.application.port.in.CastVote;
 import com.ekolagja.eko_lagja.polls.application.port.in.CreatePoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.GetPollResults;
@@ -14,6 +16,7 @@ import com.ekolagja.eko_lagja.polls.domain.Poll;
 import com.ekolagja.eko_lagja.polls.domain.PollOption;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
 
+@Service
 public class PollsService implements CreatePoll, CastVote, GetPollResults {
 
     private final Polls polls;
