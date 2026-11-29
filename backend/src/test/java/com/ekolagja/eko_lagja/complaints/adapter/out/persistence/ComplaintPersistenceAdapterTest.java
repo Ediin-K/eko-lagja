@@ -41,6 +41,9 @@ class ComplaintPersistenceAdapterTest {
 	private Complaints complaints;
 
 	@Autowired
+	private ComplaintJpaRepository repository;
+
+	@Autowired
 	private TestEntityManager entityManager;
 
 	@Test
@@ -146,13 +149,11 @@ class ComplaintPersistenceAdapterTest {
 
 	@Test
 	void databaseRefusesTitleLongerThan200Characters() {
-		Complaint tooLong = Complaint.submit("a".repeat(201), DESCRIPTION, ADDRESS, null, null,
-				RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, SUBMITTED_AT);
+		ComplaintJpaEntity tooLong = new ComplaintJpaEntity("a".repeat(201), DESCRIPTION, ADDRESS, null, null,
+				SUBMITTED_AT, RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, RECEIVED);
 
-		assertThatThrownBy(() -> {
-			complaints.save(tooLong);
-			entityManager.flush();
-		}).isInstanceOf(DataIntegrityViolationException.class);
+		assertThatThrownBy(() -> repository.saveAndFlush(tooLong))
+				.isInstanceOf(DataIntegrityViolationException.class);
 	}
 
 	private void clearCache() {

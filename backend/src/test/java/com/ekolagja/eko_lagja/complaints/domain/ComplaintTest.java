@@ -13,9 +13,12 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+
+import com.ekolagja.eko_lagja.complaints.domain.InvalidComplaintException.Reason;
 
 class ComplaintTest {
 
@@ -301,6 +304,55 @@ class ComplaintTest {
 				new StatusChange(RECEIVED, IN_PROGRESS, SETUP_AT, null),
 				new StatusChange(RECEIVED, REJECTED, SETUP_AT, null),
 				new StatusChange(IN_PROGRESS, RESOLVED, CHANGED_AT, null))));
+	}
+
+	@Test
+	void textUpToTheLimitIsAccepted() {
+		Complaint complaint = Complaint.submit("t".repeat(Complaint.TITLE_MAX_LENGTH),
+				"d".repeat(Complaint.DESCRIPTION_MAX_LENGTH), "a".repeat(Complaint.ADDRESS_MAX_LENGTH),
+				null, null, RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, SUBMITTED_AT);
+
+		assertThat(complaint.getTitle()).hasSize(200);
+		assertThat(complaint.getDescription()).hasSize(4000);
+		assertThat(complaint.getAddress()).hasSize(255);
+	}
+
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({
+		"title,       201, 1,    1",
+		"description, 1,   4001, 1",
+		"address,     1,   1,    256"
+	})
+	void textLongerThanTheLimitNamesItsField(String field, int titleLength, int descriptionLength,
+			int addressLength) {
+		assertInvalid(field, Reason.TOO_LONG, () -> Complaint.submit("t".repeat(titleLength),
+				"d".repeat(descriptionLength), "a".repeat(addressLength), null, null,
+				RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, SUBMITTED_AT));
+	}
+
+	@Test
+	void blankTextNamesTheMissingField() {
+		assertInvalid("title", Reason.MISSING, () -> Complaint.submit(
+				" ", DESCRIPTION, ADDRESS, null, null, RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, SUBMITTED_AT));
+		assertInvalid("description", Reason.MISSING, () -> Complaint.submit(
+				TITLE, null, ADDRESS, null, null, RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, SUBMITTED_AT));
+		assertInvalid("address", Reason.MISSING, () -> Complaint.submit(
+				TITLE, DESCRIPTION, "", null, null, RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, SUBMITTED_AT));
+	}
+
+	@Test
+	void wrongMapPinNamesTheLocation() {
+		assertInvalid("location", Reason.INVALID, () -> Complaint.submit(
+				TITLE, DESCRIPTION, ADDRESS, LATITUDE, null, RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, SUBMITTED_AT));
+		assertInvalid("location", Reason.INVALID, () -> Complaint.submit(
+				TITLE, DESCRIPTION, ADDRESS, 90.1, LONGITUDE, RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, SUBMITTED_AT));
+	}
+
+	private static void assertInvalid(String field, Reason reason, ThrowingCallable call) {
+		assertThatThrownBy(call).isInstanceOfSatisfying(InvalidComplaintException.class, exception -> {
+			assertThat(exception.getField()).isEqualTo(field);
+			assertThat(exception.getReason()).isEqualTo(reason);
+		});
 	}
 
 	private static Complaint restore(Long id, ComplaintStatus status, List<StatusChange> history) {
