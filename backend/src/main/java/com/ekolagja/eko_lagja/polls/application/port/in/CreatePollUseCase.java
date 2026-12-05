@@ -4,7 +4,7 @@ import com.ekolagja.eko_lagja.polls.domain.Poll;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public interface CreatePoll {
+public interface CreatePollUseCase {
 
     Poll createPoll(
             String question,

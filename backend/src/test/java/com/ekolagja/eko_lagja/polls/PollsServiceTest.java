@@ -19,7 +19,7 @@ import com.ekolagja.eko_lagja.polls.application.port.out.ResidentDirectory;
 import com.ekolagja.eko_lagja.polls.domain.Poll;
 import com.ekolagja.eko_lagja.polls.domain.PollOption;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
-import com.ekolagja.eko_lagja.polls.service.PollsService;
+import com.ekolagja.eko_lagja.polls.application.service.PollsService;
 
 class PollsServiceTest {
 

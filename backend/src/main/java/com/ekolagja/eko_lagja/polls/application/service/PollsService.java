@@ -1,4 +1,4 @@
-package com.ekolagja.eko_lagja.polls.service;
+package com.ekolagja.eko_lagja.polls.application.service;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -6,9 +6,9 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
-import com.ekolagja.eko_lagja.polls.application.port.in.CastVote;
-import com.ekolagja.eko_lagja.polls.application.port.in.CreatePoll;
-import com.ekolagja.eko_lagja.polls.application.port.in.GetPollResults;
+import com.ekolagja.eko_lagja.polls.application.port.in.CastVoteUseCase;
+import com.ekolagja.eko_lagja.polls.application.port.in.CreatePollUseCase;
+import com.ekolagja.eko_lagja.polls.application.port.in.GetPollResultsUseCase;
 import com.ekolagja.eko_lagja.polls.application.port.out.CurrentUser;
 import com.ekolagja.eko_lagja.polls.application.port.out.Polls;
 import com.ekolagja.eko_lagja.polls.application.port.out.ResidentDirectory;
@@ -17,7 +17,7 @@ import com.ekolagja.eko_lagja.polls.domain.PollOption;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
 
 @Service
-public class PollsService implements CreatePoll, CastVote, GetPollResults {
+public class PollsService implements CreatePollUseCase, CastVoteUseCase, GetPollResultsUseCase {
 
     private final Polls polls;
     private final CurrentUser currentUser;

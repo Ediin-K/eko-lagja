@@ -4,7 +4,7 @@ import java.util.UUID;
 
 import com.ekolagja.eko_lagja.polls.domain.Vote;
 
-public interface CastVote {
+public interface CastVoteUseCase {
 
     Vote castVote(
             UUID pollId,
