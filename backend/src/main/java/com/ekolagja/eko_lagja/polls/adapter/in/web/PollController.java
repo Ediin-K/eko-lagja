@@ -9,9 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import com.ekolagja.eko_lagja.polls.service.PollsService;
-import com.ekolagja.eko_lagja.polls.dto.CreatePollRequest;
-import com.ekolagja.eko_lagja.polls.dto.VoteRequest;
+import com.ekolagja.eko_lagja.polls.application.service.PollsService;
 import com.ekolagja.eko_lagja.polls.domain.Poll;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
 
