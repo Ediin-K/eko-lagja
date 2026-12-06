@@ -10,5 +10,68 @@
     "sent": "Dërguar {{when}}",
     "progress": "Gjendja e ankesës",
     "response": "Përgjigja e komunës: "
+  },
+  "report": {
+    "title": "Raporto një problem",
+    "lead": "Na trego çfarë nuk shkon në lagje. Stafi i komunës e shqyrton dhe të njofton kur ndryshon gjendja.",
+    "allRequired": "Të gjitha fushat janë të detyrueshme.",
+    "loading": "Po ngarkohet…",
+    "loadError": "Formulari nuk u ngarkua. Kontrollo lidhjen dhe provo përsëri.",
+    "retry": "Provo përsëri",
+    "category": "Kategoria",
+    "categoryHint": "Zgjidh llojin që i përshtatet më shumë problemit.",
+    "titleLabel": "Titulli",
+    "titleHint": "Me pak fjalë, p.sh. “Llamba e rrugës nuk ndizet”.",
+    "description": "Përshkrimi",
+    "descriptionHint": "Çfarë ke parë, që kur ndodh dhe a është e rrezikshme.",
+    "address": "Adresa ose vendi",
+    "addressHint": "Rruga dhe numri, ose një vend i njohur aty pranë.",
+    "neighbourhood": "Lagjja",
+    "count": "{{used}} nga {{max}} karaktere",
+    "privacy": "Ankesën e sheh vetëm ti dhe stafi i komunës që e trajton.",
+    "send": "Dërgo ankesën",
+    "sending": "Po dërgohet…",
+    "steps": {
+      "title": "Çfarë ndodh pastaj",
+      "received": "Ankesa regjistrohet dhe i shkon sektorit të komunës që merret me këtë kategori.",
+      "inProgress": "Stafi e merr në punë dhe mund të të shkruajë një përgjigje.",
+      "doneTitle": "{{resolved}} ose {{rejected}}",
+      "done": "Do të marrësh një njoftim për çdo ndryshim të gjendjes."
+    },
+    "errors": {
+      "categoryId": {
+        "MISSING": "Zgjidh një kategori.",
+        "UNKNOWN": "Kjo kategori nuk gjendet më. Zgjidh një tjetër."
+      },
+      "title": {
+        "MISSING": "Shkruaj një titull.",
+        "TOO_LONG": "Titulli mund të ketë deri në {{max}} karaktere."
+      },
+      "description": {
+        "MISSING": "Përshkruaj problemin.",
+        "TOO_LONG": "Përshkrimi mund të ketë deri në {{max}} karaktere."
+      },
+      "address": {
+        "MISSING": "Shkruaj adresën ose vendin.",
+        "TOO_LONG": "Adresa mund të ketë deri në {{max}} karaktere."
+      },
+      "neighbourhoodId": {
+        "MISSING": "Lagjja jote nuk u gjet. Provo përsëri më vonë.",
+        "UNKNOWN": "Lagjja jote nuk u gjet. Provo përsëri më vonë."
+      },
+      "location": {
+        "INVALID": "Vendndodhja në hartë nuk është e saktë."
+      },
+      "NOT_ALLOWED": "Vetëm banorët e kyçur mund të raportojnë një problem.",
+      "network": "Ankesa nuk u dërgua. Kontrollo lidhjen dhe provo përsëri.",
+      "unknown": "Ankesa nuk u dërgua. Provo përsëri pak më vonë."
+    },
+    "sent": {
+      "title": "Ankesa u dërgua",
+      "number": "Numri i ankesës: {{id}}",
+      "next": "Stafi i komunës e shqyrton së shpejti. Do të marrësh një njoftim sa herë që ndryshon gjendja.",
+      "home": "Kthehu te kreu",
+      "another": "Raporto një problem tjetër"
+    }
   }
 }

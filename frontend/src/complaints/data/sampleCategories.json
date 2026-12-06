@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": { "sq": "Rrugët dhe trotuaret", "en": "Roads and pavements" },
+    "description": {
+      "sq": "Gropa, trotuare të dëmtuara ose rrugë të bllokuara.",
+      "en": "Potholes, damaged pavements or blocked roads."
+    }
+  },
+  {
+    "id": 2,
+    "name": { "sq": "Ndriçimi publik", "en": "Street lighting" },
+    "description": {
+      "sq": "Llamba rrugore që nuk ndizen ose ndizen gjatë ditës.",
+      "en": "Street lights that stay off at night or stay on during the day."
+    }
+  },
+  {
+    "id": 3,
+    "name": { "sq": "Mbeturinat", "en": "Waste" },
+    "description": {
+      "sq": "Kontejnerë të mbushur ose mbeturina të hedhura jashtë tyre.",
+      "en": "Full bins or rubbish left outside them."
+    }
+  }
+]

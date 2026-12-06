@@ -1,0 +1,96 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { cx } from '../../common/cx'
+import { getCurrentResident } from '../../common/data/summaries'
+import Icon from '../../common/icons/Icon'
+import PageBand from '../../common/layout/PageBand'
+import { getComplaintCategories } from '../complaintsApi'
+import ReportForm from './ReportForm'
+import ReportSent from './ReportSent'
+import ReportSteps from './ReportSteps'
+import styles from './ReportProblem.module.css'
+
+function useReportData(language) {
+  const [state, setState] = useState({ status: 'loading' })
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    let active = true
+    Promise.all([getComplaintCategories(language), getCurrentResident(language)])
+      .then(([categories, resident]) => {
+        if (active) setState({ status: 'ready', categories, resident })
+      })
+      .catch(() => {
+        if (active) setState({ status: 'error' })
+      })
+    return () => {
+      active = false
+    }
+  }, [language, attempt])
+
+  const retry = useCallback(() => {
+    setState({ status: 'loading' })
+    setAttempt((count) => count + 1)
+  }, [])
+
+  return { ...state, retry }
+}
+
+export default function ReportProblemPage() {
+  const { t, i18n } = useTranslation('complaints')
+  const { status, categories, resident, retry } = useReportData(i18n.resolvedLanguage)
+  const [sentId, setSentId] = useState(null)
+  const [round, setRound] = useState(0)
+  const headingRef = useRef(null)
+  const title = t('report.title')
+
+  useEffect(() => {
+    if (round > 0) headingRef.current?.focus()
+  }, [round])
+
+  function reportAnother() {
+    setSentId(null)
+    setRound((count) => count + 1)
+  }
+
+  return (
+    <>
+      <title>{t('common:pageTitle', { page: title })}</title>
+      <PageBand>
+        <div className="wrap">
+          <h1 ref={headingRef} className={cx(styles.title, 'rise')} tabIndex={-1}>
+            {title}
+          </h1>
+          <p className={cx(styles.lead, 'rise')} style={{ '--delay': 1 }}>
+            <span className={styles.leadText}>{t('report.lead')}</span>
+          </p>
+        </div>
+      </PageBand>
+      <div className={cx('wrap', styles.content)}>
+        {status === 'loading' && (
+          <p role="status" className={styles.loading}>
+            {t('report.loading')}
+          </p>
+        )}
+        {status === 'error' && (
+          <div className={cx(styles.card, styles.loadError)} role="alert">
+            <p className={styles.formProblem}>
+              <Icon name="error" />
+              {t('report.loadError')}
+            </p>
+            <button type="button" className={cx(styles.button, styles.outline)} onClick={retry}>
+              {t('report.retry')}
+            </button>
+          </div>
+        )}
+        {status === 'ready' && sentId == null && (
+          <div className={styles.layout}>
+            <ReportForm key={round} categories={categories} resident={resident} onSent={setSentId} />
+            <ReportSteps />
+          </div>
+        )}
+        {status === 'ready' && sentId != null && <ReportSent id={sentId} onAnother={reportAnother} />}
+      </div>
+    </>
+  )
+}
