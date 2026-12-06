@@ -20,7 +20,7 @@ function pollWithTexts(poll, language) {
 }
 
 export async function getCurrentResident(language) {
-  return { ...sampleTexts(language).resident }
+  return { ...sample.resident, ...sampleTexts(language).resident }
 }
 
 export async function getNotifications(language) {

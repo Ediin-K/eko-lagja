@@ -27,6 +27,7 @@ export function sampleTexts(language) {
 }
 
 export const sample = {
+  resident: { id: 1, neighbourhoodId: 1 },
   notices: [
     {
       id: 41,

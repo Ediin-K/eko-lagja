@@ -10,5 +10,68 @@
     "sent": "Sent {{when}}",
     "progress": "Complaint status",
     "response": "Municipality's reply: "
+  },
+  "report": {
+    "title": "Report a problem",
+    "lead": "Tell us what is wrong in the neighbourhood. Municipal staff review it and let you know when its status changes.",
+    "allRequired": "All fields are required.",
+    "loading": "Loading…",
+    "loadError": "The form did not load. Check your connection and try again.",
+    "retry": "Try again",
+    "category": "Category",
+    "categoryHint": "Choose the type that fits the problem best.",
+    "titleLabel": "Title",
+    "titleHint": "In a few words, e.g. “The street light is off”.",
+    "description": "Description",
+    "descriptionHint": "What you saw, since when, and whether it is dangerous.",
+    "address": "Address or place",
+    "addressHint": "Street and number, or a well-known place nearby.",
+    "neighbourhood": "Neighbourhood",
+    "count": "{{used}} of {{max}} characters",
+    "privacy": "Only you and the municipal staff handling it can see your complaint.",
+    "send": "Send complaint",
+    "sending": "Sending…",
+    "steps": {
+      "title": "What happens next",
+      "received": "Your complaint is saved and goes to the municipal department that handles this category.",
+      "inProgress": "Staff start work on it and may write you a reply.",
+      "doneTitle": "{{resolved}} or {{rejected}}",
+      "done": "You will get a notification each time the status changes."
+    },
+    "errors": {
+      "categoryId": {
+        "MISSING": "Choose a category.",
+        "UNKNOWN": "This category no longer exists. Choose another one."
+      },
+      "title": {
+        "MISSING": "Write a title.",
+        "TOO_LONG": "The title can be at most {{max}} characters."
+      },
+      "description": {
+        "MISSING": "Describe the problem.",
+        "TOO_LONG": "The description can be at most {{max}} characters."
+      },
+      "address": {
+        "MISSING": "Write the address or place.",
+        "TOO_LONG": "The address can be at most {{max}} characters."
+      },
+      "neighbourhoodId": {
+        "MISSING": "Your neighbourhood was not found. Try again later.",
+        "UNKNOWN": "Your neighbourhood was not found. Try again later."
+      },
+      "location": {
+        "INVALID": "The map location is not valid."
+      },
+      "NOT_ALLOWED": "Only logged-in residents can report a problem.",
+      "network": "Your complaint was not sent. Check your connection and try again.",
+      "unknown": "Your complaint was not sent. Try again a little later."
+    },
+    "sent": {
+      "title": "Complaint sent",
+      "number": "Complaint number: {{id}}",
+      "next": "Municipal staff will review it soon. You will get a notification each time its status changes.",
+      "home": "Back to home",
+      "another": "Report another problem"
+    }
   }
 }
