@@ -4,5 +4,294 @@
     "IN_PROGRESS": "Në proces",
     "RESOLVED": "Zgjidhur",
     "REJECTED": "Refuzuar"
+  },
+  "home": {
+    "tag": "Ankesa jote",
+    "sent": "Dërguar {{when}}",
+    "progress": "Gjendja e ankesës",
+    "response": "Përgjigja e komunës: ",
+    "open": "Hap ankesën"
+  },
+  "list": {
+    "title": "Ankesat e mia",
+    "lead": "Këtu i gjen ankesat që ke dërguar dhe ku është secila prej tyre.",
+    "report": "Raporto një problem",
+    "loading": "Po ngarkohen ankesat…",
+    "error": "Ankesat nuk u ngarkuan. Kontrollo lidhjen dhe provo përsëri.",
+    "notAllowed": "Ankesat e tua i sheh vetëm kur je i kyçur si banor.",
+    "retry": "Provo përsëri",
+    "count_one": "{{formatted}} ankesë",
+    "count_other": "{{formatted}} ankesa",
+    "sent": "Dërguar {{when}}",
+    "empty": {
+      "title": "Nuk ke dërguar asnjë ankesë ende",
+      "body": "Kur diçka nuk shkon në lagje, raportoje këtu dhe ndiq si zgjidhet."
+    },
+    "manageCategories": "Menaxho kategoritë"
+  },
+  "pager": {
+    "label": "Faqet e listës",
+    "position": "Faqja {{page}} nga {{total}}",
+    "previous": "E mëparshme",
+    "next": "Tjetra"
+  },
+  "detail": {
+    "back": "Ankesat e mia",
+    "heading": "Ankesa",
+    "number": "Ankesa nr. {{id}}",
+    "sent": "Dërguar më {{date}}",
+    "loading": "Po ngarkohet ankesa…",
+    "error": "Ankesa nuk u ngarkua. Kontrollo lidhjen dhe provo përsëri.",
+    "retry": "Provo përsëri",
+    "notFound": {
+      "title": "Ankesa nuk u gjet",
+      "body": "Kjo ankesë nuk ekziston, ose nuk ke qasje në të."
+    },
+    "status": "Gjendja",
+    "history": "Historia",
+    "historySent": "Ankesa u dërgua",
+    "reopened": "U rihap",
+    "note": "Shënimi i stafit",
+    "at": "{{date}}, ora {{time}}",
+    "details": "Të dhënat",
+    "description": "Përshkrimi",
+    "category": "Kategoria",
+    "address": "Adresa ose vendi",
+    "pin": "Pika në hartë",
+    "submittedBy": "Dërguar nga",
+    "privacy": "Këtë ankesë e sheh vetëm ti dhe stafi i komunës që e trajton.",
+    "backQueue": "Ankesat e sektorit",
+    "response": "Përgjigja e komunës",
+    "respondedAt": "Dërguar më {{date}}",
+    "assignedTo": "E trajton",
+    "pinText": "Harta tregon pikën e problemit. Adresa: {{address}}. Koordinatat: {{latitude}}, {{longitude}}.",
+    "pinMap": "Harta me vendin e problemit"
+  },
+  "report": {
+    "title": "Raporto një problem",
+    "lead": "Na trego çfarë nuk shkon në lagje. Stafi i komunës e shqyrton dhe të njofton kur ndryshon gjendja.",
+    "allRequired": "Të gjitha fushat janë të detyrueshme, përveç pikës në hartë.",
+    "loading": "Po ngarkohet…",
+    "loadError": "Formulari nuk u ngarkua. Kontrollo lidhjen dhe provo përsëri.",
+    "retry": "Provo përsëri",
+    "category": "Kategoria",
+    "categoryHint": "Zgjidh llojin që i përshtatet më shumë problemit.",
+    "titleLabel": "Titulli",
+    "titleHint": "Me pak fjalë, p.sh. “Llamba e rrugës nuk ndizet”.",
+    "description": "Përshkrimi",
+    "descriptionHint": "Çfarë ke parë, që kur ndodh dhe a është e rrezikshme.",
+    "address": "Adresa ose vendi",
+    "addressHint": "Rruga dhe numri, ose një vend i njohur aty pranë.",
+    "neighbourhood": "Lagjja",
+    "count": "{{used}} nga {{max}} karaktere",
+    "privacy": "Ankesën e sheh vetëm ti dhe stafi i komunës që e trajton.",
+    "send": "Dërgo ankesën",
+    "sending": "Po dërgohet…",
+    "steps": {
+      "title": "Çfarë ndodh pastaj",
+      "received": "Ankesa regjistrohet dhe i shkon sektorit të komunës që merret me këtë kategori.",
+      "inProgress": "Stafi e merr në punë dhe mund të të shkruajë një përgjigje.",
+      "doneTitle": "{{resolved}} ose {{rejected}}",
+      "done": "Do të marrësh një njoftim për çdo ndryshim të gjendjes."
+    },
+    "errors": {
+      "categoryId": {
+        "MISSING": "Zgjidh një kategori.",
+        "UNKNOWN": "Kjo kategori nuk gjendet më. Zgjidh një tjetër."
+      },
+      "title": {
+        "MISSING": "Shkruaj një titull.",
+        "TOO_LONG": "Titulli mund të ketë deri në {{max}} karaktere."
+      },
+      "description": {
+        "MISSING": "Përshkruaj problemin.",
+        "TOO_LONG": "Përshkrimi mund të ketë deri në {{max}} karaktere."
+      },
+      "address": {
+        "MISSING": "Shkruaj adresën ose vendin.",
+        "TOO_LONG": "Adresa mund të ketë deri në {{max}} karaktere."
+      },
+      "neighbourhoodId": {
+        "MISSING": "Lagjja jote nuk u gjet. Provo përsëri më vonë.",
+        "UNKNOWN": "Lagjja jote nuk u gjet. Provo përsëri më vonë."
+      },
+      "location": {
+        "INVALID": "Vendndodhja në hartë nuk është e saktë."
+      },
+      "NOT_ALLOWED": "Vetëm banorët e kyçur mund të raportojnë një problem.",
+      "network": "Ankesa nuk u dërgua. Kontrollo lidhjen dhe provo përsëri.",
+      "unknown": "Ankesa nuk u dërgua. Provo përsëri pak më vonë."
+    },
+    "sent": {
+      "title": "Ankesa u dërgua",
+      "number": "Numri i ankesës: {{id}}",
+      "next": "Stafi i komunës e shqyrton së shpejti. Do të marrësh një njoftim sa herë që ndryshon gjendja.",
+      "view": "Shiko ankesën",
+      "another": "Raporto një problem tjetër"
+    },
+    "noCategories": "Ende nuk ka kategori ankesash, prandaj nuk mund të dërgohet ankesë. Provo përsëri më vonë.",
+    "location": {
+      "label": "Pika në hartë (jo e detyrueshme)",
+      "hint": "Pika e ndihmon stafin ta gjejë vendin. Harta ngarkohet nga OpenStreetMap, që e merr zonën që po shikon.",
+      "useMine": "Përdor vendndodhjen time",
+      "choose": "Zgjidh në hartë",
+      "howTo": "Prek hartën për ta vendosur pikën, ose tërhiqe pikën. Me tastierë: shigjetat e lëvizin hartën, + dhe − e zmadhojnë, pastaj vendose pikën në qendër.",
+      "mapLabel": "Harta për të zgjedhur vendin e problemit",
+      "placeCentre": "Vendos pikën në qendër",
+      "remove": "Hiqe pikën",
+      "locating": "Po kërkohet vendndodhja jote…",
+      "placed": "Pika u vendos: {{latitude}}, {{longitude}}",
+      "removed": "Pika u hoq.",
+      "noPin": "Ende nuk ka pikë.",
+      "errors": {
+        "DENIED": "Nuk e lejove qasjen në vendndodhje. Mund ta zgjedhësh vendin vetë në hartë.",
+        "UNAVAILABLE": "Vendndodhja jote nuk u gjet. Zgjidhe vendin vetë në hartë.",
+        "TIMEOUT": "Gjetja e vendndodhjes zgjati shumë. Provo përsëri ose zgjidhe vendin në hartë.",
+        "UNSUPPORTED": "Ky shfletues nuk e jep vendndodhjen. Zgjidhe vendin vetë në hartë."
+      }
+    }
+  },
+  "queue": {
+    "title": "Ankesat e sektorit",
+    "lead": "Ankesat nga kategoritë që trajton sektori yt. Hap njërën për ta marrë në punë.",
+    "filter": "Filtro sipas gjendjes",
+    "all": "Të gjitha",
+    "error": "Ankesat nuk u ngarkuan. Kontrollo lidhjen dhe provo përsëri.",
+    "notAllowed": "Këtë listë e sheh vetëm stafi i komunës.",
+    "noneWithStatus": "Asnjë ankesë me gjendjen “{{status}}”.",
+    "empty": {
+      "title": "Sektori yt nuk ka ankesa ende",
+      "body": "Kur banorët raportojnë një problem në kategoritë që trajtoni, ankesa shfaqet këtu."
+    }
+  },
+  "staff": {
+    "title": "Veprimet e stafit",
+    "lead": "Këtë pjesë e sheh vetëm stafi i sektorit që e trajton ankesën.",
+    "sending": "Po ruhet…",
+    "count": "{{used}} nga {{max}} karaktere",
+    "officialNumber": "Zyrtari nr. {{id}}",
+    "status": {
+      "title": "Ndrysho gjendjen",
+      "now": "Tani:",
+      "choose": "Gjendja e re",
+      "to": {
+        "IN_PROGRESS": "Merre në punë",
+        "RESOLVED": "Shëno si të zgjidhur",
+        "REJECTED": "Refuzoje",
+        "reopen": "Rihape"
+      },
+      "noteOptional": "Shënim për banorin (jo i detyrueshëm)",
+      "noteRequired": "Shënim për banorin",
+      "noteHint": "Banori e sheh këtë shënim në historinë e ankesës. Kur e rihap, shkruaj pse.",
+      "save": "Ruaj gjendjen",
+      "done": "Gjendja tani është “{{status}}”.",
+      "errors": {
+        "status": {
+          "MISSING": "Zgjidh gjendjen e re."
+        },
+        "note": {
+          "REQUIRED": "Shkruaj pse po e rihap ankesën.",
+          "TOO_LONG": "Shënimi mund të ketë deri në {{max}} karaktere."
+        }
+      }
+    },
+    "assign": {
+      "title": "Cakto zyrtarin",
+      "current": "E trajton:",
+      "nobody": "Ende askush",
+      "official": "Zyrtari",
+      "hint": "Shfaqen vetëm zyrtarët që e mbulojnë këtë lagje.",
+      "choose": "Zgjidh një zyrtar",
+      "none": "Asnjë zyrtar i sektorit nuk e mbulon këtë lagje.",
+      "save": "Cakto",
+      "done": "Tani e trajton {{name}}.",
+      "errors": {
+        "MISSING": "Zgjidh një zyrtar.",
+        "INVALID": "Ky zyrtar nuk e mbulon këtë lagje. Zgjidh një tjetër."
+      }
+    },
+    "response": {
+      "title": "Përgjigja përfundimtare",
+      "notYet": "Përgjigjen përfundimtare e shkruan kur ankesa të jetë zgjidhur ose refuzuar.",
+      "label": "Përgjigja për banorin",
+      "hint": "Banori e sheh në faqen e ankesës. Jepet vetëm një herë dhe nuk ndryshohet më.",
+      "save": "Dërgo përgjigjen",
+      "done": "Përgjigja u dërgua.",
+      "given": "Përgjigja u dërgua më {{date}}. Banori e sheh në faqen e ankesës.",
+      "errors": {
+        "MISSING": "Shkruaj përgjigjen.",
+        "TOO_LONG": "Përgjigja mund të ketë deri në {{max}} karaktere."
+      }
+    },
+    "notes": {
+      "title": "Shënime të brendshme",
+      "private": "Vetëm për stafin",
+      "empty": "Ende nuk ka shënime.",
+      "label": "Shënim i ri",
+      "hint": "Banori nuk i sheh kurrë këto shënime.",
+      "save": "Shto shënimin",
+      "done": "Shënimi u shtua.",
+      "errors": {
+        "MISSING": "Shkruaj shënimin.",
+        "TOO_LONG": "Shënimi mund të ketë deri në {{max}} karaktere."
+      }
+    },
+    "errors": {
+      "conflict": "Dikush tjetër e ndryshoi ankesën ndërkohë. E rifreskuam, provo përsëri.",
+      "statusNotAllowed": "Ky ndryshim nuk lejohet më nga gjendja e tanishme. E rifreskuam ankesën.",
+      "responseNOT_CLOSED": "Përgjigja jepet vetëm kur ankesa është zgjidhur ose refuzuar.",
+      "responseALREADY_RESPONDED": "Kjo ankesë ka marrë tashmë përgjigje.",
+      "noAccess": "Nuk ke më qasje në këtë ankesë.",
+      "network": "Nuk u ruajt. Kontrollo lidhjen dhe provo përsëri.",
+      "unknown": "Nuk u ruajt. Provo përsëri pak më vonë."
+    }
+  },
+  "categories": {
+    "title": "Kategoritë e ankesave",
+    "lead": "Llojet e problemeve që zgjedhin banorët. Sektori i çdo kategorie i merr ankesat e saj.",
+    "loading": "Po ngarkohen kategoritë…",
+    "loadError": "Kategoritë nuk u ngarkuan. Kontrollo lidhjen dhe provo përsëri.",
+    "notAllowed": "Kategoritë i menaxhon vetëm administratori i komunës.",
+    "retry": "Provo përsëri",
+    "count_one": "{{count}} kategori",
+    "count_other": "{{count}} kategori",
+    "empty": "Ende nuk ka asnjë kategori. Shto të parën.",
+    "handledBy": "E trajton:",
+    "departmentNumber": "Sektori nr. {{id}}",
+    "edit": "Ndrysho",
+    "addTitle": "Shto kategori",
+    "name": "Emri",
+    "nameHint": "Shkruaje në shqip: banorët e shohin ashtu siç e shkruan.",
+    "description": "Përshkrimi",
+    "descriptionHint": "Cilat probleme hyjnë në këtë kategori, në shqip.",
+    "department": "Sektori që e trajton",
+    "departmentHint": "Ankesat e kësaj kategorie shkojnë te ky sektor.",
+    "departmentMoveHint": "Mund ta ndryshosh vetëm kur kategoria nuk ka ankesa të hapura. Ankesat e mbyllura kalojnë te sektori i ri.",
+    "chooseDepartment": "Zgjidh një sektor",
+    "add": "Shto kategorinë",
+    "save": "Ruaj ndryshimet",
+    "cancel": "Anulo",
+    "saving": "Po ruhet…",
+    "added": "Kategoria u shtua.",
+    "saved": "Ndryshimet te “{{name}}” u ruajtën.",
+    "errors": {
+      "name": {
+        "MISSING": "Shkruaj emrin.",
+        "TOO_LONG": "Emri mund të ketë deri në {{max}} karaktere."
+      },
+      "description": {
+        "MISSING": "Shkruaj përshkrimin.",
+        "TOO_LONG": "Përshkrimi mund të ketë deri në {{max}} karaktere."
+      },
+      "departmentId": {
+        "MISSING": "Zgjidh një sektor.",
+        "UNKNOWN": "Ky sektor nuk gjendet. Zgjidh një tjetër.",
+        "OPEN_COMPLAINTS": "Sektori nuk ndryshohet sa kohë që kategoria ka ankesa me gjendjen “Pranuar” ose “Në proces”."
+      },
+      "noAccess": "Vetëm administratori mund t’i ndryshojë kategoritë.",
+      "gone": "Kjo kategori nuk gjendet më. Ringarko faqen.",
+      "network": "Nuk u ruajt. Kontrollo lidhjen dhe provo përsëri.",
+      "unknown": "Nuk u ruajt. Provo përsëri pak më vonë."
+    }
   }
 }

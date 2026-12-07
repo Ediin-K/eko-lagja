@@ -1,0 +1,39 @@
+{
+  "title": "Cilësimet",
+  "lead": "Këto zgjedhje ruhen vetëm në këtë pajisje.",
+  "language": "Gjuha",
+  "languages": {
+    "sq": "Shqip",
+    "en": "English"
+  },
+  "appearance": "Pamja",
+  "themes": {
+    "light": "E çelët",
+    "dark": "E errët",
+    "system": "Si në pajisje"
+  },
+  "map": {
+    "title": "Harta në faqen kryesore",
+    "hint": "Shfaq zonën përreth teje në sfond të faqes kryesore. OpenStreetMap e merr zonën që shfaqet. EkoLagja nuk e ruan këtë vendndodhje. Lagjja jote mbetet ajo që është caktuar në llogarinë tënde.",
+    "show": "Shfaq hartën time",
+    "locating": "Po kërkohet vendndodhja…",
+    "isOn": "Harta shfaqet në faqen kryesore.",
+    "blocked": "Shfletuesi e bllokon vendndodhjen për këtë faqe. Lejoje te cilësimet e faqes në shfletues, pastaj provo përsëri.",
+    "notAllowedYet": "Shfletuesi nuk e ka lejuar ende vendndodhjen, prandaj harta mund të mos shfaqet.",
+    "allow": "Lejo vendndodhjen",
+    "cannotRestore": "Ky shfletues nuk tregon nëse vendndodhja lejohet, prandaj harta nuk shfaqet vetë kur e hap faqen përsëri.",
+    "errors": {
+      "DENIED": "Qasja në vendndodhje nuk u lejua.",
+      "UNAVAILABLE": "Vendndodhja jote nuk u gjet.",
+      "TIMEOUT": "Gjetja e vendndodhjes zgjati shumë. Provo përsëri.",
+      "UNSUPPORTED": "Ky shfletues nuk e jep vendndodhjen."
+    }
+  },
+  "privacy": {
+    "title": "Privatësia",
+    "use": "Vendndodhja përdoret vetëm për hartën në faqen kryesore dhe, kur ti zgjedh, për pikën e një ankese.",
+    "tiles": "Hartat vijnë nga OpenStreetMap, që e merr zonën e shfaqur dhe adresën IP të pajisjes.",
+    "home": "EkoLagja nuk e ruan këtë vendndodhje. Lagjja jote mbetet ajo që është caktuar në llogarinë tënde. Harta në faqen kryesore nuk e dërgon te serveri i EkoLagjes.",
+    "device": "Pika e një ankese ruhet bashkë me ankesën, vetëm nëse e vendos."
+  }
+}

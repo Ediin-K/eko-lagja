@@ -4,5 +4,294 @@
     "IN_PROGRESS": "In progress",
     "RESOLVED": "Resolved",
     "REJECTED": "Rejected"
+  },
+  "home": {
+    "tag": "Your complaint",
+    "sent": "Sent {{when}}",
+    "progress": "Complaint status",
+    "response": "Municipality's reply: ",
+    "open": "Open complaint"
+  },
+  "list": {
+    "title": "My complaints",
+    "lead": "Here are the complaints you have sent and where each one stands.",
+    "report": "Report a problem",
+    "loading": "Loading your complaints…",
+    "error": "Your complaints did not load. Check your connection and try again.",
+    "notAllowed": "You can see your complaints only when you are logged in as a resident.",
+    "retry": "Try again",
+    "count_one": "{{formatted}} complaint",
+    "count_other": "{{formatted}} complaints",
+    "sent": "Sent {{when}}",
+    "empty": {
+      "title": "You have not sent any complaints yet",
+      "body": "When something is wrong in the neighbourhood, report it here and follow how it gets fixed."
+    },
+    "manageCategories": "Manage categories"
+  },
+  "pager": {
+    "label": "List pages",
+    "position": "Page {{page}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "detail": {
+    "back": "My complaints",
+    "heading": "Complaint",
+    "number": "Complaint no. {{id}}",
+    "sent": "Sent on {{date}}",
+    "loading": "Loading the complaint…",
+    "error": "The complaint did not load. Check your connection and try again.",
+    "retry": "Try again",
+    "notFound": {
+      "title": "Complaint not found",
+      "body": "This complaint does not exist, or you do not have access to it."
+    },
+    "status": "Status",
+    "history": "History",
+    "historySent": "Complaint sent",
+    "reopened": "Reopened",
+    "note": "Staff note",
+    "at": "{{date}} at {{time}}",
+    "details": "Details",
+    "description": "Description",
+    "category": "Category",
+    "address": "Address or place",
+    "pin": "Map pin",
+    "submittedBy": "Sent by",
+    "privacy": "Only you and the municipal staff handling it can see this complaint.",
+    "backQueue": "Department complaints",
+    "response": "Municipality's reply",
+    "respondedAt": "Sent on {{date}}",
+    "assignedTo": "Handled by",
+    "pinText": "The map shows the point of the problem. Address: {{address}}. Coordinates: {{latitude}}, {{longitude}}.",
+    "pinMap": "Map with the place of the problem"
+  },
+  "report": {
+    "title": "Report a problem",
+    "lead": "Tell us what is wrong in the neighbourhood. Municipal staff review it and let you know when its status changes.",
+    "allRequired": "All fields are required, except the point on the map.",
+    "loading": "Loading…",
+    "loadError": "The form did not load. Check your connection and try again.",
+    "retry": "Try again",
+    "category": "Category",
+    "categoryHint": "Choose the type that fits the problem best.",
+    "titleLabel": "Title",
+    "titleHint": "In a few words, e.g. “The street light is off”.",
+    "description": "Description",
+    "descriptionHint": "What you saw, since when, and whether it is dangerous.",
+    "address": "Address or place",
+    "addressHint": "Street and number, or a well-known place nearby.",
+    "neighbourhood": "Neighbourhood",
+    "count": "{{used}} of {{max}} characters",
+    "privacy": "Only you and the municipal staff handling it can see your complaint.",
+    "send": "Send complaint",
+    "sending": "Sending…",
+    "steps": {
+      "title": "What happens next",
+      "received": "Your complaint is saved and goes to the municipal department that handles this category.",
+      "inProgress": "Staff start work on it and may write you a reply.",
+      "doneTitle": "{{resolved}} or {{rejected}}",
+      "done": "You will get a notification each time the status changes."
+    },
+    "errors": {
+      "categoryId": {
+        "MISSING": "Choose a category.",
+        "UNKNOWN": "This category no longer exists. Choose another one."
+      },
+      "title": {
+        "MISSING": "Write a title.",
+        "TOO_LONG": "The title can be at most {{max}} characters."
+      },
+      "description": {
+        "MISSING": "Describe the problem.",
+        "TOO_LONG": "The description can be at most {{max}} characters."
+      },
+      "address": {
+        "MISSING": "Write the address or place.",
+        "TOO_LONG": "The address can be at most {{max}} characters."
+      },
+      "neighbourhoodId": {
+        "MISSING": "Your neighbourhood was not found. Try again later.",
+        "UNKNOWN": "Your neighbourhood was not found. Try again later."
+      },
+      "location": {
+        "INVALID": "The map location is not valid."
+      },
+      "NOT_ALLOWED": "Only logged-in residents can report a problem.",
+      "network": "Your complaint was not sent. Check your connection and try again.",
+      "unknown": "Your complaint was not sent. Try again a little later."
+    },
+    "sent": {
+      "title": "Complaint sent",
+      "number": "Complaint number: {{id}}",
+      "next": "Municipal staff will review it soon. You will get a notification each time its status changes.",
+      "view": "View complaint",
+      "another": "Report another problem"
+    },
+    "noCategories": "There are no complaint categories yet, so a complaint can't be sent. Try again later.",
+    "location": {
+      "label": "Point on the map (optional)",
+      "hint": "The point helps staff find the place. The map is loaded from OpenStreetMap, which receives the area you are looking at.",
+      "useMine": "Use my location",
+      "choose": "Choose on the map",
+      "howTo": "Tap the map to place the pin, or drag the pin. With a keyboard: arrow keys move the map, + and − zoom, then place the pin in the centre.",
+      "mapLabel": "Map for choosing where the problem is",
+      "placeCentre": "Place pin in the centre",
+      "remove": "Remove pin",
+      "locating": "Finding your location…",
+      "placed": "Pin placed: {{latitude}}, {{longitude}}",
+      "removed": "Pin removed.",
+      "noPin": "No pin yet.",
+      "errors": {
+        "DENIED": "You did not allow access to your location. You can choose the place on the map yourself.",
+        "UNAVAILABLE": "Your location could not be found. Choose the place on the map yourself.",
+        "TIMEOUT": "Finding your location took too long. Try again or choose the place on the map.",
+        "UNSUPPORTED": "This browser does not give a location. Choose the place on the map yourself."
+      }
+    }
+  },
+  "queue": {
+    "title": "Department complaints",
+    "lead": "Complaints in the categories your department handles. Open one to work on it.",
+    "filter": "Filter by status",
+    "all": "All",
+    "error": "The complaints didn't load. Check your connection and try again.",
+    "notAllowed": "Only municipal staff can see this list.",
+    "noneWithStatus": "No complaints with the status “{{status}}”.",
+    "empty": {
+      "title": "Your department has no complaints yet",
+      "body": "When residents report a problem in a category you handle, it shows up here."
+    }
+  },
+  "staff": {
+    "title": "Staff actions",
+    "lead": "Only staff of the department handling this complaint see this part.",
+    "sending": "Saving…",
+    "count": "{{used}} of {{max}} characters",
+    "officialNumber": "Official no. {{id}}",
+    "status": {
+      "title": "Change status",
+      "now": "Now:",
+      "choose": "New status",
+      "to": {
+        "IN_PROGRESS": "Start working on it",
+        "RESOLVED": "Mark as resolved",
+        "REJECTED": "Reject it",
+        "reopen": "Reopen it"
+      },
+      "noteOptional": "Note for the resident (optional)",
+      "noteRequired": "Note for the resident",
+      "noteHint": "The resident sees this note in the complaint's history. When reopening, say why.",
+      "save": "Save status",
+      "done": "The status is now “{{status}}”.",
+      "errors": {
+        "status": {
+          "MISSING": "Choose the new status."
+        },
+        "note": {
+          "REQUIRED": "Write why you're reopening the complaint.",
+          "TOO_LONG": "The note can have up to {{max}} characters."
+        }
+      }
+    },
+    "assign": {
+      "title": "Assign an official",
+      "current": "Handled by:",
+      "nobody": "Nobody yet",
+      "official": "Official",
+      "hint": "Only officials who cover this neighbourhood are listed.",
+      "choose": "Choose an official",
+      "none": "No official of the department covers this neighbourhood.",
+      "save": "Assign",
+      "done": "{{name}} now handles it.",
+      "errors": {
+        "MISSING": "Choose an official.",
+        "INVALID": "This official doesn't cover this neighbourhood. Choose another one."
+      }
+    },
+    "response": {
+      "title": "Final response",
+      "notYet": "You can write the final response once the complaint is resolved or rejected.",
+      "label": "Response to the resident",
+      "hint": "The resident sees it on the complaint page. It is given once and can't be changed.",
+      "save": "Send response",
+      "done": "Response sent.",
+      "given": "Response sent on {{date}}. The resident sees it on the complaint page.",
+      "errors": {
+        "MISSING": "Write the response.",
+        "TOO_LONG": "The response can have up to {{max}} characters."
+      }
+    },
+    "notes": {
+      "title": "Internal notes",
+      "private": "Staff only",
+      "empty": "No notes yet.",
+      "label": "New note",
+      "hint": "The resident never sees these notes.",
+      "save": "Add note",
+      "done": "Note added.",
+      "errors": {
+        "MISSING": "Write the note.",
+        "TOO_LONG": "The note can have up to {{max}} characters."
+      }
+    },
+    "errors": {
+      "conflict": "Someone else changed the complaint in the meantime. We refreshed it, please try again.",
+      "statusNotAllowed": "This change is no longer allowed from the current status. We refreshed the complaint.",
+      "responseNOT_CLOSED": "A response can only be given once the complaint is resolved or rejected.",
+      "responseALREADY_RESPONDED": "This complaint already has a response.",
+      "noAccess": "You no longer have access to this complaint.",
+      "network": "Not saved. Check your connection and try again.",
+      "unknown": "Not saved. Try again a little later."
+    }
+  },
+  "categories": {
+    "title": "Complaint categories",
+    "lead": "The kinds of problems residents choose from. Each category's department receives its complaints.",
+    "loading": "Loading the categories…",
+    "loadError": "The categories didn't load. Check your connection and try again.",
+    "notAllowed": "Only the municipal administrator manages the categories.",
+    "retry": "Try again",
+    "count_one": "{{count}} category",
+    "count_other": "{{count}} categories",
+    "empty": "There are no categories yet. Add the first one.",
+    "handledBy": "Handled by:",
+    "departmentNumber": "Department no. {{id}}",
+    "edit": "Edit",
+    "addTitle": "Add a category",
+    "name": "Name",
+    "nameHint": "Write it in Albanian: residents see it exactly as you type it.",
+    "description": "Description",
+    "descriptionHint": "Which problems belong in this category, in Albanian.",
+    "department": "Handling department",
+    "departmentHint": "Complaints in this category go to this department.",
+    "departmentMoveHint": "You can change it only while the category has no open complaints. Closed complaints move to the new department.",
+    "chooseDepartment": "Choose a department",
+    "add": "Add category",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "added": "Category added.",
+    "saved": "Changes to “{{name}}” saved.",
+    "errors": {
+      "name": {
+        "MISSING": "Write the name.",
+        "TOO_LONG": "The name can have up to {{max}} characters."
+      },
+      "description": {
+        "MISSING": "Write the description.",
+        "TOO_LONG": "The description can have up to {{max}} characters."
+      },
+      "departmentId": {
+        "MISSING": "Choose a department.",
+        "UNKNOWN": "This department doesn't exist. Choose another one.",
+        "OPEN_COMPLAINTS": "The department can't change while this category has complaints that are “Received” or “In progress”."
+      },
+      "noAccess": "Only the administrator can change categories.",
+      "gone": "This category no longer exists. Reload the page.",
+      "network": "Not saved. Check your connection and try again.",
+      "unknown": "Not saved. Try again a little later."
+    }
   }
 }
