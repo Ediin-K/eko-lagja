@@ -39,14 +39,19 @@ function useLoaded(load) {
   return { ...state, retry, refresh }
 }
 
-export function useMyComplaints() {
+export function useComplaintList(filter, page) {
   const load = useCallback(
     () =>
-      Promise.all([listComplaints(), getComplaintCategories()]).then(([complaints, categories]) => ({
-        complaints,
+      Promise.all([
+        listComplaints({ status: filter === 'ALL' ? undefined : filter, page: page - 1 }),
+        getComplaintCategories(),
+      ]).then(([result, categories]) => ({
+        result,
+        shownFilter: filter,
+        shownPage: page,
         categoryNames: namesById(categories),
       })),
-    [],
+    [filter, page],
   )
   return useLoaded(load)
 }

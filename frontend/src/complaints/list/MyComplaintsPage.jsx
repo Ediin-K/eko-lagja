@@ -3,12 +3,14 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { currentUser } from '../../api/client'
 import { cx } from '../../common/cx'
-import { formatDate, formatRelative } from '../../common/format'
+import { formatDate, formatNumber, formatRelative } from '../../common/format'
 import Icon from '../../common/icons/Icon'
 import PageBand from '../../common/layout/PageBand'
 import StatusBadge from '../ui/StatusBadge'
-import { useMyComplaints } from '../useComplaintsData'
+import { useComplaintList } from '../useComplaintsData'
 import styles from './MyComplaints.module.css'
+import Pager from './Pager'
+import { useListPosition, usePageOfList } from './useListPosition'
 
 const RECENT = 6 * 24 * 60 * 60 * 1000
 
@@ -105,8 +107,11 @@ export function ComplaintItem({ complaint, categoryName, delay }) {
 }
 
 export default function MyComplaintsPage() {
-  const { t } = useTranslation('complaints')
-  const { status, complaints, categoryNames, problem, retry } = useMyComplaints()
+  const { t, i18n } = useTranslation('complaints')
+  const position = useListPosition()
+  const list = useComplaintList('ALL', position.page)
+  const { headingRef, busy, goTo } = usePageOfList(list, { ...position, filter: 'ALL' })
+  const { status, result, shownPage, categoryNames, problem, retry } = list
   const countId = useId()
   const title = t('list.title')
 
@@ -132,14 +137,17 @@ export default function MyComplaintsPage() {
       <div className={cx('wrap', styles.content)}>
         {status === 'loading' && <ListLoading />}
         {status === 'error' && <ListProblem problem={problem} onRetry={retry} />}
-        {status === 'ready' && complaints.length === 0 && <ListEmpty />}
-        {status === 'ready' && complaints.length > 0 && (
-          <section aria-labelledby={countId}>
-            <h2 id={countId} className={styles.count}>
-              {t('list.count', { count: complaints.length })}
+        {status === 'ready' && result.totalItems === 0 && <ListEmpty />}
+        {status === 'ready' && result.totalItems > 0 && (
+          <section aria-labelledby={countId} aria-busy={busy}>
+            <h2 id={countId} ref={headingRef} tabIndex={-1} className={styles.count}>
+              {t('list.count', {
+                count: result.totalItems,
+                formatted: formatNumber(result.totalItems, i18n.resolvedLanguage),
+              })}
             </h2>
-            <ul className={styles.list}>
-              {complaints.map((complaint, index) => (
+            <ul className={cx(styles.list, busy && styles.busy)}>
+              {result.items.map((complaint, index) => (
                 <ComplaintItem
                   key={complaint.id}
                   complaint={complaint}
@@ -148,6 +156,7 @@ export default function MyComplaintsPage() {
                 />
               ))}
             </ul>
+            <Pager page={shownPage} totalPages={result.totalPages} busy={busy} onChange={goTo} />
           </section>
         )}
       </div>

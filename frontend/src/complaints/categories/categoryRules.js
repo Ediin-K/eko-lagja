@@ -26,6 +26,7 @@ export function failureOf(error) {
   if (error.code === 'INVALID_COMPLAINT' && FIELDS.includes(error.field)) {
     return { problems: { [error.field]: error.reason } }
   }
+  if (error.code === 'CATEGORY_HAS_OPEN_COMPLAINTS') return { problems: { departmentId: 'OPEN_COMPLAINTS' } }
   if (error.status === 403) return { formKey: 'noAccess' }
   if (error.status === 404) return { formKey: 'gone' }
   return { formKey: 'unknown' }

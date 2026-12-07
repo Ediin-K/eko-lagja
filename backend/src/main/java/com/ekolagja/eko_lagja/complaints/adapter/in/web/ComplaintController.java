@@ -60,10 +60,10 @@ class ComplaintController {
 	}
 
 	@GetMapping("/complaints")
-	List<ComplaintSummaryResponse> list(@RequestParam(required = false) String status) {
-		return listComplaints.listComplaints(statusFilter(status)).stream()
-				.map(ComplaintSummaryResponse::from)
-				.toList();
+	ComplaintPageResponse list(@RequestParam(required = false) String status,
+			@RequestParam(required = false) String page, @RequestParam(required = false) String size) {
+		return ComplaintPageResponse.from(listComplaints.listComplaints(statusFilter(status),
+				number(page, "page", 0), number(size, "size", ListComplaintsUseCase.DEFAULT_PAGE_SIZE)));
 	}
 
 	@GetMapping("/complaints/{id}")
@@ -118,6 +118,17 @@ class ComplaintController {
 	@GetMapping("/complaint-categories/departments")
 	List<ManageComplaintCategoriesUseCase.Department> departments() {
 		return manageCategories.listDepartments();
+	}
+
+	private static int number(String value, String field, int fallback) {
+		if (value == null || value.isBlank()) {
+			return fallback;
+		}
+		try {
+			return Integer.parseInt(value);
+		} catch (NumberFormatException e) {
+			throw new InvalidComplaintException(field, Reason.INVALID);
+		}
 	}
 
 	private static ComplaintStatus statusFilter(String status) {

@@ -81,6 +81,10 @@ public class Complaint {
 		assignedOfficialId = officialId;
 	}
 
+	public void unassign() {
+		assignedOfficialId = null;
+	}
+
 	public StatusChange changeStatus(ComplaintStatus newStatus, String note, Instant changedAt) {
 		Objects.requireNonNull(newStatus, "newStatus");
 		if (!status.canChangeTo(newStatus)) {

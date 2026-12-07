@@ -20,14 +20,20 @@
     "error": "Ankesat nuk u ngarkuan. Kontrollo lidhjen dhe provo përsëri.",
     "notAllowed": "Ankesat e tua i sheh vetëm kur je i kyçur si banor.",
     "retry": "Provo përsëri",
-    "count_one": "{{count}} ankesë",
-    "count_other": "{{count}} ankesa",
+    "count_one": "{{formatted}} ankesë",
+    "count_other": "{{formatted}} ankesa",
     "sent": "Dërguar {{when}}",
     "empty": {
       "title": "Nuk ke dërguar asnjë ankesë ende",
       "body": "Kur diçka nuk shkon në lagje, raportoje këtu dhe ndiq si zgjidhet."
     },
     "manageCategories": "Menaxho kategoritë"
+  },
+  "pager": {
+    "label": "Faqet e listës",
+    "position": "Faqja {{page}} nga {{total}}",
+    "previous": "E mëparshme",
+    "next": "Tjetra"
   },
   "detail": {
     "back": "Ankesat e mia",
@@ -238,7 +244,7 @@
     "descriptionHint": "Cilat probleme hyjnë në këtë kategori, në shqip.",
     "department": "Sektori që e trajton",
     "departmentHint": "Ankesat e kësaj kategorie shkojnë te ky sektor.",
-    "departmentMoveHint": "Po ta ndryshosh, edhe ankesat ekzistuese kalojnë te sektori i ri.",
+    "departmentMoveHint": "Mund ta ndryshosh vetëm kur kategoria nuk ka ankesa të hapura. Ankesat e mbyllura kalojnë te sektori i ri.",
     "chooseDepartment": "Zgjidh një sektor",
     "add": "Shto kategorinë",
     "save": "Ruaj ndryshimet",
@@ -257,7 +263,8 @@
       },
       "departmentId": {
         "MISSING": "Zgjidh një sektor.",
-        "UNKNOWN": "Ky sektor nuk gjendet. Zgjidh një tjetër."
+        "UNKNOWN": "Ky sektor nuk gjendet. Zgjidh një tjetër.",
+        "OPEN_COMPLAINTS": "Sektori nuk ndryshohet sa kohë që kategoria ka ankesa me gjendjen “Pranuar” ose “Në proces”."
       },
       "noAccess": "Vetëm administratori mund t’i ndryshojë kategoritë.",
       "gone": "Kjo kategori nuk gjendet më. Ringarko faqen.",

@@ -1,10 +1,11 @@
 package com.ekolagja.eko_lagja.complaints.application.port.in;
 
-import java.util.List;
-
 import com.ekolagja.eko_lagja.complaints.domain.ComplaintStatus;
 
 public interface ListComplaintsUseCase {
 
-	List<ComplaintSummary> listComplaints(ComplaintStatus status);
+	int DEFAULT_PAGE_SIZE = 10;
+	int MAX_PAGE_SIZE = 50;
+
+	ComplaintPage listComplaints(ComplaintStatus status, int page, int size);
 }

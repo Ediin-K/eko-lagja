@@ -20,14 +20,20 @@
     "error": "Your complaints did not load. Check your connection and try again.",
     "notAllowed": "You can see your complaints only when you are logged in as a resident.",
     "retry": "Try again",
-    "count_one": "{{count}} complaint",
-    "count_other": "{{count}} complaints",
+    "count_one": "{{formatted}} complaint",
+    "count_other": "{{formatted}} complaints",
     "sent": "Sent {{when}}",
     "empty": {
       "title": "You have not sent any complaints yet",
       "body": "When something is wrong in the neighbourhood, report it here and follow how it gets fixed."
     },
     "manageCategories": "Manage categories"
+  },
+  "pager": {
+    "label": "List pages",
+    "position": "Page {{page}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next"
   },
   "detail": {
     "back": "My complaints",
@@ -238,7 +244,7 @@
     "descriptionHint": "Which problems belong in this category, in Albanian.",
     "department": "Handling department",
     "departmentHint": "Complaints in this category go to this department.",
-    "departmentMoveHint": "If you change it, existing complaints move to the new department too.",
+    "departmentMoveHint": "You can change it only while the category has no open complaints. Closed complaints move to the new department.",
     "chooseDepartment": "Choose a department",
     "add": "Add category",
     "save": "Save changes",
@@ -257,7 +263,8 @@
       },
       "departmentId": {
         "MISSING": "Choose a department.",
-        "UNKNOWN": "This department doesn't exist. Choose another one."
+        "UNKNOWN": "This department doesn't exist. Choose another one.",
+        "OPEN_COMPLAINTS": "The department can't change while this category has complaints that are “Received” or “In progress”."
       },
       "noAccess": "Only the administrator can change categories.",
       "gone": "This category no longer exists. Reload the page.",

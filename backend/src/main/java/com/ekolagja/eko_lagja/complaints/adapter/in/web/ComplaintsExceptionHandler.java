@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
+import com.ekolagja.eko_lagja.complaints.application.port.in.CategoryHasOpenComplaintsException;
 import com.ekolagja.eko_lagja.complaints.application.port.in.CategoryNotFoundException;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintNotFoundException;
 import com.ekolagja.eko_lagja.complaints.application.port.in.NotAllowedException;
@@ -52,6 +53,12 @@ class ComplaintsExceptionHandler {
 	ResponseEntity<ErrorResponse> responseNotAllowed(ResponseNotAllowedException exception) {
 		return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse("RESPONSE_NOT_ALLOWED", null,
 				exception.getReason().name()));
+	}
+
+	@ExceptionHandler(CategoryHasOpenComplaintsException.class)
+	ResponseEntity<ErrorResponse> categoryHasOpenComplaints() {
+		return ResponseEntity.status(HttpStatus.CONFLICT)
+				.body(new ErrorResponse("CATEGORY_HAS_OPEN_COMPLAINTS", "departmentId", null));
 	}
 
 	@ExceptionHandler(OptimisticLockingFailureException.class)

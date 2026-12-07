@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cx } from '../../common/cx'
 import { formatNumber } from '../../common/format'
@@ -6,16 +6,14 @@ import Icon from '../../common/icons/Icon'
 import PageBand from '../../common/layout/PageBand'
 import { ComplaintItem, ListLoading } from '../list/MyComplaintsPage'
 import list from '../list/MyComplaints.module.css'
-import { useMyComplaints } from '../useComplaintsData'
+import Pager from '../list/Pager'
+import { FILTERS, useListPosition, usePageOfList } from '../list/useListPosition'
+import { useComplaintList } from '../useComplaintsData'
 import styles from './DepartmentQueue.module.css'
 
-const FILTERS = ['ALL', 'RECEIVED', 'IN_PROGRESS', 'RESOLVED', 'REJECTED']
-
-function countByStatus(complaints) {
-  const counts = Object.fromEntries(FILTERS.map((filter) => [filter, 0]))
-  counts.ALL = complaints.length
-  for (const complaint of complaints) counts[complaint.status] += 1
-  return counts
+function countsWithAll(statusCounts) {
+  const all = Object.values(statusCounts).reduce((sum, count) => sum + count, 0)
+  return { ALL: all, ...statusCounts }
 }
 
 function QueueProblem({ problem, onRetry }) {
@@ -71,12 +69,15 @@ function StatusFilter({ value, counts, onChange }) {
 
 export default function DepartmentQueuePage() {
   const { t, i18n } = useTranslation('complaints')
-  const { status, complaints, categoryNames, problem, retry } = useMyComplaints(i18n.resolvedLanguage)
-  const [filter, setFilter] = useState('ALL')
+  const position = useListPosition()
+  const { filter, show } = position
+  const queue = useComplaintList(filter, position.page)
+  const { headingRef, busy, goTo } = usePageOfList(queue, position)
+  const { status, result, shownFilter, shownPage, categoryNames, problem, retry } = queue
   const countId = useId()
   const title = t('queue.title')
   const ready = status === 'ready'
-  const shown = ready ? complaints.filter((complaint) => filter === 'ALL' || complaint.status === filter) : []
+  const counts = ready ? countsWithAll(result.statusCounts) : null
 
   return (
     <>
@@ -96,19 +97,22 @@ export default function DepartmentQueuePage() {
       <div className={cx('wrap', list.content)}>
         {status === 'loading' && <ListLoading />}
         {status === 'error' && <QueueProblem problem={problem} onRetry={retry} />}
-        {ready && complaints.length === 0 && <QueueEmpty />}
-        {ready && complaints.length > 0 && (
+        {ready && counts.ALL === 0 && <QueueEmpty />}
+        {ready && counts.ALL > 0 && (
           <>
-            <StatusFilter value={filter} counts={countByStatus(complaints)} onChange={setFilter} />
-            <section aria-labelledby={countId}>
-              <h2 id={countId} className={list.count} aria-live="polite">
-                {t('list.count', { count: shown.length })}
+            <StatusFilter value={filter} counts={counts} onChange={(next) => show(next, 1)} />
+            <section aria-labelledby={countId} aria-busy={busy}>
+              <h2 id={countId} ref={headingRef} tabIndex={-1} className={list.count} aria-live="polite">
+                {t('list.count', {
+                  count: result.totalItems,
+                  formatted: formatNumber(result.totalItems, i18n.resolvedLanguage),
+                })}
               </h2>
-              {shown.length === 0 ? (
-                <p className={styles.none}>{t('queue.noneWithStatus', { status: t(`status.${filter}`) })}</p>
+              {result.totalItems === 0 ? (
+                <p className={styles.none}>{t('queue.noneWithStatus', { status: t(`status.${shownFilter}`) })}</p>
               ) : (
-                <ul className={list.list}>
-                  {shown.map((complaint, index) => (
+                <ul className={cx(list.list, busy && list.busy)}>
+                  {result.items.map((complaint, index) => (
                     <ComplaintItem
                       key={complaint.id}
                       complaint={complaint}
@@ -118,6 +122,7 @@ export default function DepartmentQueuePage() {
                   ))}
                 </ul>
               )}
+              <Pager page={shownPage} totalPages={result.totalPages} busy={busy} onChange={goTo} />
             </section>
           </>
         )}

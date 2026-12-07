@@ -1,10 +1,16 @@
 package com.ekolagja.eko_lagja.complaints.adapter.out.persistence;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,28 +50,71 @@ class ComplaintPersistenceAdapter implements Complaints {
 
 	@Override
 	@Transactional(readOnly = true)
-	public List<Complaint> findByResident(Long residentId, ComplaintStatus status) {
+	public List<Complaint> findByResident(Long residentId, ComplaintStatus status, int page, int size) {
 		Objects.requireNonNull(residentId, "residentId");
-		List<ComplaintJpaEntity> rows = status == null
-				? repository.findByResidentIdOrderBySubmittedAtDescIdDesc(residentId)
-				: repository.findByResidentIdAndStatusOrderBySubmittedAtDescIdDesc(residentId, status);
-		return toDomain(rows);
+		Pageable pageable = newestFirst(page, size);
+		return load(status == null
+				? repository.findRowsByResidentId(residentId, pageable)
+				: repository.findRowsByResidentIdAndStatus(residentId, status, pageable));
 	}
 
 	@Override
 	@Transactional(readOnly = true)
-	public List<Complaint> findByCategories(Collection<Long> categoryIds, ComplaintStatus status) {
+	public List<Complaint> findByCategories(Collection<Long> categoryIds, ComplaintStatus status, int page,
+			int size) {
 		Objects.requireNonNull(categoryIds, "categoryIds");
 		if (categoryIds.isEmpty()) {
 			return List.of();
 		}
-		List<ComplaintJpaEntity> rows = status == null
-				? repository.findByCategoryIdInOrderBySubmittedAtDescIdDesc(categoryIds)
-				: repository.findByCategoryIdInAndStatusOrderBySubmittedAtDescIdDesc(categoryIds, status);
-		return toDomain(rows);
+		Pageable pageable = newestFirst(page, size);
+		return load(status == null
+				? repository.findRowsByCategoryIdIn(categoryIds, pageable)
+				: repository.findRowsByCategoryIdInAndStatus(categoryIds, status, pageable));
 	}
 
-	private static List<Complaint> toDomain(List<ComplaintJpaEntity> rows) {
-		return rows.stream().map(ComplaintMapper::toDomain).toList();
+	@Override
+	@Transactional(readOnly = true)
+	public Map<ComplaintStatus, Long> countByResident(Long residentId) {
+		Objects.requireNonNull(residentId, "residentId");
+		return toMap(repository.countStatusesByResidentId(residentId));
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public Map<ComplaintStatus, Long> countByCategories(Collection<Long> categoryIds) {
+		Objects.requireNonNull(categoryIds, "categoryIds");
+		if (categoryIds.isEmpty()) {
+			return Map.of();
+		}
+		return toMap(repository.countStatusesByCategoryIdIn(categoryIds));
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public boolean hasOpenInCategory(Long categoryId) {
+		Objects.requireNonNull(categoryId, "categoryId");
+		List<ComplaintStatus> open = Arrays.stream(ComplaintStatus.values())
+				.filter(status -> !status.isClosed())
+				.toList();
+		return repository.existsByCategoryIdAndStatusIn(categoryId, open);
+	}
+
+	private static Pageable newestFirst(int page, int size) {
+		return PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "submittedAt", "id"));
+	}
+
+	private List<Complaint> load(List<ComplaintJpaRepository.Row> rows) {
+		if (rows.isEmpty()) {
+			return List.of();
+		}
+		List<Long> ids = rows.stream().map(ComplaintJpaRepository.Row::getId).toList();
+		return repository.findByIdInOrderBySubmittedAtDescIdDesc(ids).stream()
+				.map(ComplaintMapper::toDomain)
+				.toList();
+	}
+
+	private static Map<ComplaintStatus, Long> toMap(List<ComplaintJpaRepository.StatusCount> counts) {
+		return counts.stream().collect(Collectors.toMap(ComplaintJpaRepository.StatusCount::getStatus,
+				ComplaintJpaRepository.StatusCount::getTotal));
 	}
 }

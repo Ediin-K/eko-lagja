@@ -20,9 +20,13 @@ export function submitComplaint(complaint) {
   return request('/complaints', { method: 'POST', body: JSON.stringify(complaint) })
 }
 
-export function listComplaints(status) {
-  const query = status ? `?status=${encodeURIComponent(status)}` : ''
-  return request(`/complaints${query}`)
+export function listComplaints({ status, page, size } = {}) {
+  const params = new URLSearchParams()
+  if (status) params.set('status', status)
+  if (page) params.set('page', page)
+  if (size) params.set('size', size)
+  const query = params.toString()
+  return request(query ? `/complaints?${query}` : '/complaints')
 }
 
 export function getComplaint(id) {
