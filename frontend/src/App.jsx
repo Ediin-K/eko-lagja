@@ -8,6 +8,8 @@ import ComplaintDetailPage from './complaints/detail/ComplaintDetailPage'
 import ComplaintsListPage from './complaints/list/ComplaintsListPage'
 import ReportProblemPage from './complaints/report/ReportProblemPage'
 import HomePage from './home/HomePage'
+import NoticeDetailPage from './notices/detail/NoticeDetailPage'
+import NoticesListPage from './notices/list/NoticesListPage'
 import SettingsPage from './settings/SettingsPage'
 
 const DevUserSwitch = import.meta.env.DEV ? lazy(() => import('./dev/DevUserSwitch')) : null
@@ -19,7 +21,8 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route index element={<HomePage />} />
           <Route path="settings" element={<SettingsPage />} />
-          <Route path="notices" element={<PlaceholderPage key="notices" titleKey="common:modules.notices" />} />
+          <Route path="notices" element={<NoticesListPage />} />
+          <Route path="notices/:id" element={<NoticeDetailPage />} />
           <Route path="complaints" element={<ComplaintsListPage />} />
           <Route path="complaints/new" element={<ReportProblemPage />} />
           <Route path="complaints/categories" element={<CategoriesPage />} />

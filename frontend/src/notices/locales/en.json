@@ -1,0 +1,53 @@
+{
+  "list": {
+    "title": "Notices",
+    "lead": "Municipal notices for the whole municipality and for your neighbourhood.",
+    "yourNeighbourhood": "Your neighbourhood: {{name}}",
+    "loading": "Loading notices…",
+    "error": "The notices could not be loaded. Check your connection and try again.",
+    "retry": "Try again",
+    "count_one": "{{formatted}} active notice",
+    "count_other": "{{formatted}} active notices",
+    "empty": {
+      "title": "No notices right now",
+      "body": "When the municipality publishes something for your neighbourhood or the whole municipality, you will find it here."
+    }
+  },
+  "notice": {
+    "urgent": "Important",
+    "validUntil": "Valid until {{date}}",
+    "scope": {
+      "municipality": "Whole municipality",
+      "yourNeighbourhood": "Your neighbourhood",
+      "neighbourhoods_one": "{{count}} neighbourhood",
+      "neighbourhoods_other": "{{count}} neighbourhoods"
+    }
+  },
+  "detail": {
+    "back": "All notices",
+    "loading": "Loading the notice…",
+    "error": "The notice could not be loaded. Check your connection and try again.",
+    "retry": "Try again",
+    "notFound": {
+      "title": "Notice not found",
+      "body": "This notice is no longer active or does not exist."
+    },
+    "published": "Published on {{date}}",
+    "details": "Details",
+    "category": "Category",
+    "scope": "Who it is for",
+    "scopeText": {
+      "municipality": "For the whole municipality",
+      "yourNeighbourhood": "For your neighbourhood, {{name}}",
+      "neighbourhoods_one": "For {{count}} neighbourhood",
+      "neighbourhoods_other": "For {{count}} neighbourhoods"
+    },
+    "validUntil": "Valid until",
+    "files": "Files",
+    "newTab": "opens in a new tab",
+    "size": {
+      "kb": "{{size}} KB",
+      "mb": "{{size}} MB"
+    }
+  }
+}
