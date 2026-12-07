@@ -226,7 +226,7 @@
 }
 
 .pin {
-  font-variant-numeric: tabular-nums;
+  padding-top: 4px;
 }
 
 .privacy {

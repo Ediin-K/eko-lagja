@@ -41,5 +41,22 @@
     "tag": "Neighbourly help",
     "where": "{{place}} · {{when}}",
     "offer": "Offer help"
+  },
+  "map": {
+    "question": "Show a map of your area?",
+    "explanation": "The map comes from OpenStreetMap, which receives the area around you. EkoLagja does not save this location. Your neighbourhood stays as set in your account. You can change this in Settings.",
+    "yes": "Yes",
+    "notNow": "Not now",
+    "locating": "Searching…",
+    "shown": "The map is shown.",
+    "later": "You can show the map in Settings.",
+    "openSettings": "Open Settings",
+    "close": "Close",
+    "errors": {
+      "DENIED": "Location access was not allowed. You can try again in Settings.",
+      "UNAVAILABLE": "Your location was not found. You can try again in Settings.",
+      "TIMEOUT": "Finding your location took too long. You can try again in Settings.",
+      "UNSUPPORTED": "This browser does not give a location."
+    }
   }
 }

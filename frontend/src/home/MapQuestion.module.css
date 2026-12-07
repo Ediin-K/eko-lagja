@@ -1,0 +1,92 @@
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 640px;
+  margin-top: 16px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--sun-tint);
+  color: var(--ink);
+}
+
+.title {
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.text,
+.problem {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.text {
+  color: var(--ink-soft);
+}
+
+.problem {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.actions .yes {
+  min-width: 96px;
+  background: var(--leaf);
+  color: var(--leaf-ink);
+}
+
+.actions .yes[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.actions .quiet {
+  background: transparent;
+  color: var(--leaf-text);
+}
+
+@media (min-width: 960px) {
+  .question {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 32px;
+    align-items: center;
+    max-width: none;
+  }
+
+  .question > * {
+    grid-column: 1;
+  }
+
+  .question > .actions {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin-top: 0;
+  }
+}

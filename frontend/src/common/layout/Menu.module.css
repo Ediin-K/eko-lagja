@@ -143,3 +143,17 @@
     margin-left: 8px;
   }
 }
+
+@media (min-width: 960px) and (max-width: 1099.98px) {
+  .topMenu {
+    gap: 2px;
+  }
+
+  .topLink {
+    padding: 0 9px;
+  }
+
+  .topBadge {
+    margin-left: 5px;
+  }
+}

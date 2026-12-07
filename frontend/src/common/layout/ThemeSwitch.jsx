@@ -1,23 +1,20 @@
-import { useRef, useState } from 'react'
+import { useRef, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import Icon from '../icons/Icon'
-import { applyTheme, currentTheme } from '../theme'
+import { applyTheme, currentTheme, subscribeTheme } from '../theme'
 import styles from './ThemeSwitch.module.css'
 
 const REVEAL_MS = 360
 
 export default function ThemeSwitch() {
   const { t } = useTranslation('common')
-  const [theme, setTheme] = useState(currentTheme)
+  const theme = useSyncExternalStore(subscribeTheme, currentTheme)
   const buttonRef = useRef(null)
 
   function toggle() {
     const next = theme === 'dark' ? 'light' : 'dark'
-    const switchTheme = () => {
-      applyTheme(next)
-      flushSync(() => setTheme(next))
-    }
+    const switchTheme = () => flushSync(() => applyTheme(next))
     const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (typeof document.startViewTransition !== 'function' || lessMotion) {
       switchTheme()

@@ -76,5 +76,14 @@
     "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     "monthsShort": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+  },
+  "settings": "Settings",
+  "map": {
+    "attribution": "© <osm>OpenStreetMap</osm> contributors",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "loading": "Loading the map…",
+    "failed": "The map did not load. Check your connection and reload the page.",
+    "tilesFailed": "Some parts of the map did not load. Check your connection."
   }
 }

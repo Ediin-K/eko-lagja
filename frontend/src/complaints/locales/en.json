@@ -63,12 +63,14 @@
     "backQueue": "Department complaints",
     "response": "Municipality's reply",
     "respondedAt": "Sent on {{date}}",
-    "assignedTo": "Handled by"
+    "assignedTo": "Handled by",
+    "pinText": "The map shows the point of the problem. Address: {{address}}. Coordinates: {{latitude}}, {{longitude}}.",
+    "pinMap": "Map with the place of the problem"
   },
   "report": {
     "title": "Report a problem",
     "lead": "Tell us what is wrong in the neighbourhood. Municipal staff review it and let you know when its status changes.",
-    "allRequired": "All fields are required.",
+    "allRequired": "All fields are required, except the point on the map.",
     "loading": "Loading…",
     "loadError": "The form did not load. Check your connection and try again.",
     "retry": "Try again",
@@ -127,7 +129,27 @@
       "view": "View complaint",
       "another": "Report another problem"
     },
-    "noCategories": "There are no complaint categories yet, so a complaint can't be sent. Try again later."
+    "noCategories": "There are no complaint categories yet, so a complaint can't be sent. Try again later.",
+    "location": {
+      "label": "Point on the map (optional)",
+      "hint": "The point helps staff find the place. The map is loaded from OpenStreetMap, which receives the area you are looking at.",
+      "useMine": "Use my location",
+      "choose": "Choose on the map",
+      "howTo": "Tap the map to place the pin, or drag the pin. With a keyboard: arrow keys move the map, + and − zoom, then place the pin in the centre.",
+      "mapLabel": "Map for choosing where the problem is",
+      "placeCentre": "Place pin in the centre",
+      "remove": "Remove pin",
+      "locating": "Finding your location…",
+      "placed": "Pin placed: {{latitude}}, {{longitude}}",
+      "removed": "Pin removed.",
+      "noPin": "No pin yet.",
+      "errors": {
+        "DENIED": "You did not allow access to your location. You can choose the place on the map yourself.",
+        "UNAVAILABLE": "Your location could not be found. Choose the place on the map yourself.",
+        "TIMEOUT": "Finding your location took too long. Try again or choose the place on the map.",
+        "UNSUPPORTED": "This browser does not give a location. Choose the place on the map yourself."
+      }
+    }
   },
   "queue": {
     "title": "Department complaints",

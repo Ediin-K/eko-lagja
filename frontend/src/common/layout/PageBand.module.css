@@ -1,5 +1,6 @@
 .band {
   position: relative;
+  isolation: isolate;
   padding-top: var(--bar-height);
   padding-bottom: 34px;
   color: var(--hero-ink);

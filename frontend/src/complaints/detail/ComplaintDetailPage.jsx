@@ -12,6 +12,7 @@ import { officialName } from '../staff/staffRules'
 import StatusBadge from '../ui/StatusBadge'
 import { useComplaint } from '../useComplaintsData'
 import ComplaintHistory from './ComplaintHistory'
+import LocationMap from './LocationMap'
 import styles from './ComplaintDetail.module.css'
 
 function hasPin(complaint) {
@@ -128,7 +129,11 @@ function DetailsSection({ complaint, categoryName, className }) {
           <div className={styles.fact}>
             <dt>{t('detail.pin')}</dt>
             <dd className={styles.pin}>
-              {complaint.latitude.toFixed(5)}, {complaint.longitude.toFixed(5)}
+              <LocationMap
+                latitude={complaint.latitude}
+                longitude={complaint.longitude}
+                address={complaint.address}
+              />
             </dd>
           </div>
         )}

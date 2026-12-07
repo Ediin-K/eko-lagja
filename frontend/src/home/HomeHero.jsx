@@ -10,14 +10,14 @@ function greetingKey(hour) {
   return 'greeting.evening'
 }
 
-export default function HomeHero({ resident }) {
+export default function HomeHero({ resident, markerRef }) {
   const { t } = useTranslation('home')
   const [hour] = useState(() => new Date().getHours())
   const greeting = t(greetingKey(hour))
 
   return (
     <>
-      <span className={styles.pin} aria-hidden="true" />
+      <span ref={markerRef} className={styles.pin} aria-hidden="true" />
       <div className={`wrap ${styles.hero}`}>
         <div className={`${styles.hello} rise`}>
           <h1 className={styles.greeting} tabIndex={-1}>

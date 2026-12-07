@@ -76,5 +76,14 @@
     "months": ["janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"],
     "monthsShort": ["jan", "shk", "mar", "pri", "maj", "qer", "korr", "gush", "sht", "tet", "nën", "dhj"],
     "weekdays": ["e diel", "e hënë", "e martë", "e mërkurë", "e enjte", "e premte", "e shtunë"]
+  },
+  "settings": "Cilësimet",
+  "map": {
+    "attribution": "© <osm>OpenStreetMap</osm> dhe kontribuesit",
+    "zoomIn": "Zmadho hartën",
+    "zoomOut": "Zvogëlo hartën",
+    "loading": "Po ngarkohet harta…",
+    "failed": "Harta nuk u ngarkua. Kontrollo lidhjen dhe ringarko faqen.",
+    "tilesFailed": "Disa pjesë të hartës nuk u ngarkuan. Kontrollo lidhjen."
   }
 }

@@ -42,3 +42,10 @@
 .option[aria-pressed='true'] {
   color: var(--hero-bg);
 }
+
+@media (max-width: 439.98px) {
+  .thumb,
+  .option {
+    width: 40px;
+  }
+}
