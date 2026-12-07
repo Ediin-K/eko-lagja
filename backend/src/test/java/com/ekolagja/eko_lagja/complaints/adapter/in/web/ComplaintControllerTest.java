@@ -110,6 +110,7 @@ class ComplaintControllerTest {
 	@Test
 	void administratorMovesACategoryToAnotherDepartment() throws Exception {
 		Long complaintId = submittedComplaintId();
+		changeStatus(HANDLING_OFFICIAL, complaintId, statusOnly("REJECTED")).andExpect(status().isNoContent());
 
 		updateCategory(ADMINISTRATOR, "2",
 				"{\"name\": \"Lights\", \"description\": \"Dark streets\", \"departmentId\": 1}")
@@ -119,6 +120,69 @@ class ComplaintControllerTest {
 				.andExpect(status().isOk());
 		mvc.perform(get("/api/complaints/{id}", complaintId).headers(HANDLING_OFFICIAL))
 				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void aCategoryWithOpenComplaintsCannotMove() throws Exception {
+		Long complaintId = submittedComplaintId();
+
+		updateCategory(ADMINISTRATOR, "2",
+				"{\"name\": \"Lights\", \"description\": \"Dark streets\", \"departmentId\": 1}")
+				.andExpect(status().isConflict())
+				.andExpect(jsonPath("$.error").value("CATEGORY_HAS_OPEN_COMPLAINTS"))
+				.andExpect(jsonPath("$.field").value("departmentId"));
+
+		mvc.perform(get("/api/complaints/{id}", complaintId).headers(HANDLING_OFFICIAL))
+				.andExpect(status().isOk());
+		mvc.perform(get("/api/complaints/{id}", complaintId).headers(OTHER_OFFICIAL))
+				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void aNewComplaintIsAssignedToACoveringOfficial() throws Exception {
+		Long id = submittedComplaintId(RESIDENT, IN_NEIGHBOURHOOD_1);
+
+		getComplaint(RESIDENT, id.toString())
+				.andExpect(jsonPath("$.status").value("RECEIVED"))
+				.andExpect(jsonPath("$.assignedOfficial.id").value(21));
+	}
+
+	@Test
+	void listsArePagedAndCountEveryStatus() throws Exception {
+		Long oldest = submittedComplaintId(LISTING_RESIDENT, VALID);
+		Long middle = submittedComplaintId(LISTING_RESIDENT, VALID);
+		Long newest = submittedComplaintId(LISTING_RESIDENT, VALID);
+		changeStatus(HANDLING_OFFICIAL, middle, statusOnly("IN_PROGRESS")).andExpect(status().isNoContent());
+
+		assertThat(listedIds(LISTING_RESIDENT, "?size=2")).containsExactly(newest, middle);
+		listComplaints(LISTING_RESIDENT, "?size=2&page=1")
+				.andExpect(jsonPath("$.items[0].id").value(oldest))
+				.andExpect(jsonPath("$.page").value(1))
+				.andExpect(jsonPath("$.size").value(2))
+				.andExpect(jsonPath("$.totalItems").value(3))
+				.andExpect(jsonPath("$.totalPages").value(2))
+				.andExpect(jsonPath("$.statusCounts.RECEIVED").value(2))
+				.andExpect(jsonPath("$.statusCounts.IN_PROGRESS").value(1))
+				.andExpect(jsonPath("$.statusCounts.RESOLVED").value(0))
+				.andExpect(jsonPath("$.statusCounts.REJECTED").value(0));
+		listComplaints(LISTING_RESIDENT, "?status=RECEIVED&size=1&page=1")
+				.andExpect(jsonPath("$.items[0].id").value(oldest))
+				.andExpect(jsonPath("$.totalItems").value(2))
+				.andExpect(jsonPath("$.statusCounts.IN_PROGRESS").value(1));
+		listComplaints(LISTING_RESIDENT, "")
+				.andExpect(jsonPath("$.size").value(10));
+	}
+
+	@Test
+	void badPageParametersNameTheField() throws Exception {
+		for (String[] wrong : new String[][] { { "?page=-1", "page" }, { "?page=two", "page" },
+				{ "?size=0", "size" }, { "?size=51", "size" }, { "?size=99999999999", "size" } }) {
+			listComplaints(LISTING_RESIDENT, wrong[0])
+					.andExpect(status().isBadRequest())
+					.andExpect(jsonPath("$.error").value("INVALID_COMPLAINT"))
+					.andExpect(jsonPath("$.field").value(wrong[1]))
+					.andExpect(jsonPath("$.reason").value("INVALID"));
+		}
 	}
 
 	@Test
@@ -362,16 +426,16 @@ class ComplaintControllerTest {
 
 		listComplaints(LISTING_RESIDENT, "")
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.length()").value(2))
-				.andExpect(jsonPath("$[0].id").value(newer))
-				.andExpect(jsonPath("$[0].title").value("Broken street light"))
-				.andExpect(jsonPath("$[0].status").value("RECEIVED"))
-				.andExpect(jsonPath("$[0].categoryId").value(3))
-				.andExpect(jsonPath("$[0].address").value("Rruga B 12"))
-				.andExpect(jsonPath("$[0].submittedAt").isString())
-				.andExpect(jsonPath("$[0].description").doesNotExist())
-				.andExpect(jsonPath("$[0].residentId").doesNotExist())
-				.andExpect(jsonPath("$[1].id").value(older));
+				.andExpect(jsonPath("$.items.length()").value(2))
+				.andExpect(jsonPath("$.items[0].id").value(newer))
+				.andExpect(jsonPath("$.items[0].title").value("Broken street light"))
+				.andExpect(jsonPath("$.items[0].status").value("RECEIVED"))
+				.andExpect(jsonPath("$.items[0].categoryId").value(3))
+				.andExpect(jsonPath("$.items[0].address").value("Rruga B 12"))
+				.andExpect(jsonPath("$.items[0].submittedAt").isString())
+				.andExpect(jsonPath("$.items[0].description").doesNotExist())
+				.andExpect(jsonPath("$.items[0].residentId").doesNotExist())
+				.andExpect(jsonPath("$.items[1].id").value(older));
 	}
 
 	@Test
@@ -523,7 +587,7 @@ class ComplaintControllerTest {
 		}
 		expectInvalidOfficial(assign(MIMOZA, id, "{}"), "MISSING");
 
-		getComplaint(MIMOZA, id.toString()).andExpect(jsonPath("$.assignedOfficial").doesNotExist());
+		getComplaint(MIMOZA, id.toString()).andExpect(jsonPath("$.assignedOfficial.id").value(21));
 	}
 
 	@Test
@@ -647,7 +711,7 @@ class ComplaintControllerTest {
 		}
 
 		getComplaint(MIMOZA, id.toString())
-				.andExpect(jsonPath("$.assignedOfficial").doesNotExist())
+				.andExpect(jsonPath("$.assignedOfficial.id").value(21))
 				.andExpect(jsonPath("$.officialResponse").doesNotExist())
 				.andExpect(jsonPath("$.staff.internalNotes").isEmpty());
 	}
@@ -672,7 +736,7 @@ class ComplaintControllerTest {
 		}
 
 		getComplaint(MIMOZA, id.toString())
-				.andExpect(jsonPath("$.assignedOfficial").doesNotExist())
+				.andExpect(jsonPath("$.assignedOfficial.id").value(21))
 				.andExpect(jsonPath("$.officialResponse").doesNotExist())
 				.andExpect(jsonPath("$.staff.internalNotes").isEmpty());
 	}
@@ -709,7 +773,7 @@ class ComplaintControllerTest {
 		String body = listComplaints(headers, query)
 				.andExpect(status().isOk())
 				.andReturn().getResponse().getContentAsString();
-		List<Number> ids = JsonPath.read(body, "$[*].id");
+		List<Number> ids = JsonPath.read(body, "$.items[*].id");
 		return ids.stream().map(Number::longValue).toList();
 	}
 

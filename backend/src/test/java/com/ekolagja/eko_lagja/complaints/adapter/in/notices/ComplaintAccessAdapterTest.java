@@ -133,12 +133,28 @@ class ComplaintAccessAdapterTest {
 		}
 
 		@Override
-		public List<Complaint> findByResident(Long residentId, ComplaintStatus status) {
+		public List<Complaint> findByResident(Long residentId, ComplaintStatus status, int page, int size) {
 			throw new UnsupportedOperationException();
 		}
 
 		@Override
-		public List<Complaint> findByCategories(Collection<Long> categoryIds, ComplaintStatus status) {
+		public Map<ComplaintStatus, Long> countByResident(Long residentId) {
+			throw new UnsupportedOperationException();
+		}
+
+		@Override
+		public Map<ComplaintStatus, Long> countByCategories(Collection<Long> categoryIds) {
+			throw new UnsupportedOperationException();
+		}
+
+		@Override
+		public boolean hasOpenInCategory(Long categoryId) {
+			throw new UnsupportedOperationException();
+		}
+
+		@Override
+		public List<Complaint> findByCategories(Collection<Long> categoryIds, ComplaintStatus status, int page,
+				int size) {
 			throw new UnsupportedOperationException();
 		}
 	}

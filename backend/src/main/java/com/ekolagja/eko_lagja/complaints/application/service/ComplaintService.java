@@ -3,14 +3,20 @@ package com.ekolagja.eko_lagja.complaints.application.service;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ekolagja.eko_lagja.complaints.application.port.in.AddInternalNoteUseCase;
 import com.ekolagja.eko_lagja.complaints.application.port.in.AssignComplaintUseCase;
+import com.ekolagja.eko_lagja.complaints.application.port.in.CategoryHasOpenComplaintsException;
 import com.ekolagja.eko_lagja.complaints.application.port.in.CategoryNotFoundException;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ChangeStatusUseCase;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintDetails;
@@ -18,6 +24,7 @@ import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintDetails.In
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintDetails.Official;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintDetails.StaffDetails;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintNotFoundException;
+import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintPage;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintSummary;
 import com.ekolagja.eko_lagja.complaints.application.port.in.GetComplaintUseCase;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ListComplaintsUseCase;
@@ -81,12 +88,12 @@ public class ComplaintService
 		Complaint complaint = Complaint.submit(command.title(), command.description(), command.address(),
 				command.latitude(), command.longitude(), residentId, command.categoryId(),
 				command.neighbourhoodId(), now());
-		if (categories.findById(command.categoryId()).isEmpty()) {
-			throw new InvalidComplaintException("categoryId", Reason.UNKNOWN);
-		}
+		ComplaintCategory category = categories.findById(command.categoryId())
+				.orElseThrow(() -> new InvalidComplaintException("categoryId", Reason.UNKNOWN));
 		if (!neighbourhoods.exists(command.neighbourhoodId())) {
 			throw new InvalidComplaintException("neighbourhoodId", Reason.UNKNOWN);
 		}
+		responsibleOfficial(category.departmentId(), command.neighbourhoodId()).ifPresent(complaint::assignTo);
 		return complaints.save(complaint).getId();
 	}
 
@@ -94,8 +101,12 @@ public class ComplaintService
 	@Transactional
 	public void changeStatus(Long complaintId, ComplaintStatus newStatus, String note) {
 		Complaint complaint = findComplaint(complaintId);
-		requireHandling(complaint, departmentOf(complaint));
+		Long departmentId = departmentOf(complaint);
+		requireHandling(complaint, departmentId);
 		StatusChange change = complaint.changeStatus(newStatus, note, now());
+		if (change.fromStatus().isClosed()) {
+			replaceOfficialWhoNoLongerCovers(complaint, departmentId);
+		}
 		complaints.save(complaint);
 		events.publishEvent(new ComplaintStatusChanged(complaint.getId(), complaint.getResidentId(),
 				change.fromStatus().name(), change.toStatus().name(), change.changedAt()));
@@ -136,19 +147,22 @@ public class ComplaintService
 	}
 
 	@Override
-	public List<ComplaintSummary> listComplaints(ComplaintStatus status) {
-		List<Complaint> found;
+	@Transactional(readOnly = true)
+	public ComplaintPage listComplaints(ComplaintStatus status, int page, int size) {
 		if (currentUser.isOfficial()) {
 			Long departmentId = currentUser.departmentId()
 					.orElseThrow(() -> new NotAllowedException("an official without a department has no queue"));
+			requireValidPage(page, size);
 			List<Long> categoryIds = categories.findByDepartment(departmentId).stream()
 					.map(ComplaintCategory::id)
 					.toList();
-			found = complaints.findByCategories(categoryIds, status);
-		} else {
-			found = complaints.findByResident(currentResidentId(), status);
+			return pageOf(status, page, size, complaints.countByCategories(categoryIds),
+					() -> complaints.findByCategories(categoryIds, status, page, size));
 		}
-		return found.stream().map(ComplaintService::summaryOf).toList();
+		Long residentId = currentResidentId();
+		requireValidPage(page, size);
+		return pageOf(status, page, size, complaints.countByResident(residentId),
+				() -> complaints.findByResident(residentId, status, page, size));
 	}
 
 	@Override
@@ -186,8 +200,12 @@ public class ComplaintService
 		requireCategoryManager();
 		ComplaintCategory category = categories.findById(categoryId)
 				.orElseThrow(() -> new CategoryNotFoundException(categoryId));
+		Long previousDepartmentId = category.departmentId();
 		category.update(name, description, departmentId);
 		requireDepartment(departmentId);
+		if (!previousDepartmentId.equals(departmentId) && complaints.hasOpenInCategory(categoryId)) {
+			throw new CategoryHasOpenComplaintsException(categoryId);
+		}
 		categories.save(category);
 	}
 
@@ -205,6 +223,44 @@ public class ComplaintService
 		return departments.ids().stream()
 				.map(id -> new Department(id, departments.nameOf(id)))
 				.toList();
+	}
+
+	private Optional<Long> responsibleOfficial(Long departmentId, Long neighbourhoodId) {
+		return responsibleStaff.officialsFor(departmentId, neighbourhoodId).stream()
+				.min(Comparator.naturalOrder());
+	}
+
+	private void replaceOfficialWhoNoLongerCovers(Complaint complaint, Long departmentId) {
+		Long officialId = complaint.getAssignedOfficialId();
+		if (officialId == null || responsibleStaff.covers(officialId, departmentId, complaint.getNeighbourhoodId())) {
+			return;
+		}
+		responsibleOfficial(departmentId, complaint.getNeighbourhoodId())
+				.ifPresentOrElse(complaint::assignTo, complaint::unassign);
+	}
+
+	private static void requireValidPage(int page, int size) {
+		if (page < 0) {
+			throw new InvalidComplaintException("page", Reason.INVALID);
+		}
+		if (size < 1 || size > MAX_PAGE_SIZE) {
+			throw new InvalidComplaintException("size", Reason.INVALID);
+		}
+	}
+
+	private static ComplaintPage pageOf(ComplaintStatus status, int page, int size,
+			Map<ComplaintStatus, Long> counted, Supplier<List<Complaint>> found) {
+		Map<ComplaintStatus, Long> counts = new EnumMap<>(ComplaintStatus.class);
+		Arrays.stream(ComplaintStatus.values())
+				.forEach(value -> counts.put(value, counted.getOrDefault(value, 0L)));
+		long total = status == null
+				? counts.values().stream().mapToLong(Long::longValue).sum()
+				: counts.get(status);
+		List<ComplaintSummary> items = (long) page * size < total
+				? found.get().stream().map(ComplaintService::summaryOf).toList()
+				: List.of();
+		int totalPages = Math.toIntExact((total + size - 1) / size);
+		return new ComplaintPage(items, page, size, total, totalPages, counts);
 	}
 
 	private void requireCategoryManager() {

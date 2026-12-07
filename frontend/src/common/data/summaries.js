@@ -47,7 +47,9 @@ export async function getLatestNotice(language) {
 export async function getMyLatestComplaint() {
   if (currentUser()?.role === 'OFFICIAL') return null
   try {
-    const [latest] = await listComplaints()
+    const {
+      items: [latest],
+    } = await listComplaints({ size: 1 })
     return latest ? await getComplaint(latest.id) : null
   } catch {
     return null

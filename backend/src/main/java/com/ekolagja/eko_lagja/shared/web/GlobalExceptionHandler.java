@@ -1,4 +1,4 @@
-package com.ekolagja.eko_lagja.exception;
+package com.ekolagja.eko_lagja.shared.web;
 
 import java.util.Map;
 import org.springframework.http.HttpStatus;

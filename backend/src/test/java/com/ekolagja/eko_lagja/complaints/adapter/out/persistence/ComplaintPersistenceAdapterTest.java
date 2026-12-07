@@ -7,6 +7,7 @@ import static com.ekolagja.eko_lagja.complaints.domain.ComplaintStatus.RESOLVED;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.entry;
 
 import java.time.Instant;
 import java.util.List;
@@ -174,9 +175,9 @@ class ComplaintPersistenceAdapterTest {
 		stored(OTHER_RESIDENT_ID, CATEGORY_ID, SECOND_CHANGE_AT);
 		clearCache();
 
-		assertThat(complaints.findByResident(RESIDENT_ID, null)).extracting(Complaint::getId)
+		assertThat(complaints.findByResident(RESIDENT_ID, null, 0, 50)).extracting(Complaint::getId)
 				.containsExactly(newer, older);
-		assertThat(complaints.findByResident(999L, null)).isEmpty();
+		assertThat(complaints.findByResident(999L, null, 0, 50)).isEmpty();
 	}
 
 	@Test
@@ -185,9 +186,9 @@ class ComplaintPersistenceAdapterTest {
 		Long second = stored(RESIDENT_ID, CATEGORY_ID, SUBMITTED_AT);
 		clearCache();
 
-		assertThat(complaints.findByResident(RESIDENT_ID, null)).extracting(Complaint::getId)
+		assertThat(complaints.findByResident(RESIDENT_ID, null, 0, 50)).extracting(Complaint::getId)
 				.containsExactly(second, first);
-		assertThat(complaints.findByCategories(List.of(CATEGORY_ID), null)).extracting(Complaint::getId)
+		assertThat(complaints.findByCategories(List.of(CATEGORY_ID), null, 0, 50)).extracting(Complaint::getId)
 				.containsExactly(second, first);
 	}
 
@@ -197,11 +198,11 @@ class ComplaintPersistenceAdapterTest {
 		Long resolved = stored(RESIDENT_ID, CATEGORY_ID, FIRST_CHANGE_AT, IN_PROGRESS, RESOLVED);
 		clearCache();
 
-		assertThat(complaints.findByResident(RESIDENT_ID, RECEIVED)).extracting(Complaint::getId)
+		assertThat(complaints.findByResident(RESIDENT_ID, RECEIVED, 0, 50)).extracting(Complaint::getId)
 				.containsExactly(received);
-		assertThat(complaints.findByResident(RESIDENT_ID, RESOLVED)).extracting(Complaint::getId)
+		assertThat(complaints.findByResident(RESIDENT_ID, RESOLVED, 0, 50)).extracting(Complaint::getId)
 				.containsExactly(resolved);
-		assertThat(complaints.findByResident(RESIDENT_ID, REJECTED)).isEmpty();
+		assertThat(complaints.findByResident(RESIDENT_ID, REJECTED, 0, 50)).isEmpty();
 	}
 
 	@Test
@@ -211,14 +212,59 @@ class ComplaintPersistenceAdapterTest {
 		Long third = stored(RESIDENT_ID, CATEGORY_ID, SECOND_CHANGE_AT);
 		clearCache();
 
-		assertThat(complaints.findByCategories(List.of(CATEGORY_ID, OTHER_CATEGORY_ID), null))
+		assertThat(complaints.findByCategories(List.of(CATEGORY_ID, OTHER_CATEGORY_ID), null, 0, 50))
 				.extracting(Complaint::getId).containsExactly(third, second, first);
-		assertThat(complaints.findByCategories(List.of(OTHER_CATEGORY_ID), null))
+		assertThat(complaints.findByCategories(List.of(OTHER_CATEGORY_ID), null, 0, 50))
 				.extracting(Complaint::getId).containsExactly(second);
-		assertThat(complaints.findByCategories(List.of(CATEGORY_ID, OTHER_CATEGORY_ID), IN_PROGRESS))
+		assertThat(complaints.findByCategories(List.of(CATEGORY_ID, OTHER_CATEGORY_ID), IN_PROGRESS, 0, 50))
 				.extracting(Complaint::getId).containsExactly(second);
-		assertThat(complaints.findByCategories(List.of(UNUSED_CATEGORY_ID), null)).isEmpty();
-		assertThat(complaints.findByCategories(List.of(), null)).isEmpty();
+		assertThat(complaints.findByCategories(List.of(UNUSED_CATEGORY_ID), null, 0, 50)).isEmpty();
+		assertThat(complaints.findByCategories(List.of(), null, 0, 50)).isEmpty();
+	}
+
+	@Test
+	void pagesSplitTheListNewestFirstWithoutRepeatingOrSkipping() {
+		Long oldest = stored(RESIDENT_ID, CATEGORY_ID, SUBMITTED_AT);
+		Long middle = stored(RESIDENT_ID, CATEGORY_ID, FIRST_CHANGE_AT, IN_PROGRESS);
+		Long sameTime = stored(RESIDENT_ID, CATEGORY_ID, FIRST_CHANGE_AT);
+		Long newest = stored(RESIDENT_ID, CATEGORY_ID, SECOND_CHANGE_AT);
+		clearCache();
+
+		assertThat(complaints.findByResident(RESIDENT_ID, null, 0, 3)).extracting(Complaint::getId)
+				.containsExactly(newest, sameTime, middle);
+		assertThat(complaints.findByResident(RESIDENT_ID, null, 1, 3)).extracting(Complaint::getId)
+				.containsExactly(oldest);
+		assertThat(complaints.findByResident(RESIDENT_ID, null, 2, 3)).isEmpty();
+		assertThat(complaints.findByCategories(List.of(CATEGORY_ID), RECEIVED, 1, 2)).extracting(Complaint::getId)
+				.containsExactly(oldest);
+	}
+
+	@Test
+	void countsGroupByStatusWithinTheResidentOrTheCategories() {
+		stored(RESIDENT_ID, CATEGORY_ID, SUBMITTED_AT);
+		stored(RESIDENT_ID, OTHER_CATEGORY_ID, FIRST_CHANGE_AT, IN_PROGRESS);
+		stored(OTHER_RESIDENT_ID, CATEGORY_ID, SECOND_CHANGE_AT);
+		clearCache();
+
+		assertThat(complaints.countByResident(RESIDENT_ID))
+				.containsOnly(entry(RECEIVED, 1L), entry(IN_PROGRESS, 1L));
+		assertThat(complaints.countByCategories(List.of(CATEGORY_ID))).containsOnly(entry(RECEIVED, 2L));
+		assertThat(complaints.countByCategories(List.of())).isEmpty();
+	}
+
+	@Test
+	void aCategoryHasOpenComplaintsOnlyWhileOneIsReceivedOrInProgress() {
+		stored(RESIDENT_ID, CATEGORY_ID, SUBMITTED_AT, IN_PROGRESS, RESOLVED);
+		stored(RESIDENT_ID, CATEGORY_ID, FIRST_CHANGE_AT, REJECTED);
+		stored(RESIDENT_ID, OTHER_CATEGORY_ID, SECOND_CHANGE_AT);
+		clearCache();
+
+		assertThat(complaints.hasOpenInCategory(CATEGORY_ID)).isFalse();
+		assertThat(complaints.hasOpenInCategory(OTHER_CATEGORY_ID)).isTrue();
+
+		stored(RESIDENT_ID, CATEGORY_ID, THIRD_CHANGE_AT, IN_PROGRESS);
+
+		assertThat(complaints.hasOpenInCategory(CATEGORY_ID)).isTrue();
 	}
 
 	@Test
@@ -232,8 +278,8 @@ class ComplaintPersistenceAdapterTest {
 		stored(RESIDENT_ID, CATEGORY_ID, FIRST_CHANGE_AT, IN_PROGRESS);
 		clearCache();
 
-		List<Complaint> byResident = complaints.findByResident(RESIDENT_ID, null);
-		List<Complaint> byCategory = complaints.findByCategories(List.of(CATEGORY_ID), IN_PROGRESS);
+		List<Complaint> byResident = complaints.findByResident(RESIDENT_ID, null, 0, 50);
+		List<Complaint> byCategory = complaints.findByCategories(List.of(CATEGORY_ID), IN_PROGRESS, 0, 50);
 
 		List<StatusChange> expected = List.of(
 				new StatusChange(RECEIVED, IN_PROGRESS, FIRST_CHANGE_AT, null),
@@ -342,13 +388,13 @@ class ComplaintPersistenceAdapterTest {
 		statistics.setStatisticsEnabled(true);
 		statistics.clear();
 
-		List<Complaint> found = complaints.findByResident(RESIDENT_ID, null);
+		List<Complaint> found = complaints.findByResident(RESIDENT_ID, null, 0, 50);
 
 		assertThat(found).hasSize(3).allSatisfy(complaint -> {
 			assertThat(complaint.getInternalNotes()).hasSize(1);
 			assertThat(complaint.getStatusChanges()).hasSize(1);
 		});
-		assertThat(statistics.getPrepareStatementCount()).isEqualTo(2);
+		assertThat(statistics.getPrepareStatementCount()).isEqualTo(3);
 		statistics.setStatisticsEnabled(false);
 	}
 
