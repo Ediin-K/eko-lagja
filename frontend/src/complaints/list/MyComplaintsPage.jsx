@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { currentUser } from '../../api/client'
 import { cx } from '../../common/cx'
 import { formatDate, formatRelative } from '../../common/format'
 import Icon from '../../common/icons/Icon'
@@ -15,12 +16,12 @@ function sentWhen(value, language, now = new Date()) {
   return now - new Date(value) < RECENT ? formatRelative(value, language, now) : formatDate(value, language, now)
 }
 
-export function ListLoading() {
+export function ListLoading({ label }) {
   const { t } = useTranslation('complaints')
   return (
     <>
       <p role="status" className="sr-only">
-        {t('list.loading')}
+        {label ?? t('list.loading')}
       </p>
       <div className={styles.list} aria-hidden="true">
         <div className={styles.skeleton} />
@@ -44,6 +45,11 @@ function ListProblem({ problem, onRetry }) {
         <button type="button" className={styles.outline} onClick={onRetry}>
           {t('list.retry')}
         </button>
+      )}
+      {notAllowed && currentUser()?.role === 'ADMINISTRATOR' && (
+        <Link to="/complaints/categories" className={styles.outline}>
+          {t('list.manageCategories')}
+        </Link>
       )}
     </div>
   )
@@ -82,7 +88,11 @@ export function ComplaintItem({ complaint, categoryName, delay }) {
       </h3>
       <div className={styles.itemFoot}>
         <p className={styles.meta}>
-          {categoryName && <span className={styles.category}>{categoryName}</span>}
+          {categoryName && (
+            <span className={styles.category} lang="sq">
+              {categoryName}
+            </span>
+          )}
           <span className={styles.place}>
             <Icon name="location_on" size={17} />
             <span>{complaint.address}</span>
@@ -95,8 +105,8 @@ export function ComplaintItem({ complaint, categoryName, delay }) {
 }
 
 export default function MyComplaintsPage() {
-  const { t, i18n } = useTranslation('complaints')
-  const { status, complaints, categoryNames, problem, retry } = useMyComplaints(i18n.resolvedLanguage)
+  const { t } = useTranslation('complaints')
+  const { status, complaints, categoryNames, problem, retry } = useMyComplaints()
   const countId = useId()
   const title = t('list.title')
 

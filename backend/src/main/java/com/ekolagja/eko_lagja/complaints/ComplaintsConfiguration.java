@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Configuration;
 import com.ekolagja.eko_lagja.complaints.application.port.out.ComplaintCategories;
 import com.ekolagja.eko_lagja.complaints.application.port.out.Complaints;
 import com.ekolagja.eko_lagja.complaints.application.port.out.CurrentUser;
+import com.ekolagja.eko_lagja.complaints.application.port.out.DepartmentDirectory;
 import com.ekolagja.eko_lagja.complaints.application.port.out.NeighbourhoodDirectory;
 import com.ekolagja.eko_lagja.complaints.application.port.out.ResidentDirectory;
 import com.ekolagja.eko_lagja.complaints.application.port.out.ResponsibleStaff;
@@ -23,9 +24,10 @@ class ComplaintsConfiguration {
 	@Bean
 	ComplaintService complaintService(Complaints complaints, ComplaintCategories categories,
 			NeighbourhoodDirectory neighbourhoods, ResidentDirectory residents, ResponsibleStaff responsibleStaff,
-			CurrentUser currentUser, AccessRules accessRules, ApplicationEventPublisher events) {
+			DepartmentDirectory departments, CurrentUser currentUser, AccessRules accessRules,
+			ApplicationEventPublisher events) {
 		return new ComplaintService(complaints, categories, neighbourhoods, residents, responsibleStaff,
-				currentUser, accessRules, events, clock);
+				departments, currentUser, accessRules, events, clock);
 	}
 
 	@Bean

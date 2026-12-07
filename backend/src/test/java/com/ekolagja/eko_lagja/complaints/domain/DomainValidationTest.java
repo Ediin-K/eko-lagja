@@ -104,4 +104,47 @@ class DomainValidationTest {
 			assertThat(exception.getReason()).isEqualTo(reason);
 		});
 	}
+
+	@Test
+	void categoryTextIsStrippedAndLimited() {
+		ComplaintCategory category = ComplaintCategory.create("  Roads  ", "  Potholes  ", 3L);
+
+		assertThat(category.id()).isNull();
+		assertThat(category.name()).isEqualTo("Roads");
+		assertThat(category.description()).isEqualTo("Potholes");
+		assertCategoryProblem("name", InvalidComplaintException.Reason.TOO_LONG,
+				() -> ComplaintCategory.create("n".repeat(101), "Potholes", 3L));
+		assertCategoryProblem("description", InvalidComplaintException.Reason.TOO_LONG,
+				() -> ComplaintCategory.create("Roads", "d".repeat(501), 3L));
+		assertCategoryProblem("departmentId", InvalidComplaintException.Reason.MISSING,
+				() -> ComplaintCategory.create("Roads", "Potholes", null));
+	}
+
+	@Test
+	void refusedCategoryUpdateChangesNothing() {
+		ComplaintCategory category = new ComplaintCategory(1L, "Roads", "Potholes", 3L);
+
+		assertCategoryProblem("description", InvalidComplaintException.Reason.MISSING,
+				() -> category.update("Water", " ", 2L));
+		assertCategoryProblem("departmentId", InvalidComplaintException.Reason.MISSING,
+				() -> category.update("Water", "Leaks", null));
+		assertThat(category.name()).isEqualTo("Roads");
+		assertThat(category.description()).isEqualTo("Potholes");
+		assertThat(category.departmentId()).isEqualTo(3L);
+
+		category.update("Water", "Leaks", 2L);
+
+		assertThat(category.name()).isEqualTo("Water");
+		assertThat(category.description()).isEqualTo("Leaks");
+		assertThat(category.departmentId()).isEqualTo(2L);
+	}
+
+	private static void assertCategoryProblem(String field, InvalidComplaintException.Reason reason,
+			org.assertj.core.api.ThrowableAssert.ThrowingCallable call) {
+		org.assertj.core.api.Assertions.assertThatThrownBy(call)
+				.isInstanceOfSatisfying(InvalidComplaintException.class, exception -> {
+					assertThat(exception.getField()).isEqualTo(field);
+					assertThat(exception.getReason()).isEqualTo(reason);
+				});
+	}
 }

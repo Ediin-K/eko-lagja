@@ -123,10 +123,10 @@ function CategoryField({ categories, value, problem, onChange }) {
               />
               <span className={styles.radio} aria-hidden="true" />
               <span className={styles.optionText}>
-                <span id={nameId} className={styles.optionName}>
+                <span id={nameId} className={styles.optionName} lang="sq">
                   {category.name}
                 </span>
-                <span id={descriptionId} className={styles.optionDescription}>
+                <span id={descriptionId} className={styles.optionDescription} lang="sq">
                   {category.description}
                 </span>
               </span>

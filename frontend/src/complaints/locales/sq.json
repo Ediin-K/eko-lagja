@@ -26,7 +26,8 @@
     "empty": {
       "title": "Nuk ke dërguar asnjë ankesë ende",
       "body": "Kur diçka nuk shkon në lagje, raportoje këtu dhe ndiq si zgjidhet."
-    }
+    },
+    "manageCategories": "Menaxho kategoritë"
   },
   "detail": {
     "back": "Ankesat e mia",
@@ -119,7 +120,8 @@
       "next": "Stafi i komunës e shqyrton së shpejti. Do të marrësh një njoftim sa herë që ndryshon gjendja.",
       "view": "Shiko ankesën",
       "another": "Raporto një problem tjetër"
-    }
+    },
+    "noCategories": "Ende nuk ka kategori ankesash, prandaj nuk mund të dërgohet ankesë. Provo përsëri më vonë."
   },
   "queue": {
     "title": "Ankesat e sektorit",
@@ -212,6 +214,53 @@
       "responseNOT_CLOSED": "Përgjigja jepet vetëm kur ankesa është zgjidhur ose refuzuar.",
       "responseALREADY_RESPONDED": "Kjo ankesë ka marrë tashmë përgjigje.",
       "noAccess": "Nuk ke më qasje në këtë ankesë.",
+      "network": "Nuk u ruajt. Kontrollo lidhjen dhe provo përsëri.",
+      "unknown": "Nuk u ruajt. Provo përsëri pak më vonë."
+    }
+  },
+  "categories": {
+    "title": "Kategoritë e ankesave",
+    "lead": "Llojet e problemeve që zgjedhin banorët. Sektori i çdo kategorie i merr ankesat e saj.",
+    "loading": "Po ngarkohen kategoritë…",
+    "loadError": "Kategoritë nuk u ngarkuan. Kontrollo lidhjen dhe provo përsëri.",
+    "notAllowed": "Kategoritë i menaxhon vetëm administratori i komunës.",
+    "retry": "Provo përsëri",
+    "count_one": "{{count}} kategori",
+    "count_other": "{{count}} kategori",
+    "empty": "Ende nuk ka asnjë kategori. Shto të parën.",
+    "handledBy": "E trajton:",
+    "departmentNumber": "Sektori nr. {{id}}",
+    "edit": "Ndrysho",
+    "addTitle": "Shto kategori",
+    "name": "Emri",
+    "nameHint": "Shkruaje në shqip: banorët e shohin ashtu siç e shkruan.",
+    "description": "Përshkrimi",
+    "descriptionHint": "Cilat probleme hyjnë në këtë kategori, në shqip.",
+    "department": "Sektori që e trajton",
+    "departmentHint": "Ankesat e kësaj kategorie shkojnë te ky sektor.",
+    "departmentMoveHint": "Po ta ndryshosh, edhe ankesat ekzistuese kalojnë te sektori i ri.",
+    "chooseDepartment": "Zgjidh një sektor",
+    "add": "Shto kategorinë",
+    "save": "Ruaj ndryshimet",
+    "cancel": "Anulo",
+    "saving": "Po ruhet…",
+    "added": "Kategoria u shtua.",
+    "saved": "Ndryshimet te “{{name}}” u ruajtën.",
+    "errors": {
+      "name": {
+        "MISSING": "Shkruaj emrin.",
+        "TOO_LONG": "Emri mund të ketë deri në {{max}} karaktere."
+      },
+      "description": {
+        "MISSING": "Shkruaj përshkrimin.",
+        "TOO_LONG": "Përshkrimi mund të ketë deri në {{max}} karaktere."
+      },
+      "departmentId": {
+        "MISSING": "Zgjidh një sektor.",
+        "UNKNOWN": "Ky sektor nuk gjendet. Zgjidh një tjetër."
+      },
+      "noAccess": "Vetëm administratori mund t’i ndryshojë kategoritë.",
+      "gone": "Kjo kategori nuk gjendet më. Ringarko faqen.",
       "network": "Nuk u ruajt. Kontrollo lidhjen dhe provo përsëri.",
       "unknown": "Nuk u ruajt. Provo përsëri pak më vonë."
     }

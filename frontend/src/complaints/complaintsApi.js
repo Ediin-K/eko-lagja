@@ -1,12 +1,19 @@
 import { request } from '../api/client'
-import sampleCategories from './data/sampleCategories.json'
 
-export async function getComplaintCategories(language) {
-  return sampleCategories.map((category) => ({
-    id: category.id,
-    name: category.name[language] ?? category.name.sq,
-    description: category.description[language] ?? category.description.sq,
-  }))
+export function getComplaintCategories() {
+  return request('/complaint-categories')
+}
+
+export function getDepartments() {
+  return request('/complaint-categories/departments')
+}
+
+export function createCategory(category) {
+  return request('/complaint-categories', { method: 'POST', body: JSON.stringify(category) })
+}
+
+export function updateCategory(id, category) {
+  return request(`/complaint-categories/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(category) })
 }
 
 export function submitComplaint(complaint) {

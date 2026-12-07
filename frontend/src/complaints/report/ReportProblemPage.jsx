@@ -20,8 +20,8 @@ function useReportData(language) {
       .then(([categories, resident]) => {
         if (active) setState({ status: 'ready', categories, resident })
       })
-      .catch(() => {
-        if (active) setState({ status: 'error' })
+      .catch((error) => {
+        if (active) setState({ status: 'error', notAllowed: error?.status === 403 })
       })
     return () => {
       active = false
@@ -38,7 +38,7 @@ function useReportData(language) {
 
 export default function ReportProblemPage() {
   const { t, i18n } = useTranslation('complaints')
-  const { status, categories, resident, retry } = useReportData(i18n.resolvedLanguage)
+  const { status, categories, resident, notAllowed, retry } = useReportData(i18n.resolvedLanguage)
   const [sentId, setSentId] = useState(null)
   const [round, setRound] = useState(0)
   const headingRef = useRef(null)
@@ -76,14 +76,19 @@ export default function ReportProblemPage() {
           <div className={cx(styles.card, styles.loadError)} role="alert">
             <p className={styles.formProblem}>
               <Icon name="error" />
-              {t('report.loadError')}
+              {t(notAllowed ? 'report.errors.NOT_ALLOWED' : 'report.loadError')}
             </p>
-            <button type="button" className={cx(styles.button, styles.outline)} onClick={retry}>
-              {t('report.retry')}
-            </button>
+            {!notAllowed && (
+              <button type="button" className={cx(styles.button, styles.outline)} onClick={retry}>
+                {t('report.retry')}
+              </button>
+            )}
           </div>
         )}
-        {status === 'ready' && sentId == null && (
+        {status === 'ready' && sentId == null && categories.length === 0 && (
+          <p className={styles.card}>{t('report.noCategories')}</p>
+        )}
+        {status === 'ready' && sentId == null && categories.length > 0 && (
           <div className={styles.layout}>
             <ReportForm key={round} categories={categories} resident={resident} onSent={setSentId} />
             <ReportSteps />

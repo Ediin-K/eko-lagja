@@ -4,41 +4,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-import com.ekolagja.eko_lagja.complaints.domain.ComplaintCategory;
-
 class StubDirectoriesTest {
 
-	private final StubComplaintCategories categories = new StubComplaintCategories();
+	private final StubDepartmentDirectory departments = new StubDepartmentDirectory();
 	private final StubNeighbourhoodDirectory neighbourhoods = new StubNeighbourhoodDirectory();
 	private final StubResidentDirectory residents = new StubResidentDirectory();
 	private final StubResponsibleStaff staff = new StubResponsibleStaff();
-
-	@Test
-	void theThreeSampleCategoriesExistWithTheirDepartment() {
-		for (long id = 1; id <= 3; id++) {
-			long categoryId = id;
-			assertThat(categories.findById(id)).as("category %d", id).hasValueSatisfying(category -> {
-				assertThat(category.id()).isEqualTo(categoryId);
-				assertThat(category.departmentId()).isEqualTo(categoryId);
-			});
-		}
-	}
-
-	@Test
-	void otherCategoriesDoNotExist() {
-		assertThat(categories.findById(4L)).isEmpty();
-		assertThat(categories.findById(0L)).isEmpty();
-		assertThat(categories.findById(null)).isEmpty();
-	}
-
-	@Test
-	void eachSampleDepartmentHandlesItsOwnCategory() {
-		for (long id = 1; id <= 3; id++) {
-			assertThat(categories.findByDepartment(id)).extracting(ComplaintCategory::id).containsExactly(id);
-		}
-		assertThat(categories.findByDepartment(4L)).isEmpty();
-		assertThat(categories.findByDepartment(null)).isEmpty();
-	}
 
 	@Test
 	void everyPositiveResidentIdHasASampleName() {
@@ -77,6 +48,18 @@ class StubDirectoriesTest {
 		assertThat(staff.covers(21L, 2L, 99L)).isTrue();
 		assertThat(staff.covers(99L, 2L, 1L)).isFalse();
 		assertThat(staff.covers(null, 2L, 1L)).isFalse();
+	}
+
+	@Test
+	void theThreeSampleDepartmentsExistAndHaveNames() {
+		assertThat(departments.ids()).containsExactly(1L, 2L, 3L);
+		departments.ids().forEach(id -> {
+			assertThat(departments.exists(id)).isTrue();
+			assertThat(departments.nameOf(id)).isNotBlank();
+		});
+		assertThat(departments.exists(4L)).isFalse();
+		assertThat(departments.exists(null)).isFalse();
+		assertThat(departments.nameOf(null)).isNull();
 	}
 
 	@Test

@@ -117,7 +117,7 @@ function DetailsSection({ complaint, categoryName, className }) {
         {categoryName && (
           <div className={styles.fact}>
             <dt>{t('detail.category')}</dt>
-            <dd>{categoryName}</dd>
+            <dd lang="sq">{categoryName}</dd>
           </div>
         )}
         <div className={styles.fact}>
@@ -181,7 +181,7 @@ export default function ComplaintDetailPage() {
   const { id } = useParams()
   const { t, i18n } = useTranslation('complaints')
   const language = i18n.resolvedLanguage
-  const { status, complaint, categoryNames, problem, retry, refresh } = useComplaint(id, language)
+  const { status, complaint, categoryNames, problem, retry, refresh } = useComplaint(id)
   const staffView = currentUser()?.role === 'OFFICIAL' || Boolean(complaint?.staff)
   const backLabel = t(staffView ? 'detail.backQueue' : 'detail.back')
   const ready = status === 'ready'
