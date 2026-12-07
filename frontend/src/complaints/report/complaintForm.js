@@ -2,7 +2,7 @@ export const LIMITS = { title: 200, description: 4000, address: 255 }
 
 export const FIELDS = ['categoryId', 'title', 'description', 'address']
 
-export const EMPTY_COMPLAINT = { categoryId: null, title: '', description: '', address: '' }
+export const EMPTY_COMPLAINT = { categoryId: null, title: '', description: '', address: '', location: null }
 
 export function checkField(field, value) {
   if (field === 'categoryId') return value == null ? 'MISSING' : undefined
@@ -30,8 +30,8 @@ export function toSubmitRequest(values, neighbourhoodId) {
     title: values.title.trim(),
     description: values.description.trim(),
     address: values.address.trim(),
-    latitude: null,
-    longitude: null,
+    latitude: values.location?.latitude ?? null,
+    longitude: values.location?.longitude ?? null,
     categoryId: values.categoryId,
     neighbourhoodId,
   }

@@ -102,7 +102,23 @@
   }
 }
 
-@media (max-width: 359.98px) {
+@media (max-width: 439.98px) {
+  .bar {
+    gap: 4px;
+    padding-inline: 12px;
+  }
+
+  .brand {
+    gap: 6px;
+    font-size: 18px;
+  }
+
+  .actions {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 374.98px) {
   .brand {
     justify-content: center;
     min-width: 44px;
@@ -116,5 +132,11 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1099.98px) {
+  .bar {
+    gap: 12px;
   }
 }

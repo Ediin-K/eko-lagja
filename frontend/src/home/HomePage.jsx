@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useCallback, useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import MyComplaintCard from '../complaints/home/MyComplaintCard'
@@ -10,10 +10,13 @@ import { MODULES } from '../common/modules'
 import card from '../common/ui/FeedCard.module.css'
 import HelpCard from './HelpCard'
 import HomeHero from './HomeHero'
+import HomeMap from './HomeMap'
+import MapQuestion from './MapQuestion'
 import NoticeCard from './NoticeCard'
 import PollCard from './PollCard'
 import ShortcutTiles from './ShortcutTiles'
 import { useHomeData } from './useHomeData'
+import { useHomeMap } from './useHomeMap'
 import styles from './HomePage.module.css'
 
 function FeedLoading() {
@@ -66,19 +69,25 @@ export default function HomePage() {
     i18n.resolvedLanguage,
   )
   const feedTitleId = useId()
+  const homeMap = useHomeMap()
+  const markerRef = useRef(null)
+  const feedTitleRef = useRef(null)
+  const focusFeed = useCallback(() => feedTitleRef.current?.focus({ preventScroll: true }), [])
   const hasItems = Boolean(notice || complaint || poll || helpPost)
 
   return (
     <>
       <title>{t('common:pageTitle', { page: t('common:menu.home') })}</title>
       <PageBand>
-        <HomeHero resident={resident} />
+        <HomeHero resident={resident} markerRef={markerRef} />
+        {homeMap.position && <HomeMap position={homeMap.position} markerRef={markerRef} />}
       </PageBand>
       <div className="wrap">
         <ShortcutTiles />
+        <MapQuestion map={homeMap} onClosed={focusFeed} />
         <section aria-labelledby={feedTitleId} className={styles.section}>
           <div className={cx(styles.sectionHead, 'rise')} style={{ '--delay': 3 }}>
-            <h2 id={feedTitleId} className={styles.sectionTitle}>
+            <h2 ref={feedTitleRef} id={feedTitleId} className={styles.sectionTitle} tabIndex={-1}>
               {t('feed.title')}
             </h2>
             {USES_SAMPLE_DATA && <span className={styles.sample}>{t('feed.sample')}</span>}

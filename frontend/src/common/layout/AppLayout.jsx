@@ -5,6 +5,7 @@ import Bell from '../bell/Bell'
 import Icon from '../icons/Icon'
 import BottomMenu from './BottomMenu'
 import LanguageSwitch from './LanguageSwitch'
+import SettingsLink from './SettingsLink'
 import ThemeSwitch from './ThemeSwitch'
 import TopMenu from './TopMenu'
 import styles from './AppLayout.module.css'
@@ -41,6 +42,7 @@ export default function AppLayout() {
             <LanguageSwitch />
             <ThemeSwitch />
             <Bell />
+            <SettingsLink />
           </div>
         </div>
       </header>

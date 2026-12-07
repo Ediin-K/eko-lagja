@@ -41,5 +41,22 @@
     "tag": "Ndihmë fqinjësore",
     "where": "{{place}} · {{when}}",
     "offer": "Ofro ndihmë"
+  },
+  "map": {
+    "question": "Ta shfaqim hartën e zonës tënde?",
+    "explanation": "Harta vjen nga OpenStreetMap, që e merr zonën përreth teje. EkoLagja nuk e ruan këtë vendndodhje. Lagjja jote mbetet ajo që është caktuar në llogarinë tënde. Mund ta ndryshosh te Cilësimet.",
+    "yes": "Po",
+    "notNow": "Jo tani",
+    "locating": "Po kërkohet…",
+    "shown": "Harta u shfaq.",
+    "later": "Mund ta shfaqësh hartën te Cilësimet.",
+    "openSettings": "Hap Cilësimet",
+    "close": "Mbyll",
+    "errors": {
+      "DENIED": "Qasja në vendndodhje nuk u lejua. Mund ta provosh përsëri te Cilësimet.",
+      "UNAVAILABLE": "Vendndodhja nuk u gjet. Mund ta provosh përsëri te Cilësimet.",
+      "TIMEOUT": "Gjetja e vendndodhjes zgjati shumë. Mund ta provosh përsëri te Cilësimet.",
+      "UNSUPPORTED": "Ky shfletues nuk e jep vendndodhjen."
+    }
   }
 }

@@ -1,0 +1,39 @@
+{
+  "title": "Settings",
+  "lead": "These choices are saved on this device only.",
+  "language": "Language",
+  "languages": {
+    "sq": "Shqip",
+    "en": "English"
+  },
+  "appearance": "Appearance",
+  "themes": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Same as device"
+  },
+  "map": {
+    "title": "Map on the home page",
+    "hint": "Shows the area around you behind the home page. OpenStreetMap receives the area shown. EkoLagja does not save this location. Your neighbourhood stays as set in your account.",
+    "show": "Show my map",
+    "locating": "Finding your location…",
+    "isOn": "The map is shown on the home page.",
+    "blocked": "Your browser blocks location for this site. Allow it in the browser's site settings, then try again.",
+    "notAllowedYet": "The browser has not allowed location yet, so the map may not appear.",
+    "allow": "Allow location",
+    "cannotRestore": "This browser does not say whether location is allowed, so the map does not appear by itself when you open the page again.",
+    "errors": {
+      "DENIED": "Location access was not allowed.",
+      "UNAVAILABLE": "Your location could not be found.",
+      "TIMEOUT": "Finding your location took too long. Try again.",
+      "UNSUPPORTED": "This browser does not give a location."
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "use": "Your location is used only for the home page map and, when you choose, for the point of a complaint.",
+    "tiles": "Maps come from OpenStreetMap, which receives the area shown and your device's IP address.",
+    "home": "EkoLagja does not save this location. Your neighbourhood stays as set in your account. The home page map does not send it to the EkoLagja server.",
+    "device": "The point of a complaint is stored with the complaint, only if you add it."
+  }
+}

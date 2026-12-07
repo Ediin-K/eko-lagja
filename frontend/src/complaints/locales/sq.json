@@ -63,12 +63,14 @@
     "backQueue": "Ankesat e sektorit",
     "response": "Përgjigja e komunës",
     "respondedAt": "Dërguar më {{date}}",
-    "assignedTo": "E trajton"
+    "assignedTo": "E trajton",
+    "pinText": "Harta tregon pikën e problemit. Adresa: {{address}}. Koordinatat: {{latitude}}, {{longitude}}.",
+    "pinMap": "Harta me vendin e problemit"
   },
   "report": {
     "title": "Raporto një problem",
     "lead": "Na trego çfarë nuk shkon në lagje. Stafi i komunës e shqyrton dhe të njofton kur ndryshon gjendja.",
-    "allRequired": "Të gjitha fushat janë të detyrueshme.",
+    "allRequired": "Të gjitha fushat janë të detyrueshme, përveç pikës në hartë.",
     "loading": "Po ngarkohet…",
     "loadError": "Formulari nuk u ngarkua. Kontrollo lidhjen dhe provo përsëri.",
     "retry": "Provo përsëri",
@@ -127,7 +129,27 @@
       "view": "Shiko ankesën",
       "another": "Raporto një problem tjetër"
     },
-    "noCategories": "Ende nuk ka kategori ankesash, prandaj nuk mund të dërgohet ankesë. Provo përsëri më vonë."
+    "noCategories": "Ende nuk ka kategori ankesash, prandaj nuk mund të dërgohet ankesë. Provo përsëri më vonë.",
+    "location": {
+      "label": "Pika në hartë (jo e detyrueshme)",
+      "hint": "Pika e ndihmon stafin ta gjejë vendin. Harta ngarkohet nga OpenStreetMap, që e merr zonën që po shikon.",
+      "useMine": "Përdor vendndodhjen time",
+      "choose": "Zgjidh në hartë",
+      "howTo": "Prek hartën për ta vendosur pikën, ose tërhiqe pikën. Me tastierë: shigjetat e lëvizin hartën, + dhe − e zmadhojnë, pastaj vendose pikën në qendër.",
+      "mapLabel": "Harta për të zgjedhur vendin e problemit",
+      "placeCentre": "Vendos pikën në qendër",
+      "remove": "Hiqe pikën",
+      "locating": "Po kërkohet vendndodhja jote…",
+      "placed": "Pika u vendos: {{latitude}}, {{longitude}}",
+      "removed": "Pika u hoq.",
+      "noPin": "Ende nuk ka pikë.",
+      "errors": {
+        "DENIED": "Nuk e lejove qasjen në vendndodhje. Mund ta zgjedhësh vendin vetë në hartë.",
+        "UNAVAILABLE": "Vendndodhja jote nuk u gjet. Zgjidhe vendin vetë në hartë.",
+        "TIMEOUT": "Gjetja e vendndodhjes zgjati shumë. Provo përsëri ose zgjidhe vendin në hartë.",
+        "UNSUPPORTED": "Ky shfletues nuk e jep vendndodhjen. Zgjidhe vendin vetë në hartë."
+      }
+    }
   },
   "queue": {
     "title": "Ankesat e sektorit",

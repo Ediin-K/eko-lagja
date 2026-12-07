@@ -1,0 +1,132 @@
+.wrapper {
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  isolation: isolate;
+  height: 260px;
+  overflow: hidden;
+  border: 1.5px solid var(--control-line);
+  border-radius: 14px;
+  background: var(--skeleton);
+}
+
+.frame:has(.map:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+.frame .map:global(.leaflet-container) {
+  background: var(--skeleton);
+  font-family: var(--font-body);
+}
+
+.frame .map:focus-visible {
+  outline: none;
+}
+
+.frame .map :global(.leaflet-bar a) {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  border-color: var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.frame .map :global(.leaflet-bar a:focus-visible) {
+  position: relative;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.frame .map :global(.leaflet-bar a.leaflet-disabled) {
+  color: var(--ink-soft);
+}
+
+:root[data-theme='dark'] .frame .map :global(.leaflet-tile-pane) {
+  filter: brightness(0.78) contrast(1.05) saturate(0.85);
+}
+
+.pin {
+  color: #b4232c;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+}
+
+.pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  stroke: #ffffff;
+  stroke-width: 40;
+}
+
+.crosshair {
+  position: absolute;
+  z-index: 500;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  translate: -50% -50%;
+  pointer-events: none;
+  background:
+    linear-gradient(#14221a, #14221a) center / 100% 2px no-repeat,
+    linear-gradient(#14221a, #14221a) center / 2px 100% no-repeat;
+  filter: drop-shadow(0 0 1.5px #ffffff) drop-shadow(0 0 1.5px #ffffff);
+}
+
+.overlay {
+  position: absolute;
+  z-index: 600;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 16px;
+  color: var(--ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.attribution {
+  margin: 0;
+  padding: 2px 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.attribution a {
+  display: inline-block;
+  padding-block: 3px;
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 2px;
+}
+
+.corner {
+  position: absolute;
+  z-index: 600;
+  right: 0;
+  bottom: 0;
+  max-width: 100%;
+  border-radius: 10px 0 0 0;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.warning {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

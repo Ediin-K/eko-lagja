@@ -1,0 +1,20 @@
+.link {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--hero-chip);
+  color: var(--hero-ink);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.link:active {
+  transform: scale(0.94);
+}
+
+.link[aria-current='page'] {
+  background: var(--hero-ink);
+  color: var(--hero-bg);
+}

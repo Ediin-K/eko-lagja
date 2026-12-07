@@ -13,6 +13,7 @@ import {
   LIMITS,
   toSubmitRequest,
 } from './complaintForm'
+import LocationPicker from './LocationPicker'
 import styles from './ReportProblem.module.css'
 
 const SHOW_COUNT_FROM = 0.8
@@ -213,6 +214,7 @@ export default function ReportForm({ categories, resident, onSent }) {
           problem={problems.address}
           onChange={change}
         />
+        <LocationPicker value={values.location} onChange={(location) => change('location', location)} />
         {resident?.neighbourhood && (
           <p className={styles.neighbourhood}>
             <span className={styles.neighbourhoodIcon}>
