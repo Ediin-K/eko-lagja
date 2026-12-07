@@ -8,9 +8,15 @@ public record InternalNote(
 		Instant createdAt,
 		Long authorId) {
 
+	public static final int TEXT_MAX_LENGTH = 1000;
+
 	public InternalNote {
 		if (text == null || text.isBlank()) {
-			throw new IllegalArgumentException("text must not be blank");
+			throw new InvalidComplaintException("text", InvalidComplaintException.Reason.MISSING);
+		}
+		text = text.strip();
+		if (text.length() > TEXT_MAX_LENGTH) {
+			throw new InvalidComplaintException("text", InvalidComplaintException.Reason.TOO_LONG);
 		}
 		Objects.requireNonNull(createdAt, "createdAt");
 		Objects.requireNonNull(authorId, "authorId");

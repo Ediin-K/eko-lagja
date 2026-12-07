@@ -15,7 +15,7 @@
 .track {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--steps, 3), minmax(0, 1fr));
   margin: 2px 0 0;
   padding: 0;
   list-style: none;
@@ -26,18 +26,18 @@
   content: '';
   position: absolute;
   top: 9px;
-  left: 16.66%;
+  left: calc(50% / var(--steps, 3));
   height: 3px;
   border-radius: 3px;
 }
 
 .track::before {
-  right: 16.66%;
+  right: calc(50% / var(--steps, 3));
   background: var(--line);
 }
 
 .track::after {
-  width: calc(66.68% * var(--progress, 0));
+  width: calc((100% - 100% / var(--steps, 3)) * var(--progress, 0));
   background: var(--leaf);
   transform-origin: left;
   animation: grow 0.6s 0.5s ease-out both;
@@ -132,4 +132,18 @@
 .response svg {
   flex: none;
   color: var(--leaf);
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .titleLink:hover {
+    text-decoration-color: currentColor;
+  }
 }

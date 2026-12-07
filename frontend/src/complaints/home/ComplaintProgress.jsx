@@ -8,17 +8,20 @@ export default function ComplaintProgress({ complaint }) {
   const { t, i18n } = useTranslation('complaints')
   const language = i18n.resolvedLanguage
   const rejected = complaint.status === 'REJECTED'
-  const steps = ['RECEIVED', 'IN_PROGRESS', rejected ? 'REJECTED' : 'RESOLVED']
-  const current = steps.indexOf(complaint.status)
-  const last = steps.length - 1
   const reachedAt = { RECEIVED: complaint.submittedAt }
   for (const change of complaint.statusChanges) reachedAt[change.toStatus] = change.changedAt
+  const steps =
+    rejected && !reachedAt.IN_PROGRESS
+      ? ['RECEIVED', 'REJECTED']
+      : ['RECEIVED', 'IN_PROGRESS', rejected ? 'REJECTED' : 'RESOLVED']
+  const current = steps.indexOf(complaint.status)
+  const last = steps.length - 1
 
   return (
     <ol
       className={cx(styles.track, rejected && styles.trackRejected)}
       aria-label={t('home.progress')}
-      style={{ '--progress': current / last }}
+      style={{ '--progress': current / last, '--steps': steps.length }}
     >
       {steps.map((step, index) => {
         const done = index < current || (index === current && index === last)

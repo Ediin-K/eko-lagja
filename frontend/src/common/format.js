@@ -89,6 +89,23 @@ export function formatDayMonth(value, language) {
   })
 }
 
+export function formatDate(value, language, now = new Date()) {
+  const date = new Date(value)
+  const otherYear = date.getFullYear() !== now.getFullYear()
+  if (hasIntlData(language)) {
+    return new Intl.DateTimeFormat(intlLocale(language), {
+      day: 'numeric',
+      month: 'long',
+      ...(otherYear && { year: 'numeric' }),
+    }).format(date)
+  }
+  return dateWords(otherYear ? 'dayMonthYear' : 'dayMonth', language, {
+    day: date.getDate(),
+    month: dateList('months', language)[date.getMonth()],
+    year: date.getFullYear(),
+  })
+}
+
 export function formatWeekdayDate(value, language) {
   const date = new Date(value)
   if (hasIntlData(language)) {

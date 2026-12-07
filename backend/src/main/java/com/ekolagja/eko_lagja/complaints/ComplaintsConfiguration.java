@@ -2,6 +2,7 @@ package com.ekolagja.eko_lagja.complaints;
 
 import java.time.Clock;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -9,6 +10,8 @@ import com.ekolagja.eko_lagja.complaints.application.port.out.ComplaintCategorie
 import com.ekolagja.eko_lagja.complaints.application.port.out.Complaints;
 import com.ekolagja.eko_lagja.complaints.application.port.out.CurrentUser;
 import com.ekolagja.eko_lagja.complaints.application.port.out.NeighbourhoodDirectory;
+import com.ekolagja.eko_lagja.complaints.application.port.out.ResidentDirectory;
+import com.ekolagja.eko_lagja.complaints.application.port.out.ResponsibleStaff;
 import com.ekolagja.eko_lagja.complaints.application.service.AccessRules;
 import com.ekolagja.eko_lagja.complaints.application.service.ComplaintService;
 
@@ -19,8 +22,10 @@ class ComplaintsConfiguration {
 
 	@Bean
 	ComplaintService complaintService(Complaints complaints, ComplaintCategories categories,
-			NeighbourhoodDirectory neighbourhoods, CurrentUser currentUser) {
-		return new ComplaintService(complaints, categories, neighbourhoods, currentUser, clock);
+			NeighbourhoodDirectory neighbourhoods, ResidentDirectory residents, ResponsibleStaff responsibleStaff,
+			CurrentUser currentUser, AccessRules accessRules, ApplicationEventPublisher events) {
+		return new ComplaintService(complaints, categories, neighbourhoods, residents, responsibleStaff,
+				currentUser, accessRules, events, clock);
 	}
 
 	@Bean

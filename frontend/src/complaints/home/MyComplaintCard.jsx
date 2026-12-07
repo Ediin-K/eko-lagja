@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { cx } from '../../common/cx'
 import { formatRelative } from '../../common/format'
 import Icon from '../../common/icons/Icon'
@@ -17,7 +18,11 @@ export default function MyComplaintCard({ complaint, delay }) {
         <ModuleTag module="complaints">{t('home.tag')}</ModuleTag>
         <span className={card.when}>{t('home.sent', { when: formatRelative(complaint.submittedAt, language) })}</span>
       </div>
-      <h3 className={card.title}>{complaint.title}</h3>
+      <h3 className={card.title}>
+        <Link to={`/complaints/${complaint.id}`} className={styles.titleLink}>
+          {complaint.title}
+        </Link>
+      </h3>
       <p className={styles.address}>
         <Icon name="location_on" size={17} />
         <span>{complaint.address}</span>

@@ -6,6 +6,7 @@ import static com.ekolagja.eko_lagja.complaints.domain.ComplaintStatus.RESOLVED;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Instant;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,6 +14,7 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
+import com.ekolagja.eko_lagja.complaints.application.port.out.ComplaintCategories;
 import com.ekolagja.eko_lagja.complaints.application.port.out.Complaints;
 import com.ekolagja.eko_lagja.complaints.application.port.out.CurrentUser;
 import com.ekolagja.eko_lagja.complaints.application.service.AccessRules;
@@ -37,11 +39,7 @@ class ComplaintAccessAdapterTest {
 
 	private final InMemoryComplaints complaints = new InMemoryComplaints();
 	private final FakeCurrentUser currentUser = new FakeCurrentUser();
-	private final ComplaintAccessAdapter access = new ComplaintAccessAdapter(complaints,
-			id -> CATEGORY_ID.equals(id)
-					? Optional.of(new ComplaintCategory(CATEGORY_ID, "Street lights", "Lights that do not work",
-							DEPARTMENT_ID))
-					: Optional.empty(),
+	private final ComplaintAccessAdapter access = new ComplaintAccessAdapter(complaints, new OneCategory(),
 			currentUser, new AccessRules());
 
 	ComplaintAccessAdapterTest() {
@@ -112,7 +110,8 @@ class ComplaintAccessAdapterTest {
 	private static Complaint complaint(Long id, Long categoryId, ComplaintStatus status,
 			List<StatusChange> history) {
 		return Complaint.restore(id, "Broken street light", "The light in front of the school does not turn on.",
-				"Rruga B 12", 42.6629, 21.1655, NOW, RESIDENT_ID, categoryId, 5L, status, history);
+				"Rruga B 12", 42.6629, 21.1655, NOW, RESIDENT_ID, categoryId, 5L, status, history,
+				null, null, List.of());
 	}
 
 	private static final class InMemoryComplaints implements Complaints {
@@ -131,6 +130,32 @@ class ComplaintAccessAdapterTest {
 		@Override
 		public Optional<Complaint> findById(Long id) {
 			return Optional.ofNullable(stored.get(id));
+		}
+
+		@Override
+		public List<Complaint> findByResident(Long residentId, ComplaintStatus status) {
+			throw new UnsupportedOperationException();
+		}
+
+		@Override
+		public List<Complaint> findByCategories(Collection<Long> categoryIds, ComplaintStatus status) {
+			throw new UnsupportedOperationException();
+		}
+	}
+
+	private static final class OneCategory implements ComplaintCategories {
+
+		@Override
+		public Optional<ComplaintCategory> findById(Long id) {
+			return CATEGORY_ID.equals(id)
+					? Optional.of(new ComplaintCategory(CATEGORY_ID, "Street lights", "Lights that do not work",
+							DEPARTMENT_ID))
+					: Optional.empty();
+		}
+
+		@Override
+		public List<ComplaintCategory> findByDepartment(Long departmentId) {
+			throw new UnsupportedOperationException();
 		}
 	}
 

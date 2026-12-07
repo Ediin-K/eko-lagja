@@ -9,7 +9,54 @@
     "tag": "Your complaint",
     "sent": "Sent {{when}}",
     "progress": "Complaint status",
-    "response": "Municipality's reply: "
+    "response": "Municipality's reply: ",
+    "open": "Open complaint"
+  },
+  "list": {
+    "title": "My complaints",
+    "lead": "Here are the complaints you have sent and where each one stands.",
+    "report": "Report a problem",
+    "loading": "Loading your complaints…",
+    "error": "Your complaints did not load. Check your connection and try again.",
+    "notAllowed": "You can see your complaints only when you are logged in as a resident.",
+    "retry": "Try again",
+    "count_one": "{{count}} complaint",
+    "count_other": "{{count}} complaints",
+    "sent": "Sent {{when}}",
+    "empty": {
+      "title": "You have not sent any complaints yet",
+      "body": "When something is wrong in the neighbourhood, report it here and follow how it gets fixed."
+    }
+  },
+  "detail": {
+    "back": "My complaints",
+    "heading": "Complaint",
+    "number": "Complaint no. {{id}}",
+    "sent": "Sent on {{date}}",
+    "loading": "Loading the complaint…",
+    "error": "The complaint did not load. Check your connection and try again.",
+    "retry": "Try again",
+    "notFound": {
+      "title": "Complaint not found",
+      "body": "This complaint does not exist, or you do not have access to it."
+    },
+    "status": "Status",
+    "history": "History",
+    "historySent": "Complaint sent",
+    "reopened": "Reopened",
+    "note": "Staff note",
+    "at": "{{date}} at {{time}}",
+    "details": "Details",
+    "description": "Description",
+    "category": "Category",
+    "address": "Address or place",
+    "pin": "Map pin",
+    "submittedBy": "Sent by",
+    "privacy": "Only you and the municipal staff handling it can see this complaint.",
+    "backQueue": "Department complaints",
+    "response": "Municipality's reply",
+    "respondedAt": "Sent on {{date}}",
+    "assignedTo": "Handled by"
   },
   "report": {
     "title": "Report a problem",
@@ -70,8 +117,103 @@
       "title": "Complaint sent",
       "number": "Complaint number: {{id}}",
       "next": "Municipal staff will review it soon. You will get a notification each time its status changes.",
-      "home": "Back to home",
+      "view": "View complaint",
       "another": "Report another problem"
+    }
+  },
+  "queue": {
+    "title": "Department complaints",
+    "lead": "Complaints in the categories your department handles. Open one to work on it.",
+    "filter": "Filter by status",
+    "all": "All",
+    "error": "The complaints didn't load. Check your connection and try again.",
+    "notAllowed": "Only municipal staff can see this list.",
+    "noneWithStatus": "No complaints with the status “{{status}}”.",
+    "empty": {
+      "title": "Your department has no complaints yet",
+      "body": "When residents report a problem in a category you handle, it shows up here."
+    }
+  },
+  "staff": {
+    "title": "Staff actions",
+    "lead": "Only staff of the department handling this complaint see this part.",
+    "sending": "Saving…",
+    "count": "{{used}} of {{max}} characters",
+    "officialNumber": "Official no. {{id}}",
+    "status": {
+      "title": "Change status",
+      "now": "Now:",
+      "choose": "New status",
+      "to": {
+        "IN_PROGRESS": "Start working on it",
+        "RESOLVED": "Mark as resolved",
+        "REJECTED": "Reject it",
+        "reopen": "Reopen it"
+      },
+      "noteOptional": "Note for the resident (optional)",
+      "noteRequired": "Note for the resident",
+      "noteHint": "The resident sees this note in the complaint's history. When reopening, say why.",
+      "save": "Save status",
+      "done": "The status is now “{{status}}”.",
+      "errors": {
+        "status": {
+          "MISSING": "Choose the new status."
+        },
+        "note": {
+          "REQUIRED": "Write why you're reopening the complaint.",
+          "TOO_LONG": "The note can have up to {{max}} characters."
+        }
+      }
+    },
+    "assign": {
+      "title": "Assign an official",
+      "current": "Handled by:",
+      "nobody": "Nobody yet",
+      "official": "Official",
+      "hint": "Only officials who cover this neighbourhood are listed.",
+      "choose": "Choose an official",
+      "none": "No official of the department covers this neighbourhood.",
+      "save": "Assign",
+      "done": "{{name}} now handles it.",
+      "errors": {
+        "MISSING": "Choose an official.",
+        "INVALID": "This official doesn't cover this neighbourhood. Choose another one."
+      }
+    },
+    "response": {
+      "title": "Final response",
+      "notYet": "You can write the final response once the complaint is resolved or rejected.",
+      "label": "Response to the resident",
+      "hint": "The resident sees it on the complaint page. It is given once and can't be changed.",
+      "save": "Send response",
+      "done": "Response sent.",
+      "given": "Response sent on {{date}}. The resident sees it on the complaint page.",
+      "errors": {
+        "MISSING": "Write the response.",
+        "TOO_LONG": "The response can have up to {{max}} characters."
+      }
+    },
+    "notes": {
+      "title": "Internal notes",
+      "private": "Staff only",
+      "empty": "No notes yet.",
+      "label": "New note",
+      "hint": "The resident never sees these notes.",
+      "save": "Add note",
+      "done": "Note added.",
+      "errors": {
+        "MISSING": "Write the note.",
+        "TOO_LONG": "The note can have up to {{max}} characters."
+      }
+    },
+    "errors": {
+      "conflict": "Someone else changed the complaint in the meantime. We refreshed it, please try again.",
+      "statusNotAllowed": "This change is no longer allowed from the current status. We refreshed the complaint.",
+      "responseNOT_CLOSED": "A response can only be given once the complaint is resolved or rejected.",
+      "responseALREADY_RESPONDED": "This complaint already has a response.",
+      "noAccess": "You no longer have access to this complaint.",
+      "network": "Not saved. Check your connection and try again.",
+      "unknown": "Not saved. Try again a little later."
     }
   }
 }

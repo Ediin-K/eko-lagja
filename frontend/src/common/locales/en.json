@@ -71,6 +71,7 @@
     "inDays_one": "in {{count}} day",
     "inDays_other": "in {{count}} days",
     "dayMonth": "{{day}} {{month}}",
+    "dayMonthYear": "{{day}} {{month}} {{year}}",
     "weekdayDate": "{{weekday}} {{day}} {{month}}",
     "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     "monthsShort": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],

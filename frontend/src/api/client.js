@@ -1,11 +1,16 @@
+import { readStubUser, stubHeaders } from '../dev/stubUsers'
+
 const BASE = '/api'
 
-const DEV_USER_HEADERS = import.meta.env.DEV
-  ? {
-      'X-Stub-User-Id': import.meta.env.VITE_STUB_USER_ID ?? '1',
-      'X-Stub-Role': import.meta.env.VITE_STUB_ROLE ?? 'RESIDENT',
-    }
-  : {}
+export function currentUser() {
+  if (!import.meta.env.DEV) return null
+  const user = readStubUser()
+  return user.role ? { id: user.id, role: user.role, departmentId: user.departmentId ?? null } : null
+}
+
+function userHeaders() {
+  return import.meta.env.DEV ? stubHeaders(readStubUser()) : {}
+}
 
 export class ApiError extends Error {
   constructor(status, body) {
@@ -20,7 +25,7 @@ export class ApiError extends Error {
 export async function request(path, options = {}) {
   const res = await fetch(BASE + path, {
     ...options,
-    headers: { 'Content-Type': 'application/json', ...DEV_USER_HEADERS, ...options.headers },
+    headers: { 'Content-Type': 'application/json', ...userHeaders(), ...options.headers },
   })
   if (!res.ok) {
     const body = await res.json().catch(() => ({}))
