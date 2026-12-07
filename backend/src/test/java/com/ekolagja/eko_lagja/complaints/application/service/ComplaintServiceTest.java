@@ -28,6 +28,7 @@ import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintDetails;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintDetails.InternalNoteDetails;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintDetails.Official;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintDetails.StaffDetails;
+import com.ekolagja.eko_lagja.complaints.application.port.in.CategoryNotFoundException;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintNotFoundException;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintSummary;
 import com.ekolagja.eko_lagja.complaints.application.port.in.NotAllowedException;
@@ -35,6 +36,7 @@ import com.ekolagja.eko_lagja.complaints.application.port.in.SubmitComplaintComm
 import com.ekolagja.eko_lagja.complaints.application.port.out.ComplaintCategories;
 import com.ekolagja.eko_lagja.complaints.application.port.out.Complaints;
 import com.ekolagja.eko_lagja.complaints.application.port.out.CurrentUser;
+import com.ekolagja.eko_lagja.complaints.application.port.out.DepartmentDirectory;
 import com.ekolagja.eko_lagja.complaints.application.port.out.ResponsibleStaff;
 import com.ekolagja.eko_lagja.complaints.domain.Complaint;
 import com.ekolagja.eko_lagja.complaints.domain.ComplaintCategory;
@@ -90,6 +92,7 @@ class ComplaintServiceTest {
 	private final InMemoryComplaints complaints = new InMemoryComplaints();
 	private final FakeCurrentUser currentUser = new FakeCurrentUser();
 	private final List<Object> published = new ArrayList<>();
+	private final FakeCategories categories = new FakeCategories();
 	private final ComplaintService service = service(Clock.fixed(NOW, ZoneOffset.UTC));
 
 	@Test
@@ -629,12 +632,103 @@ class ComplaintServiceTest {
 		assertThatThrownBy(() -> service.getComplaint(id)).isInstanceOf(ComplaintNotFoundException.class);
 	}
 
+	@Test
+	void administratorCreatesACategory() {
+		currentUser.signIn(1L, "ADMINISTRATOR");
+
+		Long id = service.createCategory("  Water  ", "Leaks and no water", DEPARTMENT_ID);
+
+		ComplaintCategory stored = categories.findById(id).orElseThrow();
+		assertThat(stored.name()).isEqualTo("Water");
+		assertThat(stored.description()).isEqualTo("Leaks and no water");
+		assertThat(stored.departmentId()).isEqualTo(DEPARTMENT_ID);
+	}
+
+	@Test
+	void onlyTheAdministratorManagesCategories() {
+		assertCategoryManagementNotAllowed();
+
+		currentUser.signIn(RESIDENT_ID, "RESIDENT");
+		assertCategoryManagementNotAllowed();
+
+		currentUser.signInAsOfficial(OFFICIAL_ID, DEPARTMENT_ID);
+		assertCategoryManagementNotAllowed();
+
+		assertThat(categories.findAll()).hasSize(CATEGORIES.size());
+		assertThat(categories.findById(CATEGORY_ID).orElseThrow().name()).isEqualTo("Street lights");
+	}
+
+	@Test
+	void everyLoggedInUserListsTheCategoriesButAVisitorDoesNot() {
+		assertThatThrownBy(() -> service.listCategories()).isInstanceOf(NotAllowedException.class);
+
+		currentUser.signIn(RESIDENT_ID, "RESIDENT");
+		assertThat(service.listCategories()).hasSize(CATEGORIES.size());
+		currentUser.signInAsOfficial(OFFICIAL_ID, DEPARTMENT_ID);
+		assertThat(service.listCategories()).hasSize(CATEGORIES.size());
+		currentUser.signIn(1L, "ADMINISTRATOR");
+		assertThat(service.listCategories()).hasSize(CATEGORIES.size());
+	}
+
+	@Test
+	void aCategoryNeedsNameDescriptionAndAKnownDepartment() {
+		currentUser.signIn(1L, "ADMINISTRATOR");
+
+		assertInvalid("name", Reason.MISSING, () -> service.createCategory(" ", "Leaks", DEPARTMENT_ID));
+		assertInvalid("description", Reason.MISSING, () -> service.createCategory("Water", null, DEPARTMENT_ID));
+		assertInvalid("departmentId", Reason.MISSING, () -> service.createCategory("Water", "Leaks", null));
+		assertInvalid("departmentId", Reason.UNKNOWN, () -> service.createCategory("Water", "Leaks", 999L));
+		assertInvalid("departmentId", Reason.UNKNOWN,
+				() -> service.updateCategory(CATEGORY_ID, "Water", "Leaks", 999L));
+
+		assertThat(categories.findAll()).hasSize(CATEGORIES.size());
+		assertThat(categories.findById(CATEGORY_ID).orElseThrow().name()).isEqualTo("Street lights");
+	}
+
+	@Test
+	void updatingAnUnknownCategoryIsNotFound() {
+		currentUser.signIn(1L, "ADMINISTRATOR");
+
+		assertThatThrownBy(() -> service.updateCategory(999L, "Water", "Leaks", DEPARTMENT_ID))
+				.isInstanceOf(CategoryNotFoundException.class);
+	}
+
+	@Test
+	void movingACategoryMovesItsComplaintsToTheNewDepartmentsQueue() {
+		Long id = storedComplaint();
+		currentUser.signIn(1L, "ADMINISTRATOR");
+
+		service.updateCategory(CATEGORY_ID, "Street lights", "Lights that do not work", OTHER_DEPARTMENT_ID);
+
+		currentUser.signInAsOfficial(OTHER_DEPARTMENT_OFFICIAL_ID, OTHER_DEPARTMENT_ID);
+		assertThat(service.listComplaints(null)).extracting(ComplaintSummary::id).contains(id);
+		currentUser.signInAsOfficial(OFFICIAL_ID, DEPARTMENT_ID);
+		assertThat(service.listComplaints(null)).extracting(ComplaintSummary::id).doesNotContain(id);
+		assertThatThrownBy(() -> service.getComplaint(id)).isInstanceOf(ComplaintNotFoundException.class);
+	}
+
+	@Test
+	void onlyTheAdministratorGetsTheDepartments() {
+		currentUser.signIn(1L, "ADMINISTRATOR");
+
+		assertThat(service.listDepartments()).extracting("id").containsExactly(DEPARTMENT_ID, OTHER_DEPARTMENT_ID);
+	}
+
+	private void assertCategoryManagementNotAllowed() {
+		assertThatThrownBy(() -> service.createCategory("Water", "Leaks", DEPARTMENT_ID))
+				.isInstanceOf(NotAllowedException.class);
+		assertThatThrownBy(() -> service.updateCategory(CATEGORY_ID, "Water", "Leaks", DEPARTMENT_ID))
+				.isInstanceOf(NotAllowedException.class);
+		assertThatThrownBy(() -> service.listDepartments()).isInstanceOf(NotAllowedException.class);
+	}
+
 	private ComplaintService service(Clock clock) {
 		return new ComplaintService(complaints,
-				new FakeCategories(),
+				categories,
 				NEIGHBOURHOOD_ID::equals,
 				id -> RESIDENT_ID.equals(id) ? RESIDENT_NAME : null,
 				new FakeResponsibleStaff(),
+				new FakeDepartments(),
 				currentUser,
 				new AccessRules(),
 				published::add,
@@ -734,16 +828,56 @@ class ComplaintServiceTest {
 
 	private static final class FakeCategories implements ComplaintCategories {
 
+		private final Map<Long, ComplaintCategory> stored = new HashMap<>(CATEGORIES);
+
+		@Override
+		public ComplaintCategory save(ComplaintCategory category) {
+			Long id = category.id() != null ? category.id()
+					: stored.keySet().stream().mapToLong(Long::longValue).max().orElse(0) + 1;
+			stored.put(id, copy(id, category));
+			return copy(id, category);
+		}
+
 		@Override
 		public Optional<ComplaintCategory> findById(Long id) {
-			return Optional.ofNullable(id).map(CATEGORIES::get);
+			return Optional.ofNullable(id).map(stored::get).map(category -> copy(category.id(), category));
+		}
+
+		@Override
+		public List<ComplaintCategory> findAll() {
+			return stored.values().stream()
+					.sorted(Comparator.comparing(ComplaintCategory::id))
+					.map(category -> copy(category.id(), category))
+					.toList();
 		}
 
 		@Override
 		public List<ComplaintCategory> findByDepartment(Long departmentId) {
-			return CATEGORIES.values().stream()
+			return findAll().stream()
 					.filter(category -> category.departmentId().equals(departmentId))
 					.toList();
+		}
+
+		private static ComplaintCategory copy(Long id, ComplaintCategory category) {
+			return new ComplaintCategory(id, category.name(), category.description(), category.departmentId());
+		}
+	}
+
+	private static final class FakeDepartments implements DepartmentDirectory {
+
+		@Override
+		public boolean exists(Long departmentId) {
+			return ids().contains(departmentId);
+		}
+
+		@Override
+		public List<Long> ids() {
+			return List.of(DEPARTMENT_ID, OTHER_DEPARTMENT_ID);
+		}
+
+		@Override
+		public String nameOf(Long departmentId) {
+			return "Department " + departmentId;
 		}
 	}
 

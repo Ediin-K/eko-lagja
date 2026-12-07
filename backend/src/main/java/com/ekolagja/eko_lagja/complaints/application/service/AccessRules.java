@@ -18,6 +18,10 @@ public class AccessRules {
 		return isSubmitter(user, complaint) && !complaint.getStatus().isClosed();
 	}
 
+	public boolean canManageCategories(CurrentUser user) {
+		return user.id().isPresent() && user.isAdministrator();
+	}
+
 	private static boolean isSubmitter(CurrentUser user, Complaint complaint) {
 		return !user.isOfficial() && !user.isAdministrator()
 				&& user.id().filter(id -> id.equals(complaint.getResidentId())).isPresent();

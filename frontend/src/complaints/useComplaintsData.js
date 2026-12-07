@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getComplaint, getComplaintCategories, listComplaints } from './complaintsApi'
+import { getComplaint, getComplaintCategories, getDepartments, listComplaints } from './complaintsApi'
 
 function problemOf(error) {
   if (error?.status === 403) return 'notAllowed'
@@ -39,26 +39,38 @@ function useLoaded(load) {
   return { ...state, retry, refresh }
 }
 
-export function useMyComplaints(language) {
+export function useMyComplaints() {
   const load = useCallback(
     () =>
-      Promise.all([listComplaints(), getComplaintCategories(language)]).then(([complaints, categories]) => ({
+      Promise.all([listComplaints(), getComplaintCategories()]).then(([complaints, categories]) => ({
         complaints,
         categoryNames: namesById(categories),
       })),
-    [language],
+    [],
   )
   return useLoaded(load)
 }
 
-export function useComplaint(id, language) {
+export function useComplaint(id) {
   const load = useCallback(
     () =>
-      Promise.all([getComplaint(id), getComplaintCategories(language)]).then(([complaint, categories]) => ({
+      Promise.all([getComplaint(id), getComplaintCategories()]).then(([complaint, categories]) => ({
         complaint,
         categoryNames: namesById(categories),
       })),
-    [id, language],
+    [id],
+  )
+  return useLoaded(load)
+}
+
+export function useCategoryAdmin() {
+  const load = useCallback(
+    () =>
+      Promise.all([getComplaintCategories(), getDepartments()]).then(([categories, departments]) => ({
+        categories,
+        departments,
+      })),
+    [],
   )
   return useLoaded(load)
 }

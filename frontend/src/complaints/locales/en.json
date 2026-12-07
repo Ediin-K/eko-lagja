@@ -26,7 +26,8 @@
     "empty": {
       "title": "You have not sent any complaints yet",
       "body": "When something is wrong in the neighbourhood, report it here and follow how it gets fixed."
-    }
+    },
+    "manageCategories": "Manage categories"
   },
   "detail": {
     "back": "My complaints",
@@ -119,7 +120,8 @@
       "next": "Municipal staff will review it soon. You will get a notification each time its status changes.",
       "view": "View complaint",
       "another": "Report another problem"
-    }
+    },
+    "noCategories": "There are no complaint categories yet, so a complaint can't be sent. Try again later."
   },
   "queue": {
     "title": "Department complaints",
@@ -212,6 +214,53 @@
       "responseNOT_CLOSED": "A response can only be given once the complaint is resolved or rejected.",
       "responseALREADY_RESPONDED": "This complaint already has a response.",
       "noAccess": "You no longer have access to this complaint.",
+      "network": "Not saved. Check your connection and try again.",
+      "unknown": "Not saved. Try again a little later."
+    }
+  },
+  "categories": {
+    "title": "Complaint categories",
+    "lead": "The kinds of problems residents choose from. Each category's department receives its complaints.",
+    "loading": "Loading the categories…",
+    "loadError": "The categories didn't load. Check your connection and try again.",
+    "notAllowed": "Only the municipal administrator manages the categories.",
+    "retry": "Try again",
+    "count_one": "{{count}} category",
+    "count_other": "{{count}} categories",
+    "empty": "There are no categories yet. Add the first one.",
+    "handledBy": "Handled by:",
+    "departmentNumber": "Department no. {{id}}",
+    "edit": "Edit",
+    "addTitle": "Add a category",
+    "name": "Name",
+    "nameHint": "Write it in Albanian: residents see it exactly as you type it.",
+    "description": "Description",
+    "descriptionHint": "Which problems belong in this category, in Albanian.",
+    "department": "Handling department",
+    "departmentHint": "Complaints in this category go to this department.",
+    "departmentMoveHint": "If you change it, existing complaints move to the new department too.",
+    "chooseDepartment": "Choose a department",
+    "add": "Add category",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "added": "Category added.",
+    "saved": "Changes to “{{name}}” saved.",
+    "errors": {
+      "name": {
+        "MISSING": "Write the name.",
+        "TOO_LONG": "The name can have up to {{max}} characters."
+      },
+      "description": {
+        "MISSING": "Write the description.",
+        "TOO_LONG": "The description can have up to {{max}} characters."
+      },
+      "departmentId": {
+        "MISSING": "Choose a department.",
+        "UNKNOWN": "This department doesn't exist. Choose another one."
+      },
+      "noAccess": "Only the administrator can change categories.",
+      "gone": "This category no longer exists. Reload the page.",
       "network": "Not saved. Check your connection and try again.",
       "unknown": "Not saved. Try again a little later."
     }

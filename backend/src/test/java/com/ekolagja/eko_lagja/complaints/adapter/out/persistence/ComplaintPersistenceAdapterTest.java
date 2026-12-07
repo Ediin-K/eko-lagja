@@ -13,6 +13,7 @@ import java.util.List;
 
 import org.hibernate.SessionFactory;
 import org.hibernate.stat.Statistics;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -57,6 +58,26 @@ class ComplaintPersistenceAdapterTest {
 
 	@Autowired
 	private TestEntityManager entityManager;
+
+	@BeforeEach
+	void storeTheCategoriesTheComplaintsPointTo() {
+		for (Long id : List.of(UNUSED_CATEGORY_ID, CATEGORY_ID, OTHER_CATEGORY_ID)) {
+			entityManager.getEntityManager()
+					.createNativeQuery("insert into complaint_categories (id, name, description, department_id) "
+							+ "values (?1, 'Category', 'Description', 1)")
+					.setParameter(1, id)
+					.executeUpdate();
+		}
+	}
+
+	@Test
+	void databaseRefusesAComplaintWithAnUnknownCategory() {
+		Complaint complaint = Complaint.submit(TITLE, DESCRIPTION, ADDRESS, LATITUDE, LONGITUDE,
+				RESIDENT_ID, 999L, NEIGHBOURHOOD_ID, SUBMITTED_AT);
+
+		assertThatThrownBy(() -> complaints.save(complaint))
+				.isInstanceOf(DataIntegrityViolationException.class);
+	}
 
 	@Test
 	void savingNewComplaintGivesItAnId() {

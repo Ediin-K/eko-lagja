@@ -81,6 +81,94 @@ class ComplaintControllerTest {
 	private EntityManager entityManager;
 
 	@Test
+	void aLoggedInUserGetsTheSampleCategories() throws Exception {
+		mvc.perform(get("/api/complaint-categories").headers(RESIDENT))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[0].id").value(1))
+				.andExpect(jsonPath("$[0].name").value("Rrugët dhe trotuaret"))
+				.andExpect(jsonPath("$[1].departmentId").value(2))
+				.andExpect(jsonPath("$[2].description").isNotEmpty());
+		mvc.perform(get("/api/complaint-categories"))
+				.andExpect(status().isForbidden())
+				.andExpect(jsonPath("$.error").value("NOT_ALLOWED"));
+	}
+
+	@Test
+	void administratorAddsACategoryThatResidentsCanUse() throws Exception {
+		String body = mvc.perform(post("/api/complaint-categories")
+				.headers(ADMINISTRATOR)
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{\"name\": \"Water\", \"description\": \"Leaks\", \"departmentId\": 1}"))
+				.andExpect(status().isCreated())
+				.andReturn().getResponse().getContentAsString();
+		Long id = ((Number) JsonPath.read(body, "$.id")).longValue();
+
+		submit(RESIDENT, VALID.replace("\"categoryId\": 2", "\"categoryId\": " + id))
+				.andExpect(status().isCreated());
+	}
+
+	@Test
+	void administratorMovesACategoryToAnotherDepartment() throws Exception {
+		Long complaintId = submittedComplaintId();
+
+		updateCategory(ADMINISTRATOR, "2",
+				"{\"name\": \"Lights\", \"description\": \"Dark streets\", \"departmentId\": 1}")
+				.andExpect(status().isNoContent());
+
+		mvc.perform(get("/api/complaints/{id}", complaintId).headers(OTHER_OFFICIAL))
+				.andExpect(status().isOk());
+		mvc.perform(get("/api/complaints/{id}", complaintId).headers(HANDLING_OFFICIAL))
+				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void othersCannotManageCategories() throws Exception {
+		for (HttpHeaders caller : List.of(new HttpHeaders(), RESIDENT, HANDLING_OFFICIAL)) {
+			updateCategory(caller, "2", "{\"name\": \"X\", \"description\": \"Y\", \"departmentId\": 1}")
+					.andExpect(status().isForbidden());
+			mvc.perform(post("/api/complaint-categories")
+					.headers(caller)
+					.contentType(MediaType.APPLICATION_JSON)
+					.content("{\"name\": \"X\", \"description\": \"Y\", \"departmentId\": 1}"))
+					.andExpect(status().isForbidden());
+			mvc.perform(get("/api/complaint-categories/departments").headers(caller))
+					.andExpect(status().isForbidden());
+		}
+	}
+
+	@Test
+	void invalidOrUnknownCategoriesAnswerWithCodes() throws Exception {
+		updateCategory(ADMINISTRATOR, "2", "{\"name\": \" \", \"description\": \"Y\", \"departmentId\": 1}")
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.error").value("INVALID_COMPLAINT"))
+				.andExpect(jsonPath("$.field").value("name"))
+				.andExpect(jsonPath("$.reason").value("MISSING"));
+		updateCategory(ADMINISTRATOR, "2", "{\"name\": \"X\", \"description\": \"Y\", \"departmentId\": 99}")
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.field").value("departmentId"))
+				.andExpect(jsonPath("$.reason").value("UNKNOWN"));
+		updateCategory(ADMINISTRATOR, "999999", "{\"name\": \"X\", \"description\": \"Y\", \"departmentId\": 1}")
+				.andExpect(status().isNotFound());
+		updateCategory(ADMINISTRATOR, "abc", "{\"name\": \"X\", \"description\": \"Y\", \"departmentId\": 1}")
+				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void administratorGetsTheDepartments() throws Exception {
+		mvc.perform(get("/api/complaint-categories/departments").headers(ADMINISTRATOR))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[*].id").value(contains(1, 2, 3)))
+				.andExpect(jsonPath("$[0].name").isNotEmpty());
+	}
+
+	private ResultActions updateCategory(HttpHeaders caller, String id, String body) throws Exception {
+		return mvc.perform(put("/api/complaint-categories/{id}", id)
+				.headers(caller)
+				.contentType(MediaType.APPLICATION_JSON)
+				.content(body));
+	}
+
+	@Test
 	void residentSubmitsAndTheComplaintIsStored() throws Exception {
 		String body = submit(RESIDENT, VALID)
 				.andExpect(status().isCreated())

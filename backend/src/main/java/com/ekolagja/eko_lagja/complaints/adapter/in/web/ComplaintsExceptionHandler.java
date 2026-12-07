@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
+import com.ekolagja.eko_lagja.complaints.application.port.in.CategoryNotFoundException;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ComplaintNotFoundException;
 import com.ekolagja.eko_lagja.complaints.application.port.in.NotAllowedException;
 import com.ekolagja.eko_lagja.complaints.domain.InvalidComplaintException;
@@ -20,7 +21,8 @@ import com.ekolagja.eko_lagja.complaints.domain.StatusChangeNotAllowedException;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 class ComplaintsExceptionHandler {
 
-	@ExceptionHandler({ ComplaintNotFoundException.class, MethodArgumentTypeMismatchException.class })
+	@ExceptionHandler({ ComplaintNotFoundException.class, CategoryNotFoundException.class,
+			MethodArgumentTypeMismatchException.class })
 	ResponseEntity<ErrorResponse> notFound() {
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ErrorResponse.of("NOT_FOUND"));
 	}

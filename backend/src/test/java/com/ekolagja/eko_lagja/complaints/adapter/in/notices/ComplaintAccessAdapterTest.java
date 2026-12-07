@@ -146,6 +146,16 @@ class ComplaintAccessAdapterTest {
 	private static final class OneCategory implements ComplaintCategories {
 
 		@Override
+		public ComplaintCategory save(ComplaintCategory category) {
+			throw new UnsupportedOperationException();
+		}
+
+		@Override
+		public List<ComplaintCategory> findAll() {
+			throw new UnsupportedOperationException();
+		}
+
+		@Override
 		public Optional<ComplaintCategory> findById(Long id) {
 			return CATEGORY_ID.equals(id)
 					? Optional.of(new ComplaintCategory(CATEGORY_ID, "Street lights", "Lights that do not work",
