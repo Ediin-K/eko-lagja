@@ -12,15 +12,23 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 
 import com.ekolagja.eko_lagja.complaints.domain.Complaint;
 import com.ekolagja.eko_lagja.complaints.domain.ComplaintStatus;
+import com.ekolagja.eko_lagja.complaints.domain.OfficialResponse;
 
 @Entity
-@Table(name = "complaints")
+@Table(name = "complaints", indexes = {
+		@Index(name = "idx_complaints_resident_id", columnList = "resident_id"),
+		@Index(name = "idx_complaints_category_id", columnList = "category_id") })
 class ComplaintJpaEntity {
 
 	@Id
@@ -54,13 +62,31 @@ class ComplaintJpaEntity {
 	@Column(name = "neighbourhood_id", nullable = false)
 	private Long neighbourhoodId;
 
+	@Column(name = "assigned_official_id")
+	private Long assignedOfficialId;
+
 	@Enumerated(EnumType.STRING)
 	@Column(name = "status", nullable = false, length = 20)
 	private ComplaintStatus status;
 
+	@Column(name = "response_text", length = OfficialResponse.TEXT_MAX_LENGTH)
+	private String responseText;
+
+	@Column(name = "responded_at")
+	private Instant respondedAt;
+
+	@Version
+	@Column(name = "version", nullable = false)
+	private Long version;
+
 	@OneToMany(mappedBy = "complaint", cascade = CascadeType.ALL)
 	@OrderBy("id")
 	private List<StatusChangeJpaEntity> statusChanges = new ArrayList<>();
+
+	@OneToMany(mappedBy = "complaint", cascade = CascadeType.ALL)
+	@OrderBy("id")
+	@Fetch(FetchMode.SUBSELECT)
+	private List<InternalNoteJpaEntity> internalNotes = new ArrayList<>();
 
 	protected ComplaintJpaEntity() {
 	}
@@ -84,6 +110,10 @@ class ComplaintJpaEntity {
 	void addStatusChange(ComplaintStatus fromStatus, ComplaintStatus toStatus,
 			Instant changedAt, String note) {
 		statusChanges.add(new StatusChangeJpaEntity(this, fromStatus, toStatus, changedAt, note));
+	}
+
+	void addInternalNote(String text, Instant createdAt, Long authorId) {
+		internalNotes.add(new InternalNoteJpaEntity(this, text, createdAt, authorId));
 	}
 
 	Long getId() {
@@ -126,6 +156,14 @@ class ComplaintJpaEntity {
 		return neighbourhoodId;
 	}
 
+	Long getAssignedOfficialId() {
+		return assignedOfficialId;
+	}
+
+	void setAssignedOfficialId(Long assignedOfficialId) {
+		this.assignedOfficialId = assignedOfficialId;
+	}
+
 	ComplaintStatus getStatus() {
 		return status;
 	}
@@ -136,5 +174,22 @@ class ComplaintJpaEntity {
 
 	List<StatusChangeJpaEntity> getStatusChanges() {
 		return List.copyOf(statusChanges);
+	}
+
+	String getResponseText() {
+		return responseText;
+	}
+
+	Instant getRespondedAt() {
+		return respondedAt;
+	}
+
+	void setResponse(String responseText, Instant respondedAt) {
+		this.responseText = responseText;
+		this.respondedAt = respondedAt;
+	}
+
+	List<InternalNoteJpaEntity> getInternalNotes() {
+		return List.copyOf(internalNotes);
 	}
 }

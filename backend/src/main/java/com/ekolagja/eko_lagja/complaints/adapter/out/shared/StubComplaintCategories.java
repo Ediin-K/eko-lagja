@@ -1,5 +1,7 @@
 package com.ekolagja.eko_lagja.complaints.adapter.out.shared;
 
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -22,5 +24,13 @@ class StubComplaintCategories implements ComplaintCategories {
 	@Override
 	public Optional<ComplaintCategory> findById(Long id) {
 		return Optional.ofNullable(id).map(CATEGORIES::get);
+	}
+
+	@Override
+	public List<ComplaintCategory> findByDepartment(Long departmentId) {
+		return CATEGORIES.values().stream()
+				.filter(category -> category.departmentId().equals(departmentId))
+				.sorted(Comparator.comparing(ComplaintCategory::id))
+				.toList();
 	}
 }

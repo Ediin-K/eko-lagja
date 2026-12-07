@@ -16,6 +16,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import com.ekolagja.eko_lagja.complaints.domain.ComplaintStatus;
+import com.ekolagja.eko_lagja.complaints.domain.StatusChange;
 
 @Entity
 @Table(name = "complaint_status_changes",
@@ -41,7 +42,7 @@ class StatusChangeJpaEntity {
 	@Column(name = "changed_at", nullable = false)
 	private Instant changedAt;
 
-	@Column(name = "note", length = 1000)
+	@Column(name = "note", length = StatusChange.NOTE_MAX_LENGTH)
 	private String note;
 
 	protected StatusChangeJpaEntity() {

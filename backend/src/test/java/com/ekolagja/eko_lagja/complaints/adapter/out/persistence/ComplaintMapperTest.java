@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import com.ekolagja.eko_lagja.complaints.domain.Complaint;
+import com.ekolagja.eko_lagja.complaints.domain.OfficialResponse;
 import com.ekolagja.eko_lagja.complaints.domain.StatusChange;
 
 class ComplaintMapperTest {
@@ -132,11 +133,56 @@ class ComplaintMapperTest {
 	void updateRefusesHistoryShorterThanStored() {
 		ComplaintJpaEntity entity = storedEntityInProgress();
 		Complaint older = Complaint.restore(42L, TITLE, DESCRIPTION, ADDRESS, LATITUDE, LONGITUDE,
-				SUBMITTED_AT, RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, RECEIVED, List.of());
+				SUBMITTED_AT, RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, RECEIVED, List.of(),
+				null, null, List.of());
 
 		assertThatIllegalStateException().isThrownBy(() -> ComplaintMapper.updateEntity(entity, older));
 		assertThat(entity.getStatus()).isEqualTo(IN_PROGRESS);
 		assertThat(entity.getStatusChanges()).hasSize(1);
+	}
+
+	@Test
+	void updateAddsOnlyNewInternalNotesAndSetsTheOfficialAndResponse() {
+		ComplaintJpaEntity entity = storedEntityInProgress();
+		entity.addInternalNote("Asphalt ordered", FIRST_CHANGE_AT, 21L);
+		Complaint complaint = ComplaintMapper.toDomain(entity);
+		complaint.addInternalNote("Crew sent", 22L, FIRST_CHANGE_AT.plusSeconds(60));
+		complaint.assignTo(22L);
+		complaint.changeStatus(RESOLVED, null, FIRST_CHANGE_AT.plusSeconds(120));
+		complaint.respond("Filled.", FIRST_CHANGE_AT.plusSeconds(180));
+
+		ComplaintMapper.updateEntity(entity, complaint);
+
+		assertThat(entity.getInternalNotes()).extracting(InternalNoteJpaEntity::getText)
+				.containsExactly("Asphalt ordered", "Crew sent");
+		assertThat(entity.getAssignedOfficialId()).isEqualTo(22L);
+		assertThat(entity.getResponseText()).isEqualTo("Filled.");
+		assertThat(entity.getRespondedAt()).isEqualTo(FIRST_CHANGE_AT.plusSeconds(180));
+	}
+
+	@Test
+	void updateRefusesFewerInternalNotesThanStored() {
+		ComplaintJpaEntity entity = storedEntityInProgress();
+		entity.addInternalNote("Asphalt ordered", FIRST_CHANGE_AT, 21L);
+		Complaint withoutNotes = Complaint.restore(42L, TITLE, DESCRIPTION, ADDRESS, LATITUDE, LONGITUDE,
+				SUBMITTED_AT, RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, IN_PROGRESS,
+				List.of(new StatusChange(RECEIVED, IN_PROGRESS, FIRST_CHANGE_AT, null)), null, null, List.of());
+
+		assertThatIllegalStateException().isThrownBy(() -> ComplaintMapper.updateEntity(entity, withoutNotes));
+		assertThat(entity.getInternalNotes()).hasSize(1);
+	}
+
+	@Test
+	void updateNeverChangesAStoredResponse() {
+		ComplaintJpaEntity entity = storedEntityInProgress();
+		entity.setResponse("Filled.", FIRST_CHANGE_AT);
+		Complaint other = Complaint.restore(42L, TITLE, DESCRIPTION, ADDRESS, LATITUDE, LONGITUDE,
+				SUBMITTED_AT, RESIDENT_ID, CATEGORY_ID, NEIGHBOURHOOD_ID, IN_PROGRESS,
+				List.of(new StatusChange(RECEIVED, IN_PROGRESS, FIRST_CHANGE_AT, null)), null,
+				new OfficialResponse("Something else.", FIRST_CHANGE_AT), List.of());
+
+		assertThatIllegalStateException().isThrownBy(() -> ComplaintMapper.updateEntity(entity, other));
+		assertThat(entity.getResponseText()).isEqualTo("Filled.");
 	}
 
 	private static Complaint submitted(Double latitude, Double longitude) {

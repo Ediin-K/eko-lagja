@@ -71,6 +71,7 @@
     "inDays_one": "pas {{count}} dite",
     "inDays_other": "pas {{count}} ditësh",
     "dayMonth": "{{day}} {{month}}",
+    "dayMonthYear": "{{day}} {{month}} {{year}}",
     "weekdayDate": "{{weekday}}, {{day}} {{month}}",
     "months": ["janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"],
     "monthsShort": ["jan", "shk", "mar", "pri", "maj", "qer", "korr", "gush", "sht", "tet", "nën", "dhj"],

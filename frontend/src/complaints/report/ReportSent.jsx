@@ -34,8 +34,8 @@ export default function ReportSent({ id, onAnother }) {
       </div>
       <p className={styles.sentNext}>{t('report.sent.next')}</p>
       <div className={styles.actions}>
-        <Link to="/" className={cx(styles.button, styles.solid)}>
-          {t('report.sent.home')}
+        <Link to={`/complaints/${id}`} className={cx(styles.button, styles.solid)}>
+          {t('report.sent.view')}
         </Link>
         <button type="button" className={cx(styles.button, styles.outline)} onClick={onAnother}>
           {t('report.sent.another')}

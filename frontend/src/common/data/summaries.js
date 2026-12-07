@@ -1,3 +1,5 @@
+import { currentUser } from '../../api/client'
+import { getComplaint, listComplaints } from '../../complaints/complaintsApi'
 import { sample, sampleTexts } from './sampleData'
 
 export const USES_SAMPLE_DATA = true
@@ -42,19 +44,13 @@ export async function getLatestNotice(language) {
   return { ...notice, ...sampleTexts(language).notices[notice.id] }
 }
 
-export async function getMyLatestComplaint(language) {
-  const complaint = sample.complaints[0]
-  if (!complaint) return null
-  const texts = sampleTexts(language).complaints[complaint.id]
-  return {
-    ...complaint,
-    title: texts.title,
-    address: texts.address,
-    statusChanges: complaint.statusChanges.map((change) => ({ ...change })),
-    officialResponse: complaint.officialResponse && {
-      ...complaint.officialResponse,
-      text: texts.response,
-    },
+export async function getMyLatestComplaint() {
+  if (currentUser()?.role === 'OFFICIAL') return null
+  try {
+    const [latest] = await listComplaints()
+    return latest ? await getComplaint(latest.id) : null
+  } catch {
+    return null
   }
 }
 

@@ -91,6 +91,23 @@ class AccessRulesTest {
 	}
 
 	@Test
+	void onlyAnOfficialOfTheHandlingDepartmentMayHandle() {
+		assertThat(rules.canHandle(User.official(OFFICIAL_ID, DEPARTMENT_ID), DEPARTMENT_ID)).isTrue();
+		assertThat(rules.canHandle(User.official(OFFICIAL_ID, OTHER_DEPARTMENT_ID), DEPARTMENT_ID)).isFalse();
+		assertThat(rules.canHandle(User.official(OFFICIAL_ID, null), DEPARTMENT_ID)).isFalse();
+		assertThat(rules.canHandle(User.official(OFFICIAL_ID, DEPARTMENT_ID), null)).isFalse();
+	}
+
+	@Test
+	void residentsTheAdministratorAndVisitorsNeverHandle() {
+		assertThat(rules.canHandle(User.resident(RESIDENT_ID), DEPARTMENT_ID)).isFalse();
+		assertThat(rules.canHandle(new User(RESIDENT_ID, false, false, DEPARTMENT_ID), DEPARTMENT_ID)).isFalse();
+		assertThat(rules.canHandle(User.administrator(ADMINISTRATOR_ID), DEPARTMENT_ID)).isFalse();
+		assertThat(rules.canHandle(new User(ADMINISTRATOR_ID, false, true, DEPARTMENT_ID), DEPARTMENT_ID)).isFalse();
+		assertThat(rules.canHandle(User.visitor(), DEPARTMENT_ID)).isFalse();
+	}
+
+	@Test
 	void residentStillViewsAClosedComplaintButAddsNoPhotos() {
 		User resident = User.resident(RESIDENT_ID);
 
