@@ -1,0 +1,82 @@
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px 16px;
+  padding: 2px 16px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 8px 8px 16px;
+  border: 1.5px solid var(--control-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 14.5px/1.2 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    scale var(--duration-fast) var(--ease-out);
+}
+
+.chip:active {
+  scale: 0.97;
+}
+
+.chipCount {
+  min-width: 28px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ground-app);
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--leaf);
+  background: var(--leaf);
+  color: var(--leaf-ink);
+}
+
+.chip[aria-pressed='true'] .chipCount {
+  background: var(--leaf-ink);
+  color: var(--leaf-text);
+}
+
+.none {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--control-line);
+  border-radius: var(--radius-card);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 960px) {
+  .filters {
+    flex-wrap: wrap;
+    margin: 0 0 20px;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    border-color: var(--leaf);
+  }
+}
