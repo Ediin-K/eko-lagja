@@ -100,6 +100,15 @@ class AttachmentTest {
 	}
 
 	@Test
+	void fileCanBeCheckedWithoutCreatingAnAttachment() {
+		assertThat(Attachment.checkFile("photo.png", "image/png", 100)).isEqualTo(FileType.PNG);
+		assertThatThrownBy(() -> Attachment.checkFile("photo.gif", "image/gif", 100))
+				.extracting("reason").isEqualTo(FileProblem.TYPE_NOT_ALLOWED);
+		assertThatThrownBy(() -> Attachment.checkFile("photo.png", "image/png", Attachment.MAX_SIZE_BYTES + 1))
+				.extracting("reason").isEqualTo(FileProblem.TOO_LARGE);
+	}
+
+	@Test
 	void fileNameIsRequired() {
 		assertThatThrownBy(() -> Attachment.create(" ", "image/png", 100, NOTICE, STORAGE_KEY, NOW))
 				.isInstanceOf(FileNotAllowedException.class);

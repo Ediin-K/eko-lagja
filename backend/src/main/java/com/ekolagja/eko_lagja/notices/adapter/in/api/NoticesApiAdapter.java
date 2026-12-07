@@ -11,6 +11,7 @@ import com.ekolagja.eko_lagja.notices.NoticesApi;
 import com.ekolagja.eko_lagja.notices.PhotoAccessDeniedException;
 import com.ekolagja.eko_lagja.notices.PhotoNotFoundException;
 import com.ekolagja.eko_lagja.notices.application.port.in.AttachmentNotFoundException;
+import com.ekolagja.eko_lagja.notices.application.port.in.CheckAttachmentUseCase;
 import com.ekolagja.eko_lagja.notices.application.port.in.FileContent;
 import com.ekolagja.eko_lagja.notices.application.port.in.FileUpload;
 import com.ekolagja.eko_lagja.notices.application.port.in.ListComplaintPhotosUseCase;
@@ -23,28 +24,43 @@ import com.ekolagja.eko_lagja.notices.domain.FileNotAllowedException;
 @Component
 class NoticesApiAdapter implements NoticesApi {
 
+	private final CheckAttachmentUseCase checkAttachment;
 	private final StoreAttachmentUseCase storeAttachment;
 	private final OpenAttachmentUseCase openAttachment;
 	private final ListComplaintPhotosUseCase listComplaintPhotos;
 
-	NoticesApiAdapter(StoreAttachmentUseCase storeAttachment, OpenAttachmentUseCase openAttachment,
-			ListComplaintPhotosUseCase listComplaintPhotos) {
+	NoticesApiAdapter(CheckAttachmentUseCase checkAttachment, StoreAttachmentUseCase storeAttachment,
+			OpenAttachmentUseCase openAttachment, ListComplaintPhotosUseCase listComplaintPhotos) {
+		this.checkAttachment = checkAttachment;
 		this.storeAttachment = storeAttachment;
 		this.openAttachment = openAttachment;
 		this.listComplaintPhotos = listComplaintPhotos;
 	}
 
 	@Override
-	public Long storeComplaintPhoto(Long complaintId, AttachmentFile photo) {
-		Objects.requireNonNull(photo, "photo");
+	public void checkComplaintPhoto(AttachmentFile photo) {
 		try {
-			return storeAttachment.store(AttachmentOwner.ofComplaint(complaintId),
-					new FileUpload(photo.fileName(), photo.contentType(), photo.content()));
+			checkAttachment.check(uploadOf(photo));
+		} catch (FileNotAllowedException e) {
+			throw new FileRejectedException(e.getReason().name(), e.getMessage());
+		}
+	}
+
+	@Override
+	public Long storeComplaintPhoto(Long complaintId, AttachmentFile photo) {
+		FileUpload upload = uploadOf(photo);
+		try {
+			return storeAttachment.store(AttachmentOwner.ofComplaint(complaintId), upload);
 		} catch (FileNotAllowedException e) {
 			throw new FileRejectedException(e.getReason().name(), e.getMessage());
 		} catch (NotAllowedException e) {
 			throw new PhotoAccessDeniedException(e.getMessage());
 		}
+	}
+
+	private static FileUpload uploadOf(AttachmentFile photo) {
+		Objects.requireNonNull(photo, "photo");
+		return new FileUpload(photo.fileName(), photo.contentType(), photo.content());
 	}
 
 	@Override

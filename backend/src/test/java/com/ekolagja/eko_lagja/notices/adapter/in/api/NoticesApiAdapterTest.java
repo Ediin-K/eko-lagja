@@ -13,6 +13,7 @@ import com.ekolagja.eko_lagja.notices.FileRejectedException;
 import com.ekolagja.eko_lagja.notices.PhotoAccessDeniedException;
 import com.ekolagja.eko_lagja.notices.PhotoNotFoundException;
 import com.ekolagja.eko_lagja.notices.application.port.in.AttachmentNotFoundException;
+import com.ekolagja.eko_lagja.notices.application.port.in.CheckAttachmentUseCase;
 import com.ekolagja.eko_lagja.notices.application.port.in.FileContent;
 import com.ekolagja.eko_lagja.notices.application.port.in.FileUpload;
 import com.ekolagja.eko_lagja.notices.application.port.in.ListComplaintPhotosUseCase;
@@ -29,7 +30,16 @@ class NoticesApiAdapterTest {
 	private static final AttachmentFile PHOTO = new AttachmentFile("pothole.jpg", "image/jpeg", JPEG);
 
 	private final FakeAttachmentUseCases useCases = new FakeAttachmentUseCases();
-	private final NoticesApiAdapter api = new NoticesApiAdapter(useCases, useCases, useCases);
+	private final NoticesApiAdapter api = new NoticesApiAdapter(useCases, useCases, useCases, useCases);
+
+	@Test
+	void photoIsCheckedWithItsNameTypeAndContent() {
+		api.checkComplaintPhoto(PHOTO);
+
+		assertThat(useCases.checkedUpload.fileName()).isEqualTo("pothole.jpg");
+		assertThat(useCases.checkedUpload.contentType()).isEqualTo("image/jpeg");
+		assertThat(useCases.checkedUpload.content()).isEqualTo(JPEG);
+	}
 
 	@Test
 	void photoIsStoredOnItsComplaint() {
@@ -44,6 +54,7 @@ class NoticesApiAdapterTest {
 
 	@Test
 	void photoIsRequired() {
+		assertThatNullPointerException().isThrownBy(() -> api.checkComplaintPhoto(null));
 		assertThatNullPointerException().isThrownBy(() -> api.storeComplaintPhoto(42L, null));
 	}
 
@@ -51,6 +62,9 @@ class NoticesApiAdapterTest {
 	void rejectedFileKeepsItsReasonCode() {
 		useCases.failWith(new FileNotAllowedException(FileProblem.TOO_LARGE, "too large"));
 
+		assertThatThrownBy(() -> api.checkComplaintPhoto(PHOTO))
+				.isInstanceOf(FileRejectedException.class)
+				.extracting("reason").isEqualTo("TOO_LARGE");
 		assertThatThrownBy(() -> api.storeComplaintPhoto(42L, PHOTO))
 				.isInstanceOf(FileRejectedException.class)
 				.extracting("reason").isEqualTo("TOO_LARGE");
@@ -92,9 +106,10 @@ class NoticesApiAdapterTest {
 	}
 
 	private static class FakeAttachmentUseCases
-			implements StoreAttachmentUseCase, OpenAttachmentUseCase, ListComplaintPhotosUseCase {
+			implements CheckAttachmentUseCase, StoreAttachmentUseCase, OpenAttachmentUseCase, ListComplaintPhotosUseCase {
 
 		private RuntimeException failure;
+		private FileUpload checkedUpload;
 		private AttachmentOwner storedOwner;
 		private FileUpload storedUpload;
 		private Long openedComplaintId;
@@ -103,6 +118,12 @@ class NoticesApiAdapterTest {
 
 		void failWith(RuntimeException failure) {
 			this.failure = failure;
+		}
+
+		@Override
+		public void check(FileUpload upload) {
+			failIfAsked();
+			checkedUpload = upload;
 		}
 
 		@Override
