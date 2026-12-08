@@ -14,8 +14,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import com.ekolagja.eko_lagja.notices.application.port.in.AttachmentNotFoundException;
 import com.ekolagja.eko_lagja.notices.application.port.in.FileContent;
@@ -30,6 +34,7 @@ import com.ekolagja.eko_lagja.notices.application.port.out.Notices;
 import com.ekolagja.eko_lagja.notices.domain.Attachment;
 import com.ekolagja.eko_lagja.notices.domain.AttachmentOwner;
 import com.ekolagja.eko_lagja.notices.domain.FileNotAllowedException;
+import com.ekolagja.eko_lagja.notices.domain.FileProblem;
 import com.ekolagja.eko_lagja.notices.domain.FileType;
 import com.ekolagja.eko_lagja.notices.domain.Notice;
 import com.ekolagja.eko_lagja.notices.domain.NoticeNotActiveException;
@@ -243,6 +248,76 @@ class AttachmentServiceTest {
 
 		currentUser.logInAsOfficial();
 		assertThat(service.openComplaintPhoto(COMPLAINT_ID, photo).content()).isEqualTo(JPEG);
+	}
+
+	@Test
+	void complaintPhotoIdsListOnlyThatComplaintsPhotos() {
+		Long first = attachments.seed(AttachmentOwner.ofComplaint(COMPLAINT_ID), "a.jpg", FileType.JPEG, JPEG, fileStore);
+		Long second = attachments.seed(AttachmentOwner.ofComplaint(COMPLAINT_ID), "b.png", FileType.PNG, PNG, fileStore);
+		attachments.seed(AttachmentOwner.ofComplaint(OTHER_COMPLAINT_ID), "c.jpg", FileType.JPEG, JPEG, fileStore);
+		Long noticeId = notices.seed(TODAY.plusDays(7), null);
+		attachments.seed(AttachmentOwner.ofNotice(noticeId), "plan.pdf", FileType.PDF, PDF, fileStore);
+		currentUser.logInAsResident();
+		complaintAccess.allowView(RESIDENT_ID, COMPLAINT_ID);
+		complaintAccess.allowView(RESIDENT_ID, 404L);
+
+		assertThat(service.complaintPhotoIds(COMPLAINT_ID)).containsExactlyInAnyOrder(first, second);
+		assertThat(service.complaintPhotoIds(404L)).isEmpty();
+	}
+
+	@Test
+	void complaintPhotoIdsNeedTheComplaintsModulesViewPermission() {
+		attachments.seed(AttachmentOwner.ofComplaint(COMPLAINT_ID), "a.jpg", FileType.JPEG, JPEG, fileStore);
+		complaintAccess.allowAddPhoto(RESIDENT_ID, COMPLAINT_ID);
+		complaintAccess.allowView(OFFICIAL_ID, COMPLAINT_ID);
+
+		currentUser.logOut();
+		assertThatThrownBy(() -> service.complaintPhotoIds(COMPLAINT_ID)).isInstanceOf(NotAllowedException.class);
+
+		currentUser.logInAsResident();
+		assertThatThrownBy(() -> service.complaintPhotoIds(COMPLAINT_ID)).isInstanceOf(NotAllowedException.class);
+
+		currentUser.logInAsOfficial();
+		assertThat(service.complaintPhotoIds(COMPLAINT_ID)).hasSize(1);
+	}
+
+	static Stream<Arguments> refusedFiles() {
+		byte[] tooLarge = new byte[(int) Attachment.MAX_SIZE_BYTES + 1];
+		System.arraycopy(PDF, 0, tooLarge, 0, PDF.length);
+		return Stream.of(
+				Arguments.of(" ", "image/png", PNG, FileProblem.NAME_MISSING),
+				Arguments.of("a".repeat(252) + ".png", "image/png", PNG, FileProblem.NAME_TOO_LONG),
+				Arguments.of("setup.exe", "application/x-msdownload", EXE, FileProblem.TYPE_NOT_ALLOWED),
+				Arguments.of("empty.png", "image/png", new byte[0], FileProblem.EMPTY),
+				Arguments.of("big.pdf", "application/pdf", tooLarge, FileProblem.TOO_LARGE),
+				Arguments.of("photo.png", "image/png", EXE, FileProblem.CONTENT_MISMATCH));
+	}
+
+	@ParameterizedTest
+	@MethodSource("refusedFiles")
+	void checkAndStoreRefuseTheSameFilesForTheSameReason(String fileName, String contentType, byte[] content,
+			FileProblem reason) {
+		FileUpload upload = new FileUpload(fileName, contentType, content);
+		currentUser.logInAsResident();
+		complaintAccess.allowAddPhoto(RESIDENT_ID, COMPLAINT_ID);
+
+		assertThatThrownBy(() -> service.check(upload))
+				.isInstanceOf(FileNotAllowedException.class).extracting("reason").isEqualTo(reason);
+		assertThatThrownBy(() -> service.store(AttachmentOwner.ofComplaint(COMPLAINT_ID), upload))
+				.isInstanceOf(FileNotAllowedException.class).extracting("reason").isEqualTo(reason);
+		assertThat(fileStore.count()).isZero();
+		assertThat(attachments.count()).isZero();
+	}
+
+	@Test
+	void goodFilePassesTheCheckWithoutLoginAndNothingIsStored() {
+		currentUser.logOut();
+
+		service.check(new FileUpload("pothole.jpg", "image/jpeg", JPEG));
+		service.check(new FileUpload("plan.pdf", "application/pdf", PDF));
+
+		assertThat(fileStore.count()).isZero();
+		assertThat(attachments.count()).isZero();
 	}
 
 	private record Grant(Long userId, Long complaintId) {

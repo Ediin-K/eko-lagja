@@ -4,11 +4,14 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 
 import com.ekolagja.eko_lagja.notices.application.port.in.AttachmentNotFoundException;
+import com.ekolagja.eko_lagja.notices.application.port.in.CheckAttachmentUseCase;
 import com.ekolagja.eko_lagja.notices.application.port.in.FileContent;
 import com.ekolagja.eko_lagja.notices.application.port.in.FileUpload;
+import com.ekolagja.eko_lagja.notices.application.port.in.ListComplaintPhotosUseCase;
 import com.ekolagja.eko_lagja.notices.application.port.in.NotAllowedException;
 import com.ekolagja.eko_lagja.notices.application.port.in.NoticeNotFoundException;
 import com.ekolagja.eko_lagja.notices.application.port.in.OpenAttachmentUseCase;
@@ -27,7 +30,8 @@ import com.ekolagja.eko_lagja.notices.domain.Notice;
 import com.ekolagja.eko_lagja.notices.domain.NoticeNotActiveException;
 import com.ekolagja.eko_lagja.notices.domain.NoticeStatus;
 
-public class AttachmentService implements StoreAttachmentUseCase, OpenAttachmentUseCase {
+public class AttachmentService
+		implements StoreAttachmentUseCase, CheckAttachmentUseCase, OpenAttachmentUseCase, ListComplaintPhotosUseCase {
 
 	private final Attachments attachments;
 	private final FileStore fileStore;
@@ -56,14 +60,17 @@ public class AttachmentService implements StoreAttachmentUseCase, OpenAttachment
 				}
 			}
 		}
-		byte[] content = upload.content() == null ? new byte[0] : upload.content();
+		byte[] content = contentOf(upload);
+		checkFile(upload, content);
 		Attachment attachment = Attachment.create(upload.fileName(), upload.contentType(), content.length,
 				owner, UUID.randomUUID().toString(), Instant.now(clock));
-		if (!contentMatches(attachment.getFileType(), content)) {
-			throw new FileNotAllowedException(FileProblem.CONTENT_MISMATCH, "file content does not match its type");
-		}
 		fileStore.write(attachment.getStorageKey(), content);
 		return attachments.save(attachment).getId();
+	}
+
+	@Override
+	public void check(FileUpload upload) {
+		checkFile(upload, contentOf(upload));
 	}
 
 	@Override
@@ -77,14 +84,26 @@ public class AttachmentService implements StoreAttachmentUseCase, OpenAttachment
 
 	@Override
 	public FileContent openComplaintPhoto(Long complaintId, Long attachmentId) {
-		if (!complaintAccess.canView(requireLoggedIn(), complaintId)) {
-			throw new NotAllowedException("not allowed to view this complaint");
-		}
+		requireMayViewComplaint(complaintId);
 		AttachmentOwner complaint = AttachmentOwner.ofComplaint(complaintId);
 		Attachment attachment = attachments.findById(attachmentId)
 				.filter(found -> found.getOwner().equals(complaint))
 				.orElseThrow(() -> new AttachmentNotFoundException(attachmentId));
 		return read(attachment);
+	}
+
+	@Override
+	public List<Long> complaintPhotoIds(Long complaintId) {
+		requireMayViewComplaint(complaintId);
+		return attachments.findByOwner(AttachmentOwner.ofComplaint(complaintId)).stream()
+				.map(Attachment::getId)
+				.toList();
+	}
+
+	private void requireMayViewComplaint(Long complaintId) {
+		if (!complaintAccess.canView(requireLoggedIn(), complaintId)) {
+			throw new NotAllowedException("not allowed to view this complaint");
+		}
 	}
 
 	private void requireOfficialAndActiveNotice(Long noticeId) {
@@ -105,6 +124,17 @@ public class AttachmentService implements StoreAttachmentUseCase, OpenAttachment
 	private FileContent read(Attachment attachment) {
 		return new FileContent(attachment.getFileName(), attachment.getFileType().getContentType(),
 				fileStore.read(attachment.getStorageKey()));
+	}
+
+	private static byte[] contentOf(FileUpload upload) {
+		return upload.content() == null ? new byte[0] : upload.content();
+	}
+
+	private static void checkFile(FileUpload upload, byte[] content) {
+		FileType type = Attachment.checkFile(upload.fileName(), upload.contentType(), content.length);
+		if (!contentMatches(type, content)) {
+			throw new FileNotAllowedException(FileProblem.CONTENT_MISMATCH, "file content does not match its type");
+		}
 	}
 
 	private static boolean contentMatches(FileType type, byte[] content) {

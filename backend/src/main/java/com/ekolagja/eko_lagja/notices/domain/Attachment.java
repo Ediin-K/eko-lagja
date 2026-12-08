@@ -34,6 +34,11 @@ public class Attachment {
 		if (storageKey == null || storageKey.isBlank()) {
 			throw new IllegalArgumentException("storageKey must not be blank");
 		}
+		FileType fileType = checkFile(fileName, contentType, sizeBytes);
+		return new Attachment(null, fileName, fileType, sizeBytes, now, owner, storageKey);
+	}
+
+	public static FileType checkFile(String fileName, String contentType, long sizeBytes) {
 		if (fileName == null || fileName.isBlank()) {
 			throw new FileNotAllowedException(FileProblem.NAME_MISSING, "file name is missing");
 		}
@@ -48,7 +53,7 @@ public class Attachment {
 		if (sizeBytes > MAX_SIZE_BYTES) {
 			throw new FileNotAllowedException(FileProblem.TOO_LARGE, "file is larger than 10 MB");
 		}
-		return new Attachment(null, fileName, fileType, sizeBytes, now, owner, storageKey);
+		return fileType;
 	}
 
 	public static Attachment restore(Long id, String fileName, FileType fileType, long sizeBytes,

@@ -1,0 +1,53 @@
+{
+  "list": {
+    "title": "Shpalljet",
+    "lead": "Njoftimet e komunës për gjithë komunën dhe për lagjen tënde.",
+    "yourNeighbourhood": "Lagjja jote: {{name}}",
+    "loading": "Po ngarkohen shpalljet…",
+    "error": "Shpalljet nuk u ngarkuan. Kontrollo lidhjen dhe provo përsëri.",
+    "retry": "Provo përsëri",
+    "count_one": "{{formatted}} shpallje aktive",
+    "count_other": "{{formatted}} shpallje aktive",
+    "empty": {
+      "title": "Asnjë shpallje tani",
+      "body": "Kur komuna publikon diçka për lagjen tënde ose për gjithë komunën, do ta gjesh këtu."
+    }
+  },
+  "notice": {
+    "urgent": "E rëndësishme",
+    "validUntil": "Vlen deri më {{date}}",
+    "scope": {
+      "municipality": "Gjithë komuna",
+      "yourNeighbourhood": "Lagjja jote",
+      "neighbourhoods_one": "{{count}} lagje",
+      "neighbourhoods_other": "{{count}} lagje"
+    }
+  },
+  "detail": {
+    "back": "Të gjitha shpalljet",
+    "loading": "Po ngarkohet shpallja…",
+    "error": "Shpallja nuk u ngarkua. Kontrollo lidhjen dhe provo përsëri.",
+    "retry": "Provo përsëri",
+    "notFound": {
+      "title": "Shpallja nuk u gjet",
+      "body": "Kjo shpallje nuk është më aktive ose nuk ekziston."
+    },
+    "published": "Publikuar më {{date}}",
+    "details": "Të dhënat",
+    "category": "Kategoria",
+    "scope": "Për kë është",
+    "scopeText": {
+      "municipality": "Për gjithë komunën",
+      "yourNeighbourhood": "Për lagjen tënde, {{name}}",
+      "neighbourhoods_one": "Për {{count}} lagje",
+      "neighbourhoods_other": "Për {{count}} lagje"
+    },
+    "validUntil": "Vlen deri më",
+    "files": "Skedarët",
+    "newTab": "hapet në një skedë të re",
+    "size": {
+      "kb": "{{size}} KB",
+      "mb": "{{size}} MB"
+    }
+  }
+}

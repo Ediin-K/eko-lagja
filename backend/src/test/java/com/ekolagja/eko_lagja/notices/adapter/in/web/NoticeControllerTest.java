@@ -35,6 +35,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
+import com.ekolagja.eko_lagja.notices.AttachmentFile;
+import com.ekolagja.eko_lagja.notices.FileRejectedException;
+import com.ekolagja.eko_lagja.notices.NoticesApi;
+import com.ekolagja.eko_lagja.notices.PhotoAccessDeniedException;
 import com.ekolagja.eko_lagja.notices.application.port.in.FileUpload;
 import com.ekolagja.eko_lagja.notices.application.port.in.NotAllowedException;
 import com.ekolagja.eko_lagja.notices.application.port.in.OpenAttachmentUseCase;
@@ -85,6 +89,9 @@ class NoticeControllerTest {
 
 	@Autowired
 	private StoreAttachmentUseCase storeAttachment;
+
+	@Autowired
+	private NoticesApi noticesApi;
 
 	@Test
 	void officialPublishesANoticeThatEveryoneCanRead() throws Exception {
@@ -216,7 +223,7 @@ class NoticeControllerTest {
 	}
 
 	@Test
-	void complaintPhotosStayLockedUntilComplaintsProvidesItsCheck() {
+	void complaintPhotosStayLockedForAUserTheComplaintsModuleDoesNotAllow() {
 		fileStore.write("complaint-photo-2", JPEG);
 		Long photoId = attachments.save(Attachment.create("pothole.jpg", "image/jpeg", JPEG.length,
 				AttachmentOwner.ofComplaint(42L), "complaint-photo-2", Instant.now())).getId();
@@ -234,6 +241,24 @@ class NoticeControllerTest {
 		} finally {
 			RequestContextHolder.resetRequestAttributes();
 		}
+	}
+
+	@Test
+	void noticesApiRefusesComplaintPhotosWithoutALoggedInUser() {
+		assertThatThrownBy(() -> noticesApi.storeComplaintPhoto(42L, new AttachmentFile("pothole.jpg", "image/jpeg", JPEG)))
+				.isInstanceOf(PhotoAccessDeniedException.class);
+		assertThatThrownBy(() -> noticesApi.openComplaintPhoto(42L, 1L)).isInstanceOf(PhotoAccessDeniedException.class);
+		assertThatThrownBy(() -> noticesApi.complaintPhotoIds(42L)).isInstanceOf(PhotoAccessDeniedException.class);
+		assertThat(attachments.findByOwner(AttachmentOwner.ofComplaint(42L))).isEmpty();
+	}
+
+	@Test
+	void noticesApiChecksAPhotoWithoutAComplaintOrALogin() {
+		noticesApi.checkComplaintPhoto(new AttachmentFile("pothole.jpg", "image/jpeg", JPEG));
+
+		assertThatThrownBy(() -> noticesApi.checkComplaintPhoto(new AttachmentFile("pothole.jpg", "image/jpeg", EXE)))
+				.isInstanceOf(FileRejectedException.class)
+				.extracting("reason").isEqualTo("CONTENT_MISMATCH");
 	}
 
 	private Long publish() throws Exception {

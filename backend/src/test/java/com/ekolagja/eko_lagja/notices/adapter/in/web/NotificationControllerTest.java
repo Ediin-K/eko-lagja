@@ -8,11 +8,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.nio.charset.StandardCharsets;
 import java.util.Set;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpHeaders;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,6 +37,14 @@ class NotificationControllerTest {
 
 	@Autowired
 	private CreateNotificationUseCase createNotification;
+
+	@Autowired
+	private JdbcTemplate jdbc;
+
+	@BeforeEach
+	void startWithAnEmptyBell() {
+		jdbc.update("delete from notifications where recipient_id in (21, 22)");
+	}
 
 	@Test
 	void theBellNeedsALoggedInUser() throws Exception {
