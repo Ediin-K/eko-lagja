@@ -14,11 +14,14 @@ import com.ekolagja.eko_lagja.polls.application.port.in.GetPollResults;
 import com.ekolagja.eko_lagja.polls.application.port.in.OpenPoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.dto.PollResults;
 import com.ekolagja.eko_lagja.polls.application.port.out.CurrentUser;
+import com.ekolagja.eko_lagja.polls.application.port.out.EventPublisher;
 import com.ekolagja.eko_lagja.polls.application.port.out.Polls;
 import com.ekolagja.eko_lagja.polls.application.port.out.ResidentDirectory;
 import com.ekolagja.eko_lagja.polls.domain.Poll;
 import com.ekolagja.eko_lagja.polls.domain.PollOption;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
+import com.ekolagja.eko_lagja.shared.events.PollClosed;
+import com.ekolagja.eko_lagja.shared.events.PollOpened;
 
 @Service
 public class PollsService implements CreatePoll, OpenPoll, ClosePoll, CastVote, GetPollResults {
@@ -26,15 +29,18 @@ public class PollsService implements CreatePoll, OpenPoll, ClosePoll, CastVote, 
     private final Polls polls;
     private final CurrentUser currentUser;
     private final ResidentDirectory residentDirectory;
+    private final EventPublisher eventPublisher;
 
     public PollsService(
             Polls polls,
             CurrentUser currentUser,
-            ResidentDirectory residentDirectory
+            ResidentDirectory residentDirectory,
+            EventPublisher eventPublisher
     ) {
         this.polls = polls;
         this.currentUser = currentUser;
         this.residentDirectory = residentDirectory;
+        this.eventPublisher = eventPublisher;
     }
 
     @Override
@@ -66,14 +72,32 @@ public class PollsService implements CreatePoll, OpenPoll, ClosePoll, CastVote, 
     public Poll openPoll(UUID pollId) {
         Poll poll = findPoll(pollId);
         poll.open(LocalDateTime.now());
-        return polls.save(poll);
+
+        Poll savedPoll = polls.save(poll);
+
+        eventPublisher.publish(new PollOpened(
+                savedPoll.getId(),
+                savedPoll.getQuestion(),
+                LocalDateTime.now()
+        ));
+
+        return savedPoll;
     }
 
     @Override
     public Poll closePoll(UUID pollId) {
         Poll poll = findPoll(pollId);
         poll.close(LocalDateTime.now());
-        return polls.save(poll);
+
+        Poll savedPoll = polls.save(poll);
+
+        eventPublisher.publish(new PollClosed(
+                savedPoll.getId(),
+                savedPoll.getQuestion(),
+                LocalDateTime.now()
+        ));
+
+        return savedPoll;
     }
 
     @Override
@@ -102,8 +126,18 @@ public class PollsService implements CreatePoll, OpenPoll, ClosePoll, CastVote, 
 
         if (poll.getStatus() == Poll.Status.OPEN
                 && !LocalDateTime.now().isBefore(poll.getEndDate())) {
+
             poll.close(LocalDateTime.now());
-            polls.save(poll);
+
+            Poll savedPoll = polls.save(poll);
+
+            eventPublisher.publish(new PollClosed(
+                    savedPoll.getId(),
+                    savedPoll.getQuestion(),
+                    LocalDateTime.now()
+            ));
+
+            poll = savedPoll;
         }
 
         if (poll.getStatus() != Poll.Status.CLOSED) {
@@ -112,12 +146,14 @@ public class PollsService implements CreatePoll, OpenPoll, ClosePoll, CastVote, 
             );
         }
 
-        int totalVotes = poll.getVotes().size();
+        final Poll closedPoll = poll;
+
+        int totalVotes = closedPoll.getVotes().size();
 
         List<PollResults.OptionResult> optionResults =
-                poll.getOptions().stream()
+                closedPoll.getOptions().stream()
                         .map(option -> {
-                            long optionVotes = poll.getVotes().stream()
+                            long optionVotes = closedPoll.getVotes().stream()
                                     .filter(vote -> vote.getOptionId()
                                             .equals(option.getId()))
                                     .count();
@@ -136,8 +172,8 @@ public class PollsService implements CreatePoll, OpenPoll, ClosePoll, CastVote, 
                         .toList();
 
         return new PollResults(
-                poll.getId(),
-                poll.getQuestion(),
+                closedPoll.getId(),
+                closedPoll.getQuestion(),
                 totalVotes,
                 optionResults
         );
