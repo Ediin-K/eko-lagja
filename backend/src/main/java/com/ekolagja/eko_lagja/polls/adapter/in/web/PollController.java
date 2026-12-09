@@ -1,0 +1,68 @@
+
+package com.ekolagja.eko_lagja.polls.adapter.in.web;
+
+import java.util.UUID;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ekolagja.eko_lagja.polls.adapter.in.web.dto.CreatePollRequest;
+import com.ekolagja.eko_lagja.polls.adapter.in.web.dto.VoteRequest;
+import com.ekolagja.eko_lagja.polls.application.port.in.CastVote;
+import com.ekolagja.eko_lagja.polls.application.port.in.CreatePoll;
+import com.ekolagja.eko_lagja.polls.application.port.in.GetPollResults;
+import com.ekolagja.eko_lagja.polls.domain.Poll;
+import com.ekolagja.eko_lagja.polls.domain.Vote;
+
+@RestController
+@RequestMapping("/api/polls")
+public class PollController {
+
+    private final CreatePoll createPoll;
+    private final CastVote castVote;
+    private final GetPollResults getPollResults;
+
+    public PollController(
+            CreatePoll createPoll,
+            CastVote castVote,
+            GetPollResults getPollResults) {
+
+        this.createPoll = createPoll;
+        this.castVote = castVote;
+        this.getPollResults = getPollResults;
+    }
+
+    @PostMapping
+    public Poll createPoll(@RequestBody CreatePollRequest request) {
+
+        return createPoll.createPoll(
+                request.getQuestion(),
+                request.getDescription(),
+                request.getStartDate(),
+                request.getEndDate(),
+                request.isAnonymous(),
+                request.getOptions()
+        );
+    }
+
+    @PostMapping("/{pollId}/vote")
+    public Vote castVote(
+            @PathVariable UUID pollId,
+            @RequestBody VoteRequest request) {
+
+        return castVote.castVote(
+                pollId,
+                request.getOptionId()
+        );
+    }
+
+    @GetMapping("/{pollId}/results")
+    public Poll getPollResults(@PathVariable UUID pollId) {
+
+        return getPollResults.getPollResults(pollId);
+    }
+}

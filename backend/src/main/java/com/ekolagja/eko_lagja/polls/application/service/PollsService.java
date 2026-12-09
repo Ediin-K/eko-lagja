@@ -1,4 +1,4 @@
-package com.ekolagja.eko_lagja.polls.service;
+package com.ekolagja.eko_lagja.polls.application.service;
 
 import java.time.LocalDateTime;
 import java.util.List;

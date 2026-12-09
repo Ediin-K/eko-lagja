@@ -1,4 +1,4 @@
-package com.ekolagja.eko_lagja.polls.dto;
+package com.ekolagja.eko_lagja.polls.adapter.in.web.dto;
 
 import java.time.LocalDateTime;
 import java.util.List;
