@@ -127,7 +127,9 @@
       "number": "Numri i ankesës: {{id}}",
       "next": "Stafi i komunës e shqyrton së shpejti. Do të marrësh një njoftim sa herë që ndryshon gjendja.",
       "view": "Shiko ankesën",
-      "another": "Raporto një problem tjetër"
+      "another": "Raporto një problem tjetër",
+      "photosFailed_one": "Ankesa u dërgua, por {{count}} foto nuk u ngarkua. Hape ankesën dhe shtoje përsëri.",
+      "photosFailed_other": "Ankesa u dërgua, por {{count}} foto nuk u ngarkuan. Hape ankesën dhe shtoji përsëri."
     },
     "noCategories": "Ende nuk ka kategori ankesash, prandaj nuk mund të dërgohet ankesë. Provo përsëri më vonë.",
     "location": {
@@ -292,6 +294,35 @@
       "gone": "Kjo kategori nuk gjendet më. Ringarko faqen.",
       "network": "Nuk u ruajt. Kontrollo lidhjen dhe provo përsëri.",
       "unknown": "Nuk u ruajt. Provo përsëri pak më vonë."
+    }
+  },
+  "photos": {
+    "label": "Foto (nuk është e detyrueshme)",
+    "hint": "Deri në {{max}} foto, JPEG ose PNG, secila deri në {{size}} MB. Vetëm ti dhe stafi i sektorit që merret me ankesën i shohin.",
+    "add": "Shto foto",
+    "addMore": "Shto edhe foto",
+    "adding": "Po ngarkohet…",
+    "remove": "Hiq foton {{name}}",
+    "previewAlt": "Foto e zgjedhur {{number}}",
+    "count": "{{used}} nga {{max}} foto",
+    "uploading": "Po ngarkohet foto {{done}} nga {{total}}…",
+    "title": "Fotot",
+    "loading": "Po ngarkohen fotot…",
+    "loadError": "Fotot nuk u ngarkuan. Rifreskoje faqen dhe provo përsëri.",
+    "none": "Nuk ka foto.",
+    "alt": "Foto e ankesës {{number}}",
+    "errors": {
+      "TYPE_NOT_ALLOWED": "{{name}} nuk pranohet. Zgjidh foto JPEG ose PNG.",
+      "TOO_LARGE": "{{name}} është shumë e madhe. Çdo foto mund të jetë deri në {{size}} MB.",
+      "EMPTY": "{{name}} është e zbrazët.",
+      "CONTENT_MISMATCH": "{{name}} nuk duket si foto e vërtetë JPEG ose PNG.",
+      "NAME_MISSING": "Fotoja nuk ka emër.",
+      "NAME_TOO_LONG": "Emri i fotos është shumë i gjatë.",
+      "LIMIT_REACHED": "Mund të shtosh deri në {{max}} foto. {{name}} nuk u shtua.",
+      "COMPLAINT_CLOSED": "Ankesa është mbyllur, nuk mund të shtohen foto.",
+      "NOT_ALLOWED": "Vetëm personi që e dërgoi ankesën mund të shtojë foto.",
+      "network": "Fotoja nuk u ngarkua. Kontrollo lidhjen dhe provo përsëri.",
+      "unknown": "Fotoja nuk u ngarkua. Provo përsëri pak më vonë."
     }
   }
 }

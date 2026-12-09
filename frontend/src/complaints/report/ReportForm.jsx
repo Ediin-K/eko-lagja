@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { cx } from '../../common/cx'
 import { formatNumber } from '../../common/format'
 import Icon from '../../common/icons/Icon'
-import { submitComplaint } from '../complaintsApi'
+import { submitComplaint, uploadComplaintPhoto } from '../complaintsApi'
 import {
   checkComplaint,
   checkField,
@@ -14,6 +14,8 @@ import {
   toSubmitRequest,
 } from './complaintForm'
 import LocationPicker from './LocationPicker'
+import PhotoPicker from './PhotoPicker'
+import { usePhotoSelection } from './usePhotoSelection'
 import styles from './ReportProblem.module.css'
 
 const SHOW_COUNT_FROM = 0.8
@@ -140,11 +142,14 @@ function CategoryField({ categories, value, problem, onChange }) {
 }
 
 export default function ReportForm({ categories, resident, onSent }) {
-  const { t } = useTranslation('complaints')
+  const { t, i18n } = useTranslation('complaints')
+  const language = i18n.resolvedLanguage
   const [values, setValues] = useState(EMPTY_COMPLAINT)
   const [problems, setProblems] = useState({})
   const [formKey, setFormKey] = useState(null)
   const [sending, setSending] = useState(false)
+  const [uploading, setUploading] = useState(null)
+  const selection = usePhotoSelection()
   const [focusRequest, setFocusRequest] = useState(null)
   const formRef = useRef(null)
 
@@ -171,10 +176,20 @@ export default function ReportForm({ categories, resident, onSent }) {
     setSending(true)
     try {
       const created = await submitComplaint(toSubmitRequest(values, resident?.neighbourhoodId ?? null))
-      onSent(created.id)
+      let failed = 0
+      for (const [index, photo] of selection.photos.entries()) {
+        setUploading({ done: index + 1, total: selection.photos.length })
+        try {
+          await uploadComplaintPhoto(created.id, photo.file)
+        } catch {
+          failed += 1
+        }
+      }
+      onSent(created.id, failed)
     } catch (error) {
       const failure = failureOf(error)
       setSending(false)
+      setUploading(null)
       if (failure.problems) {
         setProblems(failure.problems)
         setFocusRequest({ field: firstProblemField(failure.problems) })
@@ -227,6 +242,7 @@ export default function ReportForm({ categories, resident, onSent }) {
           </p>
         )}
       </div>
+      <PhotoPicker selection={selection} disabled={sending} />
       <div className={styles.foot}>
         <div role="alert">
           {formKey && (
@@ -237,11 +253,19 @@ export default function ReportForm({ categories, resident, onSent }) {
           )}
         </div>
         <p role="status" className="sr-only">
-          {sending ? t('report.sending') : ''}
+          {uploading
+            ? t('photos.uploading', { done: formatNumber(uploading.done, language), total: formatNumber(uploading.total, language) })
+            : sending
+              ? t('report.sending')
+              : ''}
         </p>
         <p className={styles.privacy}>{t('report.privacy')}</p>
         <button type="submit" className={styles.send} aria-disabled={sending || undefined}>
-          {sending ? t('report.sending') : t('report.send')}
+          {uploading
+            ? t('photos.uploading', { done: formatNumber(uploading.done, language), total: formatNumber(uploading.total, language) })
+            : sending
+              ? t('report.sending')
+              : t('report.send')}
         </button>
       </div>
     </form>

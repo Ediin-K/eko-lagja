@@ -6,7 +6,7 @@ import Icon from '../../common/icons/Icon'
 import ComplaintProgress from '../home/ComplaintProgress'
 import styles from './ReportProblem.module.css'
 
-export default function ReportSent({ id, onAnother }) {
+export default function ReportSent({ id, failedPhotos = 0, onAnother }) {
   const { t } = useTranslation('complaints')
   const headingRef = useRef(null)
   const headingId = useId()
@@ -32,6 +32,12 @@ export default function ReportSent({ id, onAnother }) {
       <div className={styles.track}>
         <ComplaintProgress complaint={complaint} />
       </div>
+      {failedPhotos > 0 && (
+        <p role="alert" className={styles.formProblem}>
+          <Icon name="error" />
+          <span>{t('report.sent.photosFailed', { count: failedPhotos })}</span>
+        </p>
+      )}
       <p className={styles.sentNext}>{t('report.sent.next')}</p>
       <div className={styles.actions}>
         <Link to={`/complaints/${id}`} className={cx(styles.button, styles.solid)}>
