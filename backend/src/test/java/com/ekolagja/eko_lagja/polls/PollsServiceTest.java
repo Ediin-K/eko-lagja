@@ -38,6 +38,15 @@ class PollsServiceTest {
         }
 
         @Override
+        public List<Poll> findActivePolls(LocalDateTime now) {
+            return storage.values().stream()
+                    .filter(poll -> poll.getStatus() == Poll.Status.OPEN)
+                    .filter(poll -> !now.isBefore(poll.getStartDate()))
+                    .filter(poll -> !now.isAfter(poll.getEndDate()))
+                    .toList();
+        }
+
+        @Override
         public Poll save(Poll poll) {
             storage.put(poll.getId(), poll);
             return poll;
@@ -417,5 +426,41 @@ class PollsServiceTest {
         assertEquals("Park B", results.options().get(1).text());
         assertEquals(0, results.options().get(1).votes());
         assertEquals(0.0, results.options().get(1).percentage());
+    }
+
+    @Test
+    void getActivePollsMustReturnOnlyOpenPolls() {
+
+        FakePolls fakePolls = new FakePolls();
+        FakeEventPublisher fakeEventPublisher = new FakeEventPublisher();
+
+        PollsService service = createService(fakePolls, fakeEventPublisher);
+
+        Poll activePoll = service.createPoll(
+                "Choose a park",
+                "Active poll",
+                LocalDateTime.now().minusDays(1),
+                LocalDateTime.now().plusDays(1),
+                false,
+                List.of("Park A", "Park B")
+        );
+
+        service.openPoll(activePoll.getId());
+
+        Poll draftPoll = service.createPoll(
+                "Choose a library",
+                "Draft poll",
+                LocalDateTime.now().minusDays(1),
+                LocalDateTime.now().plusDays(1),
+                false,
+                List.of("Library A", "Library B")
+        );
+
+        List<Poll> activePolls = service.getActivePolls();
+
+        assertEquals(1, activePolls.size());
+        assertEquals(activePoll.getId(), activePolls.get(0).getId());
+        assertTrue(activePolls.stream()
+                .noneMatch(poll -> poll.getId().equals(draftPoll.getId())));
     }
 }

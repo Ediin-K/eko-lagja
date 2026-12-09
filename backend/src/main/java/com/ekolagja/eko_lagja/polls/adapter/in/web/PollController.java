@@ -1,6 +1,7 @@
 
 package com.ekolagja.eko_lagja.polls.adapter.in.web;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +16,7 @@ import com.ekolagja.eko_lagja.polls.adapter.in.web.dto.VoteRequest;
 import com.ekolagja.eko_lagja.polls.application.port.in.CastVote;
 import com.ekolagja.eko_lagja.polls.application.port.in.ClosePoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.CreatePoll;
+import com.ekolagja.eko_lagja.polls.application.port.in.GetActivePolls;
 import com.ekolagja.eko_lagja.polls.application.port.in.GetPollResults;
 import com.ekolagja.eko_lagja.polls.application.port.in.OpenPoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.dto.PollResults;
@@ -30,19 +32,22 @@ public class PollController {
     private final ClosePoll closePoll;
     private final CastVote castVote;
     private final GetPollResults getPollResults;
+    private final GetActivePolls getActivePolls;
 
     public PollController(
             CreatePoll createPoll,
             OpenPoll openPoll,
             ClosePoll closePoll,
             CastVote castVote,
-            GetPollResults getPollResults
+            GetPollResults getPollResults,
+            GetActivePolls getActivePolls
     ) {
         this.createPoll = createPoll;
         this.openPoll = openPoll;
         this.closePoll = closePoll;
         this.castVote = castVote;
         this.getPollResults = getPollResults;
+        this.getActivePolls = getActivePolls;
     }
 
     @PostMapping
@@ -81,5 +86,10 @@ public class PollController {
     @GetMapping("/{pollId}/results")
     public PollResults getPollResults(@PathVariable UUID pollId) {
         return getPollResults.getPollResults(pollId);
+    }
+
+    @GetMapping("/active")
+    public List<Poll> getActivePolls() {
+        return getActivePolls.getActivePolls();
     }
 }

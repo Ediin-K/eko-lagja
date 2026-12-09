@@ -1,6 +1,8 @@
 
 package com.ekolagja.eko_lagja.polls.adapter.out.persistence;
 
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -28,37 +30,21 @@ public class PollPersistenceAdapter implements Polls {
     public Optional<Poll> findById(UUID pollId) {
 
         return pollRepository.findById(pollId)
-                .map(entity -> {
+                .map(this::mapToDomain);
+    }
 
-                    var options = entity.getOptions().stream()
-                            .map(option -> new PollOption(
-                                    option.getId(),
-                                    option.getText()
-                            ))
-                            .toList();
+    @Override
+    public List<Poll> findActivePolls(LocalDateTime now) {
 
-                    var votes = entity.getVotes().stream()
-                            .map(vote -> new Vote(
-                                    vote.getId(),
-                                    vote.getPoll().getId(),
-                                    vote.getOption().getId(),
-                                    vote.getResidentId(),
-                                    vote.getVotedAt()
-                            ))
-                            .toList();
-
-                    return new Poll(
-                            entity.getId(),
-                            entity.getQuestion(),
-                            entity.getDescription(),
-                            entity.getStartDate(),
-                            entity.getEndDate(),
-                            entity.isAnonymous(),
-                            options,
-                            votes,
-                            Poll.Status.valueOf(entity.getStatus())
-                    );
-                });
+        return pollRepository
+                .findAllByStatusAndStartDateLessThanEqualAndEndDateGreaterThanEqual(
+                        "OPEN",
+                        now,
+                        now
+                )
+                .stream()
+                .map(this::mapToDomain)
+                .toList();
     }
 
     @Override
@@ -87,6 +73,7 @@ public class PollPersistenceAdapter implements Polls {
                     option.getText(),
                     finalEntity
             );
+
             finalEntity.addOption(optionEntity);
         });
 
@@ -113,5 +100,37 @@ public class PollPersistenceAdapter implements Polls {
         pollRepository.save(entity);
 
         return poll;
+    }
+
+    private Poll mapToDomain(PollEntity entity) {
+
+        List<PollOption> options = entity.getOptions().stream()
+                .map(option -> new PollOption(
+                        option.getId(),
+                        option.getText()
+                ))
+                .toList();
+
+        List<Vote> votes = entity.getVotes().stream()
+                .map(vote -> new Vote(
+                        vote.getId(),
+                        vote.getPoll().getId(),
+                        vote.getOption().getId(),
+                        vote.getResidentId(),
+                        vote.getVotedAt()
+                ))
+                .toList();
+
+        return new Poll(
+                entity.getId(),
+                entity.getQuestion(),
+                entity.getDescription(),
+                entity.getStartDate(),
+                entity.getEndDate(),
+                entity.isAnonymous(),
+                options,
+                votes,
+                Poll.Status.valueOf(entity.getStatus())
+        );
     }
 }

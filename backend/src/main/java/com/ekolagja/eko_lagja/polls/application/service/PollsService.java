@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import com.ekolagja.eko_lagja.polls.application.port.in.CastVote;
 import com.ekolagja.eko_lagja.polls.application.port.in.ClosePoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.CreatePoll;
+import com.ekolagja.eko_lagja.polls.application.port.in.GetActivePolls;
 import com.ekolagja.eko_lagja.polls.application.port.in.GetPollResults;
 import com.ekolagja.eko_lagja.polls.application.port.in.OpenPoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.dto.PollResults;
@@ -24,7 +25,8 @@ import com.ekolagja.eko_lagja.shared.events.PollClosed;
 import com.ekolagja.eko_lagja.shared.events.PollOpened;
 
 @Service
-public class PollsService implements CreatePoll, OpenPoll, ClosePoll, CastVote, GetPollResults {
+public class PollsService implements CreatePoll, OpenPoll, ClosePoll,
+        CastVote, GetPollResults, GetActivePolls {
 
     private final Polls polls;
     private final CurrentUser currentUser;
@@ -177,6 +179,11 @@ public class PollsService implements CreatePoll, OpenPoll, ClosePoll, CastVote, 
                 totalVotes,
                 optionResults
         );
+    }
+
+    @Override
+    public List<Poll> getActivePolls() {
+        return polls.findActivePolls(LocalDateTime.now());
     }
 
     private Poll findPoll(UUID pollId) {
