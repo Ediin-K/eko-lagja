@@ -1,18 +1,19 @@
+
 package com.ekolagja.eko_lagja.polls.adapter.out.persistence;
+
+import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
-import com.ekolagja.eko_lagja.polls.application.port.out.Polls;
 import com.ekolagja.eko_lagja.polls.adapter.out.persistence.entity.PollEntity;
 import com.ekolagja.eko_lagja.polls.adapter.out.persistence.entity.PollOptionEntity;
 import com.ekolagja.eko_lagja.polls.adapter.out.persistence.entity.VoteEntity;
 import com.ekolagja.eko_lagja.polls.adapter.out.persistence.repository.PollRepository;
+import com.ekolagja.eko_lagja.polls.application.port.out.Polls;
 import com.ekolagja.eko_lagja.polls.domain.Poll;
 import com.ekolagja.eko_lagja.polls.domain.PollOption;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
-
-import java.util.Optional;
-import java.util.UUID;
 
 @Component
 public class PollPersistenceAdapter implements Polls {
@@ -54,7 +55,8 @@ public class PollPersistenceAdapter implements Polls {
                             entity.getEndDate(),
                             entity.isAnonymous(),
                             options,
-                            votes
+                            votes,
+                            Poll.Status.valueOf(entity.getStatus())
                     );
                 });
     }
@@ -62,29 +64,35 @@ public class PollPersistenceAdapter implements Polls {
     @Override
     public Poll save(Poll poll) {
 
-        PollEntity entity = new PollEntity(
-                poll.getId(),
-                poll.getQuestion(),
-                poll.getDescription(),
-                poll.getStartDate(),
-                poll.getEndDate(),
-                poll.isAnonymous()
-        );
+        PollEntity entity = pollRepository.findById(poll.getId())
+                .orElseGet(() -> new PollEntity(
+                        poll.getId(),
+                        poll.getQuestion(),
+                        poll.getDescription(),
+                        poll.getStartDate(),
+                        poll.getEndDate(),
+                        poll.isAnonymous()
+                ));
+
+        entity.setStatus(poll.getStatus().name());
+
+        PollEntity finalEntity = entity;
+
+        entity.getOptions().clear();
+        entity.getVotes().clear();
 
         poll.getOptions().forEach(option -> {
-
             PollOptionEntity optionEntity = new PollOptionEntity(
                     option.getId(),
                     option.getText(),
-                    entity
+                    finalEntity
             );
-
-            entity.addOption(optionEntity);
+            finalEntity.addOption(optionEntity);
         });
 
         poll.getVotes().forEach(vote -> {
 
-            PollOptionEntity optionEntity = entity.getOptions().stream()
+            PollOptionEntity optionEntity = finalEntity.getOptions().stream()
                     .filter(option -> option.getId().equals(vote.getOptionId()))
                     .findFirst()
                     .orElseThrow(() ->
@@ -93,13 +101,13 @@ public class PollPersistenceAdapter implements Polls {
 
             VoteEntity voteEntity = new VoteEntity(
                     vote.getId(),
-                    entity,
+                    finalEntity,
                     optionEntity,
                     vote.getResidentId(),
                     vote.getVotedAt()
             );
 
-            entity.addVote(voteEntity);
+            finalEntity.addVote(voteEntity);
         });
 
         pollRepository.save(entity);

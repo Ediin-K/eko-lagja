@@ -1,15 +1,16 @@
+
 package com.ekolagja.eko_lagja.polls.adapter.out.persistence.entity;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.Table;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.CascadeType;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "polls")
@@ -23,6 +24,8 @@ public class PollEntity {
     private LocalDateTime startDate;
     private LocalDateTime endDate;
     private boolean anonymous;
+
+    private String status = "DRAFT";
 
     @OneToMany(mappedBy = "poll", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PollOptionEntity> options = new ArrayList<>();
@@ -42,6 +45,7 @@ public class PollEntity {
         this.startDate = startDate;
         this.endDate = endDate;
         this.anonymous = anonymous;
+        this.status = "DRAFT";
     }
 
     public void addOption(PollOptionEntity option) {
@@ -74,6 +78,14 @@ public class PollEntity {
 
     public boolean isAnonymous() {
         return anonymous;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public List<PollOptionEntity> getOptions() {

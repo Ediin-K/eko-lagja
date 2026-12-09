@@ -1,3 +1,4 @@
+
 package com.ekolagja.eko_lagja.polls.application.service;
 
 import java.time.LocalDateTime;
@@ -7,8 +8,10 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 
 import com.ekolagja.eko_lagja.polls.application.port.in.CastVote;
+import com.ekolagja.eko_lagja.polls.application.port.in.ClosePoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.CreatePoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.GetPollResults;
+import com.ekolagja.eko_lagja.polls.application.port.in.OpenPoll;
 import com.ekolagja.eko_lagja.polls.application.port.out.CurrentUser;
 import com.ekolagja.eko_lagja.polls.application.port.out.Polls;
 import com.ekolagja.eko_lagja.polls.application.port.out.ResidentDirectory;
@@ -17,7 +20,7 @@ import com.ekolagja.eko_lagja.polls.domain.PollOption;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
 
 @Service
-public class PollsService implements CreatePoll, CastVote, GetPollResults {
+public class PollsService implements CreatePoll, OpenPoll, ClosePoll, CastVote, GetPollResults {
 
     private final Polls polls;
     private final CurrentUser currentUser;
@@ -59,11 +62,22 @@ public class PollsService implements CreatePoll, CastVote, GetPollResults {
     }
 
     @Override
-    public Vote castVote(UUID pollId, UUID optionId) {
+    public Poll openPoll(UUID pollId) {
+        Poll poll = findPoll(pollId);
+        poll.open(LocalDateTime.now());
+        return polls.save(poll);
+    }
 
-        Poll poll = polls.findById(pollId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Poll not found."));
+    @Override
+    public Poll closePoll(UUID pollId) {
+        Poll poll = findPoll(pollId);
+        poll.close(LocalDateTime.now());
+        return polls.save(poll);
+    }
+
+    @Override
+    public Vote castVote(UUID pollId, UUID optionId) {
+        Poll poll = findPoll(pollId);
 
         String residentId = currentUser.getCurrentResidentId();
 
@@ -78,22 +92,32 @@ public class PollsService implements CreatePoll, CastVote, GetPollResults {
         );
 
         polls.save(poll);
-
         return vote;
     }
 
     @Override
     public Poll getPollResults(UUID pollId) {
+        Poll poll = findPoll(pollId);
 
-        Poll poll = polls.findById(pollId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Poll not found."));
+        if (poll.getStatus() == Poll.Status.OPEN
+                && !LocalDateTime.now().isBefore(poll.getEndDate())) {
+            poll.close(LocalDateTime.now());
+            polls.save(poll);
+        }
 
-        if (LocalDateTime.now().isBefore(poll.getEndDate())) {
+        if (poll.getStatus() != Poll.Status.CLOSED) {
             throw new IllegalStateException(
-                    "Poll results are not available yet.");
+                    "Poll results are not available yet."
+            );
         }
 
         return poll;
+    }
+
+    private Poll findPoll(UUID pollId) {
+        return polls.findById(pollId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Poll not found.")
+                );
     }
 }
