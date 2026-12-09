@@ -99,6 +99,11 @@ function AccountSetting() {
             {t('account.signedInAs', { name: session.user.fullName ?? session.user.email })}{' '}
             {t(`account.role.${session.user.role}`)}
           </p>
+          {session.user.role === 'ADMINISTRATOR' && (
+            <Link className={styles.button} to="/admin/officials">
+              {t('account.manageOfficials')}
+            </Link>
+          )}
           <button type="button" className={styles.button} onClick={clearSession}>
             {t('account.logout')}
           </button>

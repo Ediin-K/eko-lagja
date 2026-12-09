@@ -1,0 +1,54 @@
+{
+  "title": "Zyrtarët komunalë",
+  "lead": "Krijo llogari për zyrtarët komunalë dhe shiko kush ka një. Vetëm administratori mund ta bëjë këtë.",
+  "loading": "Po ngarkohet…",
+  "loadError": "Zyrtarët nuk u ngarkuan.",
+  "retry": "Provo përsëri",
+  "notAllowed": "Vetëm administratori mund të menaxhojë zyrtarët.",
+  "created": "Llogaria për {{name}} u krijua. Ia jep fjalëkalimin e përkohshëm personalisht.",
+  "form": {
+    "title": "Zyrtar i ri",
+    "fullName": "Emri i plotë",
+    "email": "Emaili",
+    "password": "Fjalëkalimi i përkohshëm",
+    "passwordHint": "Të paktën 8 shenja. Jepja zyrtarit privatisht.",
+    "department": "Sektori",
+    "chooseDepartment": "Zgjidh një sektor",
+    "submit": "Krijo zyrtarin",
+    "saving": "Po krijohet…",
+    "check": "Kontrollo fushat e theksuara.",
+    "errors": {
+      "invalid": "Kjo vlerë nuk është e vlefshme.",
+      "fullName": {
+        "MISSING": "Shkruaj emrin e plotë.",
+        "TOO_SHORT": "Emri është shumë i shkurtër.",
+        "TOO_LONG": "Emri është shumë i gjatë."
+      },
+      "email": {
+        "MISSING": "Shkruaj emailin.",
+        "INVALID": "Ky nuk është email i vlefshëm.",
+        "TOO_LONG": "Emaili është shumë i gjatë.",
+        "TAKEN": "Ekziston tashmë një llogari me këtë email."
+      },
+      "password": {
+        "MISSING": "Shkruaj një fjalëkalim të përkohshëm.",
+        "TOO_SHORT": "Fjalëkalimi duhet të ketë të paktën 8 shenja.",
+        "TOO_LONG": "Fjalëkalimi është shumë i gjatë."
+      },
+      "departmentId": {
+        "MISSING": "Zgjidh një sektor.",
+        "INVALID": "Zgjidh një sektor nga lista."
+      },
+      "network": "Llogaria nuk u krijua. Kontrollo lidhjen dhe provo përsëri.",
+      "notAllowed": "Vetëm administratori mund të krijojë zyrtarë.",
+      "loggedOut": "Ke dalë nga llogaria. Hyr përsëri.",
+      "unknown": "Llogaria nuk u krijua. Provo përsëri pak më vonë."
+    }
+  },
+  "list": {
+    "count_one": "{{count}} zyrtar",
+    "count_other": "{{count}} zyrtarë",
+    "empty": "Ende nuk ka zyrtarë.",
+    "departmentNumber": "Sektori {{id}}"
+  }
+}

@@ -35,7 +35,8 @@
     "vote": "Vote",
     "chooseFirst": "Choose an answer before you vote.",
     "thanks": "Thanks, your vote is in",
-    "failed": "Your vote was not saved. Try again."
+    "failed": "Your vote was not saved. Try again.",
+    "more": "More details"
   },
   "help": {
     "tag": "Neighbourly help",

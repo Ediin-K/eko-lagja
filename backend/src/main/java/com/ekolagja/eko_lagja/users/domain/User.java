@@ -31,6 +31,24 @@ public class User {
 	}
 
 	public static User registerResident(String fullName, String email, Long neighbourhoodId, String passwordHash) {
+		String name = validName(fullName);
+		String normalizedEmail = validEmail(email);
+		if (neighbourhoodId == null) {
+			throw new InvalidUserException("neighbourhoodId", InvalidUserException.Reason.MISSING);
+		}
+		return new User(null, name, normalizedEmail, UserRole.RESIDENT, neighbourhoodId, null, passwordHash);
+	}
+
+	public static User createOfficial(String fullName, String email, Long departmentId, String passwordHash) {
+		String name = validName(fullName);
+		String normalizedEmail = validEmail(email);
+		if (departmentId == null) {
+			throw new InvalidUserException("departmentId", InvalidUserException.Reason.MISSING);
+		}
+		return new User(null, name, normalizedEmail, UserRole.OFFICIAL, null, departmentId, passwordHash);
+	}
+
+	private static String validName(String fullName) {
 		String name = requireText(fullName, "fullName");
 		if (name.length() < NAME_MIN_LENGTH) {
 			throw new InvalidUserException("fullName", InvalidUserException.Reason.TOO_SHORT);
@@ -38,6 +56,10 @@ public class User {
 		if (name.length() > NAME_MAX_LENGTH) {
 			throw new InvalidUserException("fullName", InvalidUserException.Reason.TOO_LONG);
 		}
+		return name;
+	}
+
+	private static String validEmail(String email) {
 		String normalizedEmail = normalizeEmail(email);
 		if (normalizedEmail == null || normalizedEmail.isEmpty()) {
 			throw new InvalidUserException("email", InvalidUserException.Reason.MISSING);
@@ -48,10 +70,7 @@ public class User {
 		if (!EMAIL.matcher(normalizedEmail).matches()) {
 			throw new InvalidUserException("email", InvalidUserException.Reason.INVALID);
 		}
-		if (neighbourhoodId == null) {
-			throw new InvalidUserException("neighbourhoodId", InvalidUserException.Reason.MISSING);
-		}
-		return new User(null, name, normalizedEmail, UserRole.RESIDENT, neighbourhoodId, null, passwordHash);
+		return normalizedEmail;
 	}
 
 	public static User restore(Long id, String fullName, String email, UserRole role, Long neighbourhoodId,

@@ -35,7 +35,8 @@
     "vote": "Voto",
     "chooseFirst": "Zgjidh një përgjigje para se të votosh.",
     "thanks": "Faleminderit, vota u regjistrua",
-    "failed": "Vota nuk u regjistrua. Provo përsëri."
+    "failed": "Vota nuk u regjistrua. Provo përsëri.",
+    "more": "Më shumë detaje"
   },
   "help": {
     "tag": "Ndihmë fqinjësore",

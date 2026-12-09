@@ -63,6 +63,7 @@
       "ADMINISTRATOR": "Administrator"
     },
     "logout": "Dil",
-    "visitor": "Nuk je i hyrë."
+    "visitor": "Nuk je i hyrë.",
+    "manageOfficials": "Menaxho zyrtarët komunalë"
   }
 }

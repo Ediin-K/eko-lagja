@@ -63,6 +63,7 @@
       "ADMINISTRATOR": "Administrator"
     },
     "logout": "Log out",
-    "visitor": "You are not logged in."
+    "visitor": "You are not logged in.",
+    "manageOfficials": "Manage municipal officials"
   }
 }

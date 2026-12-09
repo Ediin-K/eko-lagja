@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { cx } from '../common/cx'
 import { voteInPoll } from '../common/data/summaries'
+import { MODULES } from '../common/modules'
 import { formatNumber, formatPercent, formatRelative } from '../common/format'
 import Icon from '../common/icons/Icon'
 import card from '../common/ui/FeedCard.module.css'
@@ -108,6 +110,9 @@ export default function PollCard({ poll, onPollChange, delay }) {
           </button>
         )}
       </div>
+      <Link to={MODULES.polls.path} className={cx(card.button, card.outline)}>
+        {t('poll.more')}
+      </Link>
     </article>
   )
 }
