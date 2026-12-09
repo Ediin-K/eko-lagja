@@ -22,16 +22,27 @@ export class ApiError extends Error {
   }
 }
 
-export async function request(path, options = {}) {
+async function send(path, options) {
+  const upload = options.body instanceof FormData
   const res = await fetch(BASE + path, {
     ...options,
-    headers: { 'Content-Type': 'application/json', ...userHeaders(), ...options.headers },
+    headers: { ...(upload ? {} : { 'Content-Type': 'application/json' }), ...userHeaders(), ...options.headers },
   })
   if (!res.ok) {
     const body = await res.json().catch(() => ({}))
     throw new ApiError(res.status, body)
   }
+  return res
+}
+
+export async function request(path, options = {}) {
+  const res = await send(path, options)
   return res.status === 204 ? null : res.json()
+}
+
+export async function requestBlob(path, options = {}) {
+  const res = await send(path, options)
+  return res.blob()
 }
 
 export const noticesApi = {

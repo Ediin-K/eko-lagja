@@ -12,11 +12,16 @@ import { officialName } from '../staff/staffRules'
 import StatusBadge from '../ui/StatusBadge'
 import { useComplaint } from '../useComplaintsData'
 import ComplaintHistory from './ComplaintHistory'
+import ComplaintPhotos from './ComplaintPhotos'
 import LocationMap from './LocationMap'
 import styles from './ComplaintDetail.module.css'
 
 function hasPin(complaint) {
   return complaint.latitude != null && complaint.longitude != null
+}
+
+function isClosed(status) {
+  return status === 'RESOLVED' || status === 'REJECTED'
 }
 
 function Problem({ problem, backLabel, onRetry }) {
@@ -137,6 +142,7 @@ function DetailsSection({ complaint, categoryName, className }) {
             </dd>
           </div>
         )}
+        <ComplaintPhotos complaintId={complaint.id} canAdd={!complaint.staff && !isClosed(complaint.status)} />
         {residentName && (
           <div className={styles.fact}>
             <dt>{t('detail.submittedBy')}</dt>

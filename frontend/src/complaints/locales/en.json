@@ -127,7 +127,9 @@
       "number": "Complaint number: {{id}}",
       "next": "Municipal staff will review it soon. You will get a notification each time its status changes.",
       "view": "View complaint",
-      "another": "Report another problem"
+      "another": "Report another problem",
+      "photosFailed_one": "Your complaint was sent, but {{count}} photo was not uploaded. Open the complaint and add it again.",
+      "photosFailed_other": "Your complaint was sent, but {{count}} photos were not uploaded. Open the complaint and add them again."
     },
     "noCategories": "There are no complaint categories yet, so a complaint can't be sent. Try again later.",
     "location": {
@@ -292,6 +294,35 @@
       "gone": "This category no longer exists. Reload the page.",
       "network": "Not saved. Check your connection and try again.",
       "unknown": "Not saved. Try again a little later."
+    }
+  },
+  "photos": {
+    "label": "Photos (optional)",
+    "hint": "Up to {{max}} photos, JPEG or PNG, each up to {{size}} MB. Only you and the staff of the department that handles the complaint can see them.",
+    "add": "Add photo",
+    "addMore": "Add more photos",
+    "adding": "Uploading…",
+    "remove": "Remove photo {{name}}",
+    "previewAlt": "Selected photo {{number}}",
+    "count": "{{used}} of {{max}} photos",
+    "uploading": "Uploading photo {{done}} of {{total}}…",
+    "title": "Photos",
+    "loading": "Loading photos…",
+    "loadError": "The photos could not be loaded. Refresh the page and try again.",
+    "none": "No photos.",
+    "alt": "Complaint photo {{number}}",
+    "errors": {
+      "TYPE_NOT_ALLOWED": "{{name}} is not accepted. Choose JPEG or PNG photos.",
+      "TOO_LARGE": "{{name}} is too large. Each photo can be up to {{size}} MB.",
+      "EMPTY": "{{name}} is empty.",
+      "CONTENT_MISMATCH": "{{name}} does not look like a real JPEG or PNG photo.",
+      "NAME_MISSING": "The photo has no name.",
+      "NAME_TOO_LONG": "The photo name is too long.",
+      "LIMIT_REACHED": "You can add up to {{max}} photos. {{name}} was not added.",
+      "COMPLAINT_CLOSED": "The complaint is closed, so photos can no longer be added.",
+      "NOT_ALLOWED": "Only the person who sent the complaint can add photos.",
+      "network": "The photo was not uploaded. Check your connection and try again.",
+      "unknown": "The photo was not uploaded. Try again a little later."
     }
   }
 }

@@ -39,7 +39,7 @@ function useReportData(language) {
 export default function ReportProblemPage() {
   const { t, i18n } = useTranslation('complaints')
   const { status, categories, resident, notAllowed, retry } = useReportData(i18n.resolvedLanguage)
-  const [sentId, setSentId] = useState(null)
+  const [sent, setSent] = useState(null)
   const [round, setRound] = useState(0)
   const headingRef = useRef(null)
   const title = t('report.title')
@@ -49,7 +49,7 @@ export default function ReportProblemPage() {
   }, [round])
 
   function reportAnother() {
-    setSentId(null)
+    setSent(null)
     setRound((count) => count + 1)
   }
 
@@ -85,16 +85,16 @@ export default function ReportProblemPage() {
             )}
           </div>
         )}
-        {status === 'ready' && sentId == null && categories.length === 0 && (
+        {status === 'ready' && sent == null && categories.length === 0 && (
           <p className={styles.card}>{t('report.noCategories')}</p>
         )}
-        {status === 'ready' && sentId == null && categories.length > 0 && (
+        {status === 'ready' && sent == null && categories.length > 0 && (
           <div className={styles.layout}>
-            <ReportForm key={round} categories={categories} resident={resident} onSent={setSentId} />
+            <ReportForm key={round} categories={categories} resident={resident} onSent={(id, failedPhotos) => setSent({ id, failedPhotos })} />
             <ReportSteps />
           </div>
         )}
-        {status === 'ready' && sentId != null && <ReportSent id={sentId} onAnother={reportAnother} />}
+        {status === 'ready' && sent != null && <ReportSent id={sent.id} failedPhotos={sent.failedPhotos} onAnother={reportAnother} />}
       </div>
     </>
   )
