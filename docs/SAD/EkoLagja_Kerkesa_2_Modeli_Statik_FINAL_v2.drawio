@@ -1,0 +1,238 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.8 Chrome/140.0.7339.240 Electron/38.4.0 Safari/537.36" version="28.2.8">
+  <diagram id="eko-static-final" name="Modeli statik">
+    <mxGraphModel dx="2084" dy="1336" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="complaints_bg" value="ANKESAT (Complaints)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#F8FAFC;strokeColor=#8AA1B5;fontColor=#1F2937;fontSize=15;align=center;verticalAlign=top;spacingTop=7;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="35" y="150" width="1415" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_n0" value="REST Controller&amp;#xa;ComplaintController" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DCEAF7;strokeColor=#6B91B5;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="65" y="205" width="155" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_n1" value="Porta hyrëse&amp;#xa;Create / Update / Get" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFF1C9;strokeColor=#D0A94A;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="265" y="205" width="155" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_n2" value="Application&amp;#xa;Menaxhimi i ankesës&amp;#xa;(statusi, historiku, përgjigjja)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E3F1DE;strokeColor=#7FA36F;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="465" y="205" width="185" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_n3" value="Domain&amp;#xa;Complaint · Category&amp;#xa;StatusChange · InternalNote&amp;#xa;OfficialResponse" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EADFF3;strokeColor=#9C7AB5;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="700" y="205" width="210" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="complaints_n0" target="complaints_n1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="complaints_n1" target="complaints_n2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="complaints_n2" target="complaints_n3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_out" value="Porta dalëse&amp;#xa;ComplaintRepository" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFF1C9;strokeColor=#D0A94A;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="500" y="295" width="205" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_persistence" value="Persistence Adapter&amp;#xa;JPA / Repository" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DCEAF7;strokeColor=#6B91B5;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="760" y="295" width="205" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="complaints_n2" target="complaints_out" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_e5" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="complaints_persistence" target="complaints_out" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_status" value="Pjesërisht në kod" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="1110" y="303" width="285" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="help_bg" value="NDIHMA FQINJËSORE (Neighbourly Help)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#F8FAFC;strokeColor=#8AA1B5;fontColor=#1F2937;fontSize=15;align=center;verticalAlign=top;spacingTop=7;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="35" y="390" width="1415" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="help_n0" value="REST Adapter&amp;#xa;HelpController&amp;#xa;(planifikuar)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DCEAF7;strokeColor=#6B91B5;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="65" y="445" width="155" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="help_n1" value="Porta hyrëse&amp;#xa;Create / Respond / List&amp;#xa;(planifikuar)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFF1C9;strokeColor=#D0A94A;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="265" y="445" width="155" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="help_n2" value="Application&amp;#xa;Krijimi i kërkesës/ofertës&amp;#xa;Përgjigjet e banorëve" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E3F1DE;strokeColor=#7FA36F;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="465" y="445" width="185" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="help_n3" value="Domain&amp;#xa;HelpPost · Response&amp;#xa;(planifikuar)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EADFF3;strokeColor=#9C7AB5;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="700" y="445" width="210" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="help_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="help_n0" target="help_n1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="help_e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="help_n1" target="help_n2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="help_e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="help_n2" target="help_n3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="help_out" value="Porta dalëse&amp;#xa;HelpPostRepository&amp;#xa;(planifikuar)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFF1C9;strokeColor=#D0A94A;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="500" y="535" width="205" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="help_persistence" value="Persistence Adapter&amp;#xa;JPA / Repository&amp;#xa;(planifikuar)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DCEAF7;strokeColor=#6B91B5;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="760" y="535" width="205" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="help_e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="help_n2" target="help_out" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="help_e5" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="help_persistence" target="help_out" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="help_status" value="Planifikuar në DDD" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="1110" y="545" width="285" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_bg" value="NJOFTIMET (Notices)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#F8FAFC;strokeColor=#8AA1B5;fontColor=#1F2937;fontSize=15;align=center;verticalAlign=top;spacingTop=7;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="35" y="630" width="1415" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_n0" value="REST Controller&amp;#xa;NoticeController" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DCEAF7;strokeColor=#6B91B5;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="65" y="685" width="155" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_n1" value="Porta hyrëse&amp;#xa;Publish / Retrieve / Expire" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFF1C9;strokeColor=#D0A94A;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="265" y="685" width="155" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_n2" value="Application&amp;#xa;Publikimi dhe marrja e&amp;#xa;njoftimeve; skadimi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E3F1DE;strokeColor=#7FA36F;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="465" y="685" width="185" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_n3" value="Domain&amp;#xa;Notice · UrgentNotice&amp;#xa;Neighbourhood · Expiry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EADFF3;strokeColor=#9C7AB5;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="700" y="685" width="210" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="notices_n0" target="notices_n1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="notices_n1" target="notices_n2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="notices_n2" target="notices_n3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_out" value="Porta dalëse&amp;#xa;NoticeRepository" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFF1C9;strokeColor=#D0A94A;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="500" y="775" width="205" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_persistence" value="Persistence Adapter&amp;#xa;JPA / Repository" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DCEAF7;strokeColor=#6B91B5;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="760" y="775" width="205" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="notices_n2" target="notices_out" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_e5" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="notices_persistence" target="notices_out" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notices_status" value="Implementim aktual tradicional" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="1110" y="785" width="285" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_bg" value="SONDAZHET (Polls)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#F8FAFC;strokeColor=#8AA1B5;fontColor=#1F2937;fontSize=15;align=center;verticalAlign=top;spacingTop=7;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="35" y="870" width="1415" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_n0" value="REST Controller&amp;#xa;PollController" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DCEAF7;strokeColor=#6B91B5;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="65" y="925" width="155" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_n1" value="Porta hyrëse&amp;#xa;CreatePoll · CastVote&amp;#xa;GetPollResults" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFF1C9;strokeColor=#D0A94A;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="265" y="925" width="155" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_n2" value="Application&amp;#xa;PollsService" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E3F1DE;strokeColor=#7FA36F;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="465" y="925" width="185" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_n3" value="Domain&amp;#xa;Poll · PollOption · Vote" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EADFF3;strokeColor=#9C7AB5;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="700" y="925" width="210" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="polls_n0" target="polls_n1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="polls_n1" target="polls_n2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="polls_n2" target="polls_n3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_out" value="Porta dalëse&amp;#xa;Polls · CurrentUser&amp;#xa;ResidentDirectory" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFF1C9;strokeColor=#D0A94A;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="500" y="1015" width="205" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_persistence" value="Persistence Adapter&amp;#xa;PollPersistenceAdapter&amp;#xa;JPA / Repository" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DCEAF7;strokeColor=#6B91B5;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="760" y="1015" width="205" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="polls_n2" target="polls_out" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_e5" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="polls_persistence" target="polls_out" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="polls_status" value="Pjesa më e plotë heksagonale" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="1110" y="1025" width="285" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="comm_bg" value="KOMUNIKIMI NDËRMJET MODULEVE" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F4EAF8;strokeColor=#A78BB8;fontColor=#1F2937;fontSize=14;align=center;verticalAlign=middle;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1490" y="150" width="270" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="notice_public" value="Porta publike e Njoftimeve&amp;#xa;NoticePublisher" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFF1C9;strokeColor=#D0A94A;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1520" y="225" width="210" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="comm_complaints" value="Ankesat përdor portën publike&amp;#xa;të Njoftimeve" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#94A3B8;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="1520" y="345" width="210" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="comm_polls" value="Sondazhet përdor portën publike&amp;#xa;të Njoftimeve" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#94A3B8;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="1520" y="445" width="210" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="comm1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="comm_complaints" target="notice_public" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="comm2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" source="comm_polls" target="notice_public" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="comm_note" value="Nuk ka varësi direkte nga Domain-i i modulit tjetër." style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="1510" y="535" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="shared_bg" value="MODULI I PËRBASHKËT (Shared)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F4EAF8;strokeColor=#A78BB8;fontColor=#1F2937;fontSize=15;align=center;verticalAlign=middle;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="35" y="1115" width="1415" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="shared_services" value="Autentikimi dhe përdoruesit  •  Rolet dhe autorizimi  •  Lagjet  •  Departamentet  •  Konfigurimi&amp;#xa;Modulet përdorin këto shërbime përmes ndërfaqeve përkatëse." style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFF1C9;strokeColor=#D0A94A;fontColor=#1F2937;fontSize=13;align=center;verticalAlign=middle;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="90" y="1175" width="1305" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="DATABAZA&amp;#xa;H2 – aktualisht në skelet&amp;#xa;PostgreSQL – e synuar" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#F1F5F9;strokeColor=#64748B;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1510" y="700" width="230" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="db_note" value="Çdo Persistence Adapter lidhet me databazën përkatëse." style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#1F2937;fontSize=10;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="1495" y="850" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints_db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" parent="1" source="complaints_persistence" target="db" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="320" />
+              <mxPoint x="1455" y="320" />
+              <mxPoint x="1455" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="help_db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" parent="1" source="help_persistence" target="db" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="560" />
+              <mxPoint x="1455" y="560" />
+              <mxPoint x="1455" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="notices_db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" parent="1" source="notices_persistence" target="db" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="800" />
+              <mxPoint x="1455" y="800" />
+              <mxPoint x="1455" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="polls_db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" parent="1" source="polls_persistence" target="db" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="1040" />
+              <mxPoint x="1455" y="1040" />
+              <mxPoint x="1455" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" value="Shigjetë e plotë: rrjedhë / përdorim i portës.   Shigjetë “implements”: adapteri zbaton portën dalëse.   Vijë e ndërprerë: lidhje infrastrukturore ose përdorim i Shared." style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#1F2937;fontSize=11;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="35" y="1285" width="1725" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
