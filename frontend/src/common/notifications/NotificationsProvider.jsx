@@ -1,17 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import { getNotifications, markNotificationRead } from '../data/summaries'
 import { MODULE_ORDER } from '../modules'
 import { NotificationsContext, TYPE_MODULE } from './notificationsContext'
 
 export default function NotificationsProvider({ children }) {
-  const { i18n } = useTranslation()
-  const language = i18n.resolvedLanguage
   const [state, setState] = useState({ status: 'loading', items: [] })
 
   useEffect(() => {
     let active = true
-    getNotifications(language)
+    getNotifications()
       .then((items) => {
         if (active) setState({ status: 'ready', items })
       })
@@ -21,7 +18,7 @@ export default function NotificationsProvider({ children }) {
     return () => {
       active = false
     }
-  }, [language])
+  }, [])
 
   const markRead = useCallback((notificationId) => {
     markNotificationRead(notificationId)
@@ -29,9 +26,7 @@ export default function NotificationsProvider({ children }) {
         setState((current) => ({
           ...current,
           items: current.items.map((item) =>
-            item.id === notificationId && !item.readAt
-              ? { ...item, readAt: new Date().toISOString() }
-              : item,
+            item.id === notificationId ? { ...item, read: true } : item,
           ),
         }))
       })
@@ -42,7 +37,7 @@ export default function NotificationsProvider({ children }) {
     const unreadByModule = Object.fromEntries(MODULE_ORDER.map((module) => [module, 0]))
     for (const item of state.items) {
       const module = TYPE_MODULE[item.type]
-      if (module && !item.readAt) unreadByModule[module] += 1
+      if (module && !item.read) unreadByModule[module] += 1
     }
     const unreadTotal = Object.values(unreadByModule).reduce((sum, count) => sum + count, 0)
     return { status: state.status, items: state.items, unreadByModule, unreadTotal, markRead }

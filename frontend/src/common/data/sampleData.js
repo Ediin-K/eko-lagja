@@ -37,17 +37,6 @@ export const sample = {
       endsAt: nextFridayAt(13),
     },
   ],
-  complaints: [
-    {
-      id: 17,
-      status: 'IN_PROGRESS',
-      submittedAt: ago(2 * DAY),
-      statusChanges: [
-        { fromStatus: 'RECEIVED', toStatus: 'IN_PROGRESS', changedAt: ago(DAY + 2 * HOUR) },
-      ],
-      officialResponse: { respondedAt: ago(DAY + HOUR) },
-    },
-  ],
   polls: [
     {
       id: 8,
@@ -61,18 +50,4 @@ export const sample = {
     },
   ],
   helpPosts: [{ id: 23, createdAt: ago(2 * HOUR) }],
-  notifications: [
-    { id: 105, type: 'NEW_NOTICE', itemId: 41, createdAt: ago(3 * HOUR), readAt: null },
-    { id: 104, type: 'NEW_NOTICE', itemId: 42, createdAt: ago(DAY + 4 * HOUR), readAt: null },
-    {
-      id: 103,
-      type: 'COMPLAINT_STATUS_CHANGED',
-      itemId: 17,
-      toStatus: 'IN_PROGRESS',
-      createdAt: ago(DAY + 2 * HOUR),
-      readAt: null,
-    },
-    { id: 102, type: 'POLL_OPENED', itemId: 8, createdAt: ago(2 * DAY), readAt: null },
-    { id: 101, type: 'HELP_RESPONSE', itemId: 19, createdAt: ago(3 * DAY), readAt: ago(2 * DAY) },
-  ],
 }

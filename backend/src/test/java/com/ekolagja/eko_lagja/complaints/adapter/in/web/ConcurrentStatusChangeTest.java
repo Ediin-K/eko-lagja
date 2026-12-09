@@ -68,6 +68,7 @@ class ConcurrentStatusChangeTest {
 	void removeComplaint() {
 		jdbc.update("delete from complaint_status_changes where complaint_id = ?", complaintId);
 		jdbc.update("delete from complaints where id = ?", complaintId);
+		jdbc.update("delete from notifications where type = 'COMPLAINT_STATUS_CHANGED' and item_id = ?", complaintId);
 	}
 
 	@Test

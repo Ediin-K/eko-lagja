@@ -33,14 +33,22 @@
     "close": "Close",
     "newItem": "New: ",
     "empty": "You have no notifications yet.",
+    "loading": "Loading notifications…",
     "error": "Notifications could not be loaded. Try again later."
   },
   "notification": {
     "NEW_NOTICE": "{{subject}}",
-    "COMPLAINT_STATUS_CHANGED": "Your complaint “{{subject}}” moved to “{{status}}”",
+    "COMPLAINT_STATUS_CHANGED": "The status of your complaint “{{subject}}” changed (now: {{status}})",
     "POLL_OPENED": "New poll: {{subject}}",
     "POLL_CLOSED": "The poll “{{subject}}” has closed",
     "HELP_RESPONSE": "A neighbour responded to your post “{{subject}}”"
+  },
+  "notificationWithoutSubject": {
+    "NEW_NOTICE": "New notice",
+    "COMPLAINT_STATUS_CHANGED": "The status of one of your complaints changed",
+    "POLL_OPENED": "New poll",
+    "POLL_CLOSED": "A poll has closed",
+    "HELP_RESPONSE": "A neighbour responded to your post"
   },
   "timeRange": "{{start}}–{{end}}",
   "byMunicipality": "Municipality · {{when}}",
