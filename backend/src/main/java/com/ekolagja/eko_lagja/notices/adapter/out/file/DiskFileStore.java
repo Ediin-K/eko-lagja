@@ -43,6 +43,15 @@ class DiskFileStore implements FileStore {
 		}
 	}
 
+	@Override
+	public void delete(String storageKey) {
+		try {
+			Files.deleteIfExists(fileFor(storageKey));
+		} catch (IOException e) {
+			throw new UncheckedIOException("could not delete file " + storageKey, e);
+		}
+	}
+
 	private Path fileFor(String storageKey) {
 		if (storageKey == null || !STORAGE_KEY.matcher(storageKey).matches()) {
 			throw new IllegalArgumentException("invalid storage key");

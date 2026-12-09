@@ -51,6 +51,18 @@ class DiskFileStoreTest {
 	}
 
 	@Test
+	void deletedFileIsGoneAndDeletingAgainIsHarmless() {
+		DiskFileStore store = new DiskFileStore(folder.toString());
+		store.write("to-delete", PDF);
+
+		store.delete("to-delete");
+		store.delete("to-delete");
+
+		assertThat(folder.resolve("to-delete")).doesNotExist();
+		assertThatIllegalArgumentException().isThrownBy(() -> store.delete("../x"));
+	}
+
+	@Test
 	void missingFileCannotBeRead() {
 		DiskFileStore store = new DiskFileStore(folder.toString());
 

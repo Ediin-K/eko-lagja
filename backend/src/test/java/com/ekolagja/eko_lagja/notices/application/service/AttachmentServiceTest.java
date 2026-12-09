@@ -251,6 +251,57 @@ class AttachmentServiceTest {
 	}
 
 	@Test
+	void complaintPhotoIsDeletedWithItsFileWhenTheComplaintsModuleAllowsIt() {
+		Long photo = attachments.seed(AttachmentOwner.ofComplaint(COMPLAINT_ID), "a.jpg", FileType.JPEG, JPEG, fileStore);
+		Long other = attachments.seed(AttachmentOwner.ofComplaint(COMPLAINT_ID), "b.png", FileType.PNG, PNG, fileStore);
+		currentUser.logInAsResident();
+		complaintAccess.allowAddPhoto(RESIDENT_ID, COMPLAINT_ID);
+
+		service.deleteComplaintPhoto(COMPLAINT_ID, photo);
+
+		assertThat(attachments.count()).isEqualTo(1);
+		assertThat(attachments.byId(other)).isNotNull();
+		assertThat(fileStore.count()).isEqualTo(1);
+	}
+
+	@Test
+	void complaintPhotoIsNotDeletedWithoutThePermissionToAddPhotos() {
+		Long photo = attachments.seed(AttachmentOwner.ofComplaint(COMPLAINT_ID), "a.jpg", FileType.JPEG, JPEG, fileStore);
+		complaintAccess.allowView(RESIDENT_ID, COMPLAINT_ID);
+		complaintAccess.allowView(OFFICIAL_ID, COMPLAINT_ID);
+		complaintAccess.allowAddPhoto(RESIDENT_ID, 99L);
+
+		currentUser.logOut();
+		assertThatThrownBy(() -> service.deleteComplaintPhoto(COMPLAINT_ID, photo)).isInstanceOf(NotAllowedException.class);
+		currentUser.logInAsResident();
+		assertThatThrownBy(() -> service.deleteComplaintPhoto(COMPLAINT_ID, photo)).isInstanceOf(NotAllowedException.class);
+		currentUser.logInAsOfficial();
+		assertThatThrownBy(() -> service.deleteComplaintPhoto(COMPLAINT_ID, photo)).isInstanceOf(NotAllowedException.class);
+
+		assertThat(attachments.count()).isEqualTo(1);
+		assertThat(fileStore.count()).isEqualTo(1);
+	}
+
+	@Test
+	void onlyAPhotoOfThatComplaintCanBeDeleted() {
+		Long ofOther = attachments.seed(AttachmentOwner.ofComplaint(OTHER_COMPLAINT_ID), "c.jpg", FileType.JPEG, JPEG, fileStore);
+		Long noticeId = notices.seed(TODAY.plusDays(7), null);
+		Long ofNotice = attachments.seed(AttachmentOwner.ofNotice(noticeId), "plan.pdf", FileType.PDF, PDF, fileStore);
+		currentUser.logInAsResident();
+		complaintAccess.allowAddPhoto(RESIDENT_ID, COMPLAINT_ID);
+
+		assertThatThrownBy(() -> service.deleteComplaintPhoto(COMPLAINT_ID, ofOther))
+				.isInstanceOf(AttachmentNotFoundException.class);
+		assertThatThrownBy(() -> service.deleteComplaintPhoto(COMPLAINT_ID, ofNotice))
+				.isInstanceOf(AttachmentNotFoundException.class);
+		assertThatThrownBy(() -> service.deleteComplaintPhoto(COMPLAINT_ID, 999L))
+				.isInstanceOf(AttachmentNotFoundException.class);
+
+		assertThat(attachments.count()).isEqualTo(2);
+		assertThat(fileStore.count()).isEqualTo(2);
+	}
+
+	@Test
 	void complaintPhotoIdsListOnlyThatComplaintsPhotos() {
 		Long first = attachments.seed(AttachmentOwner.ofComplaint(COMPLAINT_ID), "a.jpg", FileType.JPEG, JPEG, fileStore);
 		Long second = attachments.seed(AttachmentOwner.ofComplaint(COMPLAINT_ID), "b.png", FileType.PNG, PNG, fileStore);
@@ -447,6 +498,11 @@ class AttachmentServiceTest {
 		public List<Attachment> findByOwner(AttachmentOwner owner) {
 			return byId.values().stream().filter(attachment -> attachment.getOwner().equals(owner)).toList();
 		}
+
+		@Override
+		public void delete(Long id) {
+			byId.remove(id);
+		}
 	}
 
 	private static class InMemoryFileStore implements FileStore {
@@ -469,6 +525,11 @@ class AttachmentServiceTest {
 		@Override
 		public byte[] read(String storageKey) {
 			return files.get(storageKey).clone();
+		}
+
+		@Override
+		public void delete(String storageKey) {
+			files.remove(storageKey);
 		}
 	}
 }

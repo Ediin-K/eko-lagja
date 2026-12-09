@@ -13,4 +13,6 @@ public interface Attachments {
 	Optional<Attachment> findById(Long id);
 
 	List<Attachment> findByOwner(AttachmentOwner owner);
+
+	void delete(Long id);
 }

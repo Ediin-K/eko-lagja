@@ -327,6 +327,18 @@
       "NOT_ALLOWED": "Only the person who sent the complaint can add photos.",
       "network": "The photo was not uploaded. Check your connection and try again.",
       "unknown": "The photo was not uploaded. Try again a little later."
+    },
+    "removeButton": "Remove",
+    "removeNumber": "Remove photo {{number}}",
+    "removeConfirm": "Remove this photo?",
+    "removeYes": "Yes, remove",
+    "removeCancel": "Keep it",
+    "removed": "The photo was removed.",
+    "removeErrors": {
+      "COMPLAINT_CLOSED": "The complaint is closed, so photos can no longer be removed.",
+      "NOT_ALLOWED": "Only the person who sent the complaint can remove photos.",
+      "network": "The photo was not removed. Check your connection and try again.",
+      "unknown": "The photo was not removed. Try again a little later."
     }
   }
 }

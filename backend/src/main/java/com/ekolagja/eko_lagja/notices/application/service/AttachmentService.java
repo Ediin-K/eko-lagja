@@ -100,6 +100,19 @@ public class AttachmentService
 				.toList();
 	}
 
+	@Override
+	public void deleteComplaintPhoto(Long complaintId, Long attachmentId) {
+		if (!complaintAccess.canAddPhoto(requireLoggedIn(), complaintId)) {
+			throw new NotAllowedException("not allowed to remove photos from this complaint");
+		}
+		AttachmentOwner complaint = AttachmentOwner.ofComplaint(complaintId);
+		Attachment attachment = attachments.findById(attachmentId)
+				.filter(found -> found.getOwner().equals(complaint))
+				.orElseThrow(() -> new AttachmentNotFoundException(attachmentId));
+		attachments.delete(attachment.getId());
+		fileStore.delete(attachment.getStorageKey());
+	}
+
 	private void requireMayViewComplaint(Long complaintId) {
 		if (!complaintAccess.canView(requireLoggedIn(), complaintId)) {
 			throw new NotAllowedException("not allowed to view this complaint");

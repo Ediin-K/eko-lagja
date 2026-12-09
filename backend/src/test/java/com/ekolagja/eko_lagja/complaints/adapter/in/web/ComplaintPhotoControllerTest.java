@@ -1,6 +1,7 @@
 package com.ekolagja.eko_lagja.complaints.adapter.in.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -203,6 +204,80 @@ class ComplaintPhotoControllerTest {
 				.andExpect(jsonPath("$.reason").value("COMPLAINT_CLOSED"));
 		mvc.perform(get("/api/complaints/{id}/photos/{photoId}", complaintId, photoId).headers(RESIDENT))
 				.andExpect(status().isOk());
+	}
+
+	@Test
+	void residentRemovesAPhotoOfAnOpenComplaint() throws Exception {
+		Long complaintId = submittedComplaintId();
+		Long removed = uploaded(RESIDENT, complaintId);
+		Long kept = uploaded(RESIDENT, complaintId);
+
+		mvc.perform(delete("/api/complaints/{id}/photos/{photoId}", complaintId, removed).headers(RESIDENT))
+				.andExpect(status().isNoContent());
+
+		mvc.perform(get("/api/complaints/{id}/photos", complaintId).headers(RESIDENT))
+				.andExpect(jsonPath("$.length()").value(1))
+				.andExpect(jsonPath("$[0].id").value(kept));
+		mvc.perform(get("/api/complaints/{id}/photos/{photoId}", complaintId, removed).headers(RESIDENT))
+				.andExpect(status().isNotFound());
+		mvc.perform(delete("/api/complaints/{id}/photos/{photoId}", complaintId, removed).headers(RESIDENT))
+				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void staffCannotRemoveAPhoto() throws Exception {
+		Long complaintId = submittedComplaintId();
+		Long photoId = uploaded(RESIDENT, complaintId);
+
+		mvc.perform(delete("/api/complaints/{id}/photos/{photoId}", complaintId, photoId)
+				.headers(HANDLING_OFFICIAL))
+				.andExpect(status().isForbidden())
+				.andExpect(jsonPath("$.error").value("NOT_ALLOWED"));
+		mvc.perform(get("/api/complaints/{id}/photos", complaintId).headers(RESIDENT))
+				.andExpect(jsonPath("$.length()").value(1));
+	}
+
+	@Test
+	void peopleWhoMustNotKnowTheComplaintGetNotFoundWhenRemoving() throws Exception {
+		Long complaintId = submittedComplaintId();
+		Long photoId = uploaded(RESIDENT, complaintId);
+
+		for (HttpHeaders stranger : new HttpHeaders[] { OTHER_RESIDENT, OTHER_OFFICIAL, ADMINISTRATOR, VISITOR }) {
+			mvc.perform(delete("/api/complaints/{id}/photos/{photoId}", complaintId, photoId).headers(stranger))
+					.andExpect(status().isNotFound())
+					.andExpect(jsonPath("$.error").value("NOT_FOUND"));
+		}
+		mvc.perform(get("/api/complaints/{id}/photos", complaintId).headers(RESIDENT))
+				.andExpect(jsonPath("$.length()").value(1));
+	}
+
+	@Test
+	void aPhotoCannotBeRemovedThroughAnotherComplaint() throws Exception {
+		Long first = submittedComplaintId();
+		Long second = submittedComplaintId();
+		Long photoId = uploaded(RESIDENT, first);
+
+		mvc.perform(delete("/api/complaints/{id}/photos/{photoId}", second, photoId).headers(RESIDENT))
+				.andExpect(status().isNotFound());
+		mvc.perform(delete("/api/complaints/{id}/photos/{photoId}", second, 99999).headers(RESIDENT))
+				.andExpect(status().isNotFound());
+		mvc.perform(get("/api/complaints/{id}/photos", first).headers(RESIDENT))
+				.andExpect(jsonPath("$.length()").value(1));
+	}
+
+	@Test
+	void noPhotoCanBeRemovedFromAClosedComplaint() throws Exception {
+		Long complaintId = submittedComplaintId();
+		Long photoId = uploaded(RESIDENT, complaintId);
+		changeStatus(complaintId, "{\"status\": \"IN_PROGRESS\"}");
+		changeStatus(complaintId, "{\"status\": \"REJECTED\"}");
+
+		mvc.perform(delete("/api/complaints/{id}/photos/{photoId}", complaintId, photoId).headers(RESIDENT))
+				.andExpect(status().isConflict())
+				.andExpect(jsonPath("$.error").value("PHOTO_NOT_ALLOWED"))
+				.andExpect(jsonPath("$.reason").value("COMPLAINT_CLOSED"));
+		mvc.perform(get("/api/complaints/{id}/photos", complaintId).headers(RESIDENT))
+				.andExpect(jsonPath("$.length()").value(1));
 	}
 
 	private void changeStatus(Long complaintId, String json) throws Exception {

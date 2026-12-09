@@ -8,6 +8,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,6 +21,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.ekolagja.eko_lagja.complaints.application.port.in.AddComplaintPhotoUseCase;
 import com.ekolagja.eko_lagja.complaints.application.port.in.PhotoFile;
 import com.ekolagja.eko_lagja.complaints.application.port.in.PhotoRejectedException;
+import com.ekolagja.eko_lagja.complaints.application.port.in.RemoveComplaintPhotoUseCase;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ViewComplaintPhotosUseCase;
 
 @RestController
@@ -28,10 +30,13 @@ class ComplaintPhotoController {
 
 	private final AddComplaintPhotoUseCase addPhoto;
 	private final ViewComplaintPhotosUseCase viewPhotos;
+	private final RemoveComplaintPhotoUseCase removePhoto;
 
-	ComplaintPhotoController(AddComplaintPhotoUseCase addPhoto, ViewComplaintPhotosUseCase viewPhotos) {
+	ComplaintPhotoController(AddComplaintPhotoUseCase addPhoto, ViewComplaintPhotosUseCase viewPhotos,
+			RemoveComplaintPhotoUseCase removePhoto) {
 		this.addPhoto = addPhoto;
 		this.viewPhotos = viewPhotos;
+		this.removePhoto = removePhoto;
 	}
 
 	@PostMapping
@@ -54,6 +59,12 @@ class ComplaintPhotoController {
 				.header("X-Content-Type-Options", "nosniff")
 				.header(HttpHeaders.CONTENT_DISPOSITION, "inline")
 				.body(photo.content());
+	}
+
+	@DeleteMapping("/{photoId}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	void remove(@PathVariable Long complaintId, @PathVariable Long photoId) {
+		removePhoto.removePhoto(complaintId, photoId);
 	}
 
 	private static PhotoFile photoOf(MultipartFile file) {

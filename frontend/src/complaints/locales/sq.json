@@ -327,6 +327,18 @@
       "NOT_ALLOWED": "Vetëm personi që e dërgoi ankesën mund të shtojë foto.",
       "network": "Fotoja nuk u ngarkua. Kontrollo lidhjen dhe provo përsëri.",
       "unknown": "Fotoja nuk u ngarkua. Provo përsëri pak më vonë."
+    },
+    "removeButton": "Hiqe",
+    "removeNumber": "Hiq foton {{number}}",
+    "removeConfirm": "Ta heqim këtë foto?",
+    "removeYes": "Po, hiqe",
+    "removeCancel": "Mbaje",
+    "removed": "Fotoja u hoq.",
+    "removeErrors": {
+      "COMPLAINT_CLOSED": "Ankesa është mbyllur, prandaj fotot nuk mund të hiqen më.",
+      "NOT_ALLOWED": "Vetëm personi që e ka dërguar ankesën mund të heqë foto.",
+      "network": "Fotoja nuk u hoq. Kontrollo lidhjen dhe provo përsëri.",
+      "unknown": "Fotoja nuk u hoq. Provo përsëri pak më vonë."
     }
   }
 }
