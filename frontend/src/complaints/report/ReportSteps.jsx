@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { cx } from '../../common/cx'
 import styles from './ReportProblem.module.css'
 
-export default function ReportSteps() {
+export default function ReportSteps({ shown = false }) {
   const { t } = useTranslation('complaints')
   const headingId = useId()
   const steps = [
@@ -16,7 +16,7 @@ export default function ReportSteps() {
   ]
 
   return (
-    <aside className={cx(styles.steps, 'rise')} style={{ '--delay': 3 }} aria-labelledby={headingId}>
+    <aside className={cx(styles.steps, shown && styles.stepsShown, 'rise')} style={{ '--delay': 3 }} aria-labelledby={headingId}>
       <h2 id={headingId} className={styles.stepsTitle}>
         {t('report.steps.title')}
       </h2>

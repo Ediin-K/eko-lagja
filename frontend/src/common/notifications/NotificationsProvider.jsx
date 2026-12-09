@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { getSession } from '../../auth/session'
 import { getNotifications, markNotificationRead } from '../data/summaries'
 import { MODULE_ORDER } from '../modules'
 import { NotificationsContext, TYPE_MODULE } from './notificationsContext'
 
 export default function NotificationsProvider({ children }) {
-  const [state, setState] = useState({ status: 'loading', items: [] })
+  const [state, setState] = useState(() => ({ status: getSession() ? 'loading' : 'ready', items: [] }))
 
   useEffect(() => {
     let active = true
+    if (!getSession()) return undefined
     getNotifications()
       .then((items) => {
         if (active) setState({ status: 'ready', items })

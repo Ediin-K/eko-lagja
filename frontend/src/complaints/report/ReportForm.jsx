@@ -185,7 +185,13 @@ export default function ReportForm({ categories, resident, onSent }) {
           failed += 1
         }
       }
-      onSent(created.id, failed)
+      onSent(created.id, failed, {
+        title: values.title.trim(),
+        category: categories.find((category) => category.id === values.categoryId)?.name,
+        address: values.address.trim(),
+        neighbourhood: resident?.neighbourhood ?? null,
+        photos: selection.photos.length - failed,
+      })
     } catch (error) {
       const failure = failureOf(error)
       setSending(false)

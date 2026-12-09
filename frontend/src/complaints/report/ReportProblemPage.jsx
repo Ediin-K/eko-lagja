@@ -90,11 +90,11 @@ export default function ReportProblemPage() {
         )}
         {status === 'ready' && sent == null && categories.length > 0 && (
           <div className={styles.layout}>
-            <ReportForm key={round} categories={categories} resident={resident} onSent={(id, failedPhotos) => setSent({ id, failedPhotos })} />
+            <ReportForm key={round} categories={categories} resident={resident} onSent={(id, failedPhotos, summary) => setSent({ id, failedPhotos, summary })} />
             <ReportSteps />
           </div>
         )}
-        {status === 'ready' && sent != null && <ReportSent id={sent.id} failedPhotos={sent.failedPhotos} onAnother={reportAnother} />}
+        {status === 'ready' && sent != null && <ReportSent id={sent.id} failedPhotos={sent.failedPhotos} summary={sent.summary} onAnother={reportAnother} />}
       </div>
     </>
   )

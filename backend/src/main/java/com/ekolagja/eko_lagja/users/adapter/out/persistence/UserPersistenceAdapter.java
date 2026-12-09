@@ -1,0 +1,56 @@
+package com.ekolagja.eko_lagja.users.adapter.out.persistence;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Component;
+
+import com.ekolagja.eko_lagja.users.application.port.in.EmailTakenException;
+import com.ekolagja.eko_lagja.users.application.port.in.NeighbourhoodView;
+import com.ekolagja.eko_lagja.users.application.port.out.NeighbourhoodCatalog;
+import com.ekolagja.eko_lagja.users.application.port.out.Neighbourhoods;
+import com.ekolagja.eko_lagja.users.application.port.out.Users;
+import com.ekolagja.eko_lagja.users.domain.User;
+
+@Component("usersPersistenceAdapter")
+class UserPersistenceAdapter implements Users, Neighbourhoods, NeighbourhoodCatalog {
+
+	private final UserJpaRepository users;
+	private final NeighbourhoodJpaRepository neighbourhoods;
+
+	UserPersistenceAdapter(UserJpaRepository users, NeighbourhoodJpaRepository neighbourhoods) {
+		this.users = users;
+		this.neighbourhoods = neighbourhoods;
+	}
+
+	@Override
+	public Optional<User> findByEmail(String email) {
+		return users.findByEmail(email).map(UserJpaEntity::toDomain);
+	}
+
+	@Override
+	public Optional<User> findById(Long id) {
+		return id == null ? Optional.empty() : users.findById(id).map(UserJpaEntity::toDomain);
+	}
+
+	@Override
+	public User save(User user) {
+		try {
+			return users.saveAndFlush(UserJpaEntity.from(user)).toDomain();
+		} catch (DataIntegrityViolationException e) {
+			throw new EmailTakenException();
+		}
+	}
+
+	@Override
+	public boolean exists(Long neighbourhoodId) {
+		return neighbourhoodId != null && neighbourhoods.existsById(neighbourhoodId);
+	}
+
+	@Override
+	public List<NeighbourhoodView> all() {
+		return neighbourhoods.findAll().stream().map(NeighbourhoodJpaEntity::toView)
+				.sorted(java.util.Comparator.comparing(NeighbourhoodView::name)).toList();
+	}
+}

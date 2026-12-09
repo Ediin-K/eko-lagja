@@ -128,6 +128,10 @@
       "next": "Stafi i komunës e shqyrton së shpejti. Do të marrësh një njoftim sa herë që ndryshon gjendja.",
       "view": "Shiko ankesën",
       "another": "Raporto një problem tjetër",
+      "summary": "Çfarë dërgove",
+      "photosLabel": "Foto",
+      "photos_one": "{{number}} foto",
+      "photos_other": "{{number}} foto",
       "photosFailed_one": "Ankesa u dërgua, por {{count}} foto nuk u ngarkua. Hape ankesën dhe shtoje përsëri.",
       "photosFailed_other": "Ankesa u dërgua, por {{count}} foto nuk u ngarkuan. Hape ankesën dhe shtoji përsëri."
     },

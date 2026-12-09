@@ -21,9 +21,9 @@ export default function HomeHero({ resident, markerRef }) {
       <div className={`wrap ${styles.hero}`}>
         <div className={`${styles.hello} rise`}>
           <h1 className={styles.greeting} tabIndex={-1}>
-            {resident ? t('greeting.withName', { greeting, name: resident.firstName }) : greeting}
+            {resident?.firstName ? t('greeting.withName', { greeting, name: resident.firstName }) : greeting}
           </h1>
-          {resident && (
+          {resident?.neighbourhood && (
             <span className={styles.neighbourhood}>
               <Icon name="location_on" filled size={18} />
               {t('neighbourhood', { name: resident.neighbourhood })}
