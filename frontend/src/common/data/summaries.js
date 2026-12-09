@@ -1,4 +1,5 @@
 import { currentUser, request } from '../../api/client'
+import { getSession } from '../../auth/session'
 import { getComplaint, listComplaints } from '../../complaints/complaintsApi'
 import { getNotice } from '../../notices/noticesApi'
 import { TYPE_MODULE } from '../notifications/notificationsContext'
@@ -26,8 +27,11 @@ function pollWithTexts(poll, language) {
   }
 }
 
-export async function getCurrentResident(language) {
-  return { ...sample.resident, ...sampleTexts(language).resident }
+export async function getCurrentResident() {
+  const user = getSession()?.user
+  if (!user) return null
+  const name = (user.fullName ?? '').trim()
+  return { id: user.id, firstName: name.split(/\s+/)[0] || null, neighbourhood: null }
 }
 
 async function listNotifications() {

@@ -1,5 +1,7 @@
 import { useId, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
+import { clearSession, useSession } from '../auth/session'
+import { Link } from 'react-router-dom'
 import { cx } from '../common/cx'
 import PageBand from '../common/layout/PageBand'
 import { applyTheme, followDeviceTheme, subscribeTheme, themePreference } from '../common/theme'
@@ -81,6 +83,38 @@ function HomeMapSetting() {
   )
 }
 
+function AccountSetting() {
+  const { t } = useTranslation('auth')
+  const session = useSession()
+  const titleId = useId()
+
+  return (
+    <section className={cx(styles.card, 'rise')} style={{ '--delay': 2 }} aria-labelledby={titleId}>
+      <h2 id={titleId} className={styles.title}>
+        {t('account.title')}
+      </h2>
+      {session ? (
+        <>
+          <p className={styles.hint}>
+            {t('account.signedInAs', { name: session.user.fullName ?? session.user.email })}{' '}
+            {t(`account.role.${session.user.role}`)}
+          </p>
+          <button type="button" className={styles.button} onClick={clearSession}>
+            {t('account.logout')}
+          </button>
+        </>
+      ) : (
+        <>
+          <p className={styles.hint}>{t('account.visitor')}</p>
+          <Link className={styles.button} to="/login">
+            {t('account.login')}
+          </Link>
+        </>
+      )}
+    </section>
+  )
+}
+
 export default function SettingsPage() {
   const { t, i18n } = useTranslation('settings')
   const theme = useSyncExternalStore(subscribeTheme, themePreference)
@@ -106,6 +140,7 @@ export default function SettingsPage() {
         </div>
       </PageBand>
       <div className={cx('wrap', styles.content)}>
+        <AccountSetting />
         <section className={cx(styles.card, 'rise')} style={{ '--delay': 2 }}>
           <Choices
             legend={t('language')}

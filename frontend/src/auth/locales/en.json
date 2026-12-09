@@ -1,0 +1,68 @@
+{
+  "fields": {
+    "fullName": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "neighbourhood": "Neighbourhood"
+  },
+  "login": {
+    "title": "Log in",
+    "lead": "Log in to report problems and follow your complaints.",
+    "submit": "Log in",
+    "noAccount": "No account yet?",
+    "toRegister": "Create one",
+    "errors": {
+      "MISSING": "Enter your email and password.",
+      "INVALID_CREDENTIALS": "The email or password is not correct.",
+      "TOO_MANY_ATTEMPTS": "Too many failed attempts. Wait a minute and try again.",
+      "OTHER": "Something went wrong. Try again."
+    }
+  },
+  "register": {
+    "title": "Create an account",
+    "lead": "Residents can report problems and follow them here. We only ask for what we need.",
+    "passwordHint": "At least 8 characters.",
+    "choose": "Choose your neighbourhood",
+    "neighbourhoodsFailed": "The neighbourhoods could not be loaded. Reload the page.",
+    "submit": "Create account",
+    "haveAccount": "Already have an account?",
+    "toLogin": "Log in",
+    "errors": {
+      "CHECK": "Check the highlighted field.",
+      "OTHER": "Something went wrong. Try again.",
+      "INVALID": "This value is not valid.",
+      "fullName": {
+        "MISSING": "Enter your name.",
+        "TOO_SHORT": "The name is too short.",
+        "TOO_LONG": "The name is too long."
+      },
+      "email": {
+        "MISSING": "Enter your email.",
+        "INVALID": "This is not a valid email address.",
+        "TOO_LONG": "The email is too long.",
+        "TAKEN": "There is already an account with this email."
+      },
+      "password": {
+        "MISSING": "Enter a password.",
+        "TOO_SHORT": "The password must have at least 8 characters.",
+        "TOO_LONG": "The password is too long."
+      },
+      "neighbourhoodId": {
+        "MISSING": "Choose your neighbourhood.",
+        "INVALID": "Choose your neighbourhood."
+      }
+    }
+  },
+  "account": {
+    "login": "Log in",
+    "title": "Account",
+    "signedInAs": "You are logged in as {{name}}.",
+    "role": {
+      "RESIDENT": "Resident",
+      "OFFICIAL": "Municipal official",
+      "ADMINISTRATOR": "Administrator"
+    },
+    "logout": "Log out",
+    "visitor": "You are not logged in."
+  }
+}

@@ -1,15 +1,15 @@
-import { readStubUser, stubHeaders } from '../dev/stubUsers'
+import { clearSession, getSession } from '../auth/session'
 
 const BASE = '/api'
 
 export function currentUser() {
-  if (!import.meta.env.DEV) return null
-  const user = readStubUser()
-  return user.role ? { id: user.id, role: user.role, departmentId: user.departmentId ?? null } : null
+  const user = getSession()?.user
+  return user ? { id: user.id, role: user.role, departmentId: user.departmentId ?? null } : null
 }
 
 function userHeaders() {
-  return import.meta.env.DEV ? stubHeaders(readStubUser()) : {}
+  const token = getSession()?.token
+  return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
 export class ApiError extends Error {
@@ -28,6 +28,7 @@ async function send(path, options) {
     ...options,
     headers: { ...(upload ? {} : { 'Content-Type': 'application/json' }), ...userHeaders(), ...options.headers },
   })
+  if (res.status === 401 && getSession() && !path.startsWith('/auth/')) clearSession()
   if (!res.ok) {
     const body = await res.json().catch(() => ({}))
     throw new ApiError(res.status, body)

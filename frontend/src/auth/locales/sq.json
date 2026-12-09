@@ -1,0 +1,68 @@
+{
+  "fields": {
+    "fullName": "Emri i plotë",
+    "email": "Emaili",
+    "password": "Fjalëkalimi",
+    "neighbourhood": "Lagjja"
+  },
+  "login": {
+    "title": "Hyr",
+    "lead": "Hyr për të raportuar probleme dhe për të ndjekur ankesat e tua.",
+    "submit": "Hyr",
+    "noAccount": "Nuk ke ende llogari?",
+    "toRegister": "Krijo një",
+    "errors": {
+      "MISSING": "Shkruaj emailin dhe fjalëkalimin.",
+      "INVALID_CREDENTIALS": "Emaili ose fjalëkalimi nuk është i saktë.",
+      "TOO_MANY_ATTEMPTS": "Shumë përpjekje të pasuksesshme. Prit një minutë dhe provo përsëri.",
+      "OTHER": "Diçka shkoi keq. Provo përsëri."
+    }
+  },
+  "register": {
+    "title": "Krijo llogari",
+    "lead": "Banorët mund të raportojnë probleme dhe t'i ndjekin këtu. Kërkojmë vetëm atë që na duhet.",
+    "passwordHint": "Të paktën 8 shenja.",
+    "choose": "Zgjidh lagjen tënde",
+    "neighbourhoodsFailed": "Lagjet nuk u ngarkuan. Rifresko faqen.",
+    "submit": "Krijo llogarinë",
+    "haveAccount": "Ke tashmë llogari?",
+    "toLogin": "Hyr",
+    "errors": {
+      "CHECK": "Kontrollo fushën e theksuar.",
+      "OTHER": "Diçka shkoi keq. Provo përsëri.",
+      "INVALID": "Kjo vlerë nuk është e vlefshme.",
+      "fullName": {
+        "MISSING": "Shkruaj emrin.",
+        "TOO_SHORT": "Emri është shumë i shkurtër.",
+        "TOO_LONG": "Emri është shumë i gjatë."
+      },
+      "email": {
+        "MISSING": "Shkruaj emailin.",
+        "INVALID": "Ky nuk është email i vlefshëm.",
+        "TOO_LONG": "Emaili është shumë i gjatë.",
+        "TAKEN": "Ekziston tashmë një llogari me këtë email."
+      },
+      "password": {
+        "MISSING": "Shkruaj një fjalëkalim.",
+        "TOO_SHORT": "Fjalëkalimi duhet të ketë të paktën 8 shenja.",
+        "TOO_LONG": "Fjalëkalimi është shumë i gjatë."
+      },
+      "neighbourhoodId": {
+        "MISSING": "Zgjidh lagjen tënde.",
+        "INVALID": "Zgjidh lagjen tënde."
+      }
+    }
+  },
+  "account": {
+    "login": "Hyr",
+    "title": "Llogaria",
+    "signedInAs": "Je i hyrë si {{name}}.",
+    "role": {
+      "RESIDENT": "Banor",
+      "OFFICIAL": "Zyrtar komunal",
+      "ADMINISTRATOR": "Administrator"
+    },
+    "logout": "Dil",
+    "visitor": "Nuk je i hyrë."
+  }
+}
