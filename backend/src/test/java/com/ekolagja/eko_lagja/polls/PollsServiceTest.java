@@ -1,3 +1,4 @@
+
 package com.ekolagja.eko_lagja.polls;
 
 import java.time.LocalDateTime;
@@ -16,14 +17,15 @@ import org.junit.jupiter.api.Test;
 import com.ekolagja.eko_lagja.polls.application.port.out.CurrentUser;
 import com.ekolagja.eko_lagja.polls.application.port.out.Polls;
 import com.ekolagja.eko_lagja.polls.application.port.out.ResidentDirectory;
+import com.ekolagja.eko_lagja.polls.application.service.PollsService;
 import com.ekolagja.eko_lagja.polls.domain.Poll;
 import com.ekolagja.eko_lagja.polls.domain.PollOption;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
-import com.ekolagja.eko_lagja.polls.service.PollsService;
 
 class PollsServiceTest {
 
     private static class FakePolls implements Polls {
+
         private final Map<UUID, Poll> storage = new HashMap<>();
 
         @Override
@@ -39,6 +41,7 @@ class PollsServiceTest {
     }
 
     private static class FakeCurrentUser implements CurrentUser {
+
         @Override
         public String getCurrentResidentId() {
             return "resident-1";
@@ -46,6 +49,7 @@ class PollsServiceTest {
     }
 
     private static class FakeResidentDirectory implements ResidentDirectory {
+
         @Override
         public boolean residentExists(String residentId) {
             return "resident-1".equals(residentId);
@@ -54,6 +58,7 @@ class PollsServiceTest {
 
     @Test
     void createPollMustSavePollSuccessfully() {
+
         FakePolls fakePolls = new FakePolls();
 
         PollsService service = new PollsService(
@@ -74,11 +79,13 @@ class PollsServiceTest {
         assertNotNull(poll);
         assertEquals("Which park should be renovated?", poll.getQuestion());
         assertEquals(2, poll.getOptions().size());
+        assertEquals(Poll.Status.DRAFT, poll.getStatus());
         assertTrue(fakePolls.findById(poll.getId()).isPresent());
     }
 
     @Test
-    void residentMustBeAbleToVoteSuccessfully() {
+    void pollMustOpenSuccessfully() {
+
         FakePolls fakePolls = new FakePolls();
 
         Poll poll = new Poll(
@@ -101,6 +108,70 @@ class PollsServiceTest {
                 new FakeResidentDirectory()
         );
 
+        Poll openedPoll = service.openPoll(poll.getId());
+
+        assertEquals(Poll.Status.OPEN, openedPoll.getStatus());
+    }
+
+    @Test
+    void pollMustCloseSuccessfully() {
+
+        FakePolls fakePolls = new FakePolls();
+
+        Poll poll = new Poll(
+                "Choose a park",
+                null,
+                LocalDateTime.now().minusDays(1),
+                LocalDateTime.now().plusDays(1),
+                false,
+                List.of(
+                        new PollOption("Park A"),
+                        new PollOption("Park B")
+                )
+        );
+
+        fakePolls.save(poll);
+
+        PollsService service = new PollsService(
+                fakePolls,
+                new FakeCurrentUser(),
+                new FakeResidentDirectory()
+        );
+
+        service.openPoll(poll.getId());
+
+        Poll closedPoll = service.closePoll(poll.getId());
+
+        assertEquals(Poll.Status.CLOSED, closedPoll.getStatus());
+    }
+
+    @Test
+    void residentMustBeAbleToVoteSuccessfully() {
+
+        FakePolls fakePolls = new FakePolls();
+
+        Poll poll = new Poll(
+                "Choose a park",
+                null,
+                LocalDateTime.now().minusDays(1),
+                LocalDateTime.now().plusDays(1),
+                false,
+                List.of(
+                        new PollOption("Park A"),
+                        new PollOption("Park B")
+                )
+        );
+
+        fakePolls.save(poll);
+
+        PollsService service = new PollsService(
+                fakePolls,
+                new FakeCurrentUser(),
+                new FakeResidentDirectory()
+        );
+
+        service.openPoll(poll.getId());
+
         Vote vote = service.castVote(
                 poll.getId(),
                 poll.getOptions().get(0).getId()
@@ -112,7 +183,45 @@ class PollsServiceTest {
     }
 
     @Test
+    void residentMustNotVoteTwice() {
+
+        FakePolls fakePolls = new FakePolls();
+
+        Poll poll = new Poll(
+                "Choose a park",
+                null,
+                LocalDateTime.now().minusDays(1),
+                LocalDateTime.now().plusDays(1),
+                false,
+                List.of(
+                        new PollOption("Park A"),
+                        new PollOption("Park B")
+                )
+        );
+
+        fakePolls.save(poll);
+
+        PollsService service = new PollsService(
+                fakePolls,
+                new FakeCurrentUser(),
+                new FakeResidentDirectory()
+        );
+
+        service.openPoll(poll.getId());
+
+        UUID optionId = poll.getOptions().get(0).getId();
+
+        service.castVote(poll.getId(), optionId);
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> service.castVote(poll.getId(), optionId)
+        );
+    }
+
+    @Test
     void votingMustFailWhenPollDoesNotExist() {
+
         FakePolls fakePolls = new FakePolls();
 
         PollsService service = new PollsService(
@@ -129,6 +238,7 @@ class PollsServiceTest {
 
     @Test
     void votingMustFailWhenResidentDoesNotExist() {
+
         FakePolls fakePolls = new FakePolls();
 
         Poll poll = new Poll(
@@ -146,7 +256,6 @@ class PollsServiceTest {
         fakePolls.save(poll);
 
         CurrentUser unknownUser = () -> "unknown-resident";
-
         ResidentDirectory residentDirectory = residentId -> false;
 
         PollsService service = new PollsService(
@@ -154,6 +263,8 @@ class PollsServiceTest {
                 unknownUser,
                 residentDirectory
         );
+
+        service.openPoll(poll.getId());
 
         assertThrows(
                 IllegalArgumentException.class,
@@ -165,7 +276,8 @@ class PollsServiceTest {
     }
 
     @Test
-    void resultsMustNotBeAvailableBeforePollEnds() {
+    void resultsMustNotBeAvailableBeforePollCloses() {
+
         FakePolls fakePolls = new FakePolls();
 
         Poll poll = new Poll(
@@ -188,6 +300,8 @@ class PollsServiceTest {
                 new FakeResidentDirectory()
         );
 
+        service.openPoll(poll.getId());
+
         assertThrows(
                 IllegalStateException.class,
                 () -> service.getPollResults(poll.getId())
@@ -195,10 +309,12 @@ class PollsServiceTest {
     }
 
     @Test
-    void resultsMustBeAvailableAfterPollEnds() {
+    void resultsMustBeAvailableAfterPollCloses() {
+
         FakePolls fakePolls = new FakePolls();
 
         Poll poll = new Poll(
+                UUID.randomUUID(),
                 "Choose a park",
                 null,
                 LocalDateTime.now().minusDays(5),
@@ -207,7 +323,9 @@ class PollsServiceTest {
                 List.of(
                         new PollOption("Park A"),
                         new PollOption("Park B")
-                )
+                ),
+                List.of(),
+                Poll.Status.CLOSED
         );
 
         fakePolls.save(poll);
@@ -222,5 +340,6 @@ class PollsServiceTest {
 
         assertNotNull(results);
         assertEquals(poll.getId(), results.getId());
+        assertEquals(Poll.Status.CLOSED, results.getStatus());
     }
 }

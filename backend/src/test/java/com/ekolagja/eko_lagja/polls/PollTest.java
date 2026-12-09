@@ -1,5 +1,4 @@
 
-
 package com.ekolagja.eko_lagja.polls;
 
 import java.time.LocalDateTime;
@@ -36,8 +35,9 @@ class PollTest {
 
     @Test
     void residentCannotVoteTwiceInSamePoll() {
-        LocalDateTime startDate = LocalDateTime.now().minusHours(1);
-        LocalDateTime endDate = LocalDateTime.now().plusDays(1);
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime startDate = now.minusHours(1);
+        LocalDateTime endDate = now.plusDays(1);
 
         PollOption option1 = new PollOption("Po");
         PollOption option2 = new PollOption("Jo");
@@ -51,9 +51,11 @@ class PollTest {
                 List.of(option1, option2)
         );
 
+        poll.open(now);
+
         String residentId = "resident-123";
 
-        poll.castVote(option1.getId(), residentId, LocalDateTime.now());
+        poll.castVote(option1.getId(), residentId, now);
 
         assertThrows(IllegalStateException.class, () ->
                 poll.castVote(option2.getId(), residentId, LocalDateTime.now())
@@ -104,8 +106,9 @@ class PollTest {
 
     @Test
     void residentCannotVoteForOptionThatDoesNotBelongToPoll() {
-        LocalDateTime startDate = LocalDateTime.now().minusHours(1);
-        LocalDateTime endDate = LocalDateTime.now().plusDays(1);
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime startDate = now.minusHours(1);
+        LocalDateTime endDate = now.plusDays(1);
 
         PollOption option1 = new PollOption("Po");
         PollOption option2 = new PollOption("Jo");
@@ -118,6 +121,8 @@ class PollTest {
                 false,
                 List.of(option1, option2)
         );
+
+        poll.open(now);
 
         PollOption foreignOption = new PollOption("Ndoshta");
 

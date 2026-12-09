@@ -13,8 +13,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.ekolagja.eko_lagja.polls.adapter.in.web.dto.CreatePollRequest;
 import com.ekolagja.eko_lagja.polls.adapter.in.web.dto.VoteRequest;
 import com.ekolagja.eko_lagja.polls.application.port.in.CastVote;
+import com.ekolagja.eko_lagja.polls.application.port.in.ClosePoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.CreatePoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.GetPollResults;
+import com.ekolagja.eko_lagja.polls.application.port.in.OpenPoll;
 import com.ekolagja.eko_lagja.polls.domain.Poll;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
 
@@ -23,19 +25,26 @@ import com.ekolagja.eko_lagja.polls.domain.Vote;
 public class PollController {
 
     private final CreatePoll createPoll;
+    private final OpenPoll openPoll;
+    private final ClosePoll closePoll;
     private final CastVote castVote;
     private final GetPollResults getPollResults;
 
     public PollController(
             CreatePoll createPoll,
+            OpenPoll openPoll,
+            ClosePoll closePoll,
             CastVote castVote,
-            GetPollResults getPollResults) {
-
+            GetPollResults getPollResults
+    ) {
         this.createPoll = createPoll;
+        this.openPoll = openPoll;
+        this.closePoll = closePoll;
         this.castVote = castVote;
         this.getPollResults = getPollResults;
     }
 
+    
     @PostMapping
     public Poll createPoll(@RequestBody CreatePollRequest request) {
 
@@ -49,20 +58,33 @@ public class PollController {
         );
     }
 
+    
+    @PostMapping("/{pollId}/open")
+    public Poll openPoll(@PathVariable UUID pollId) {
+        return openPoll.openPoll(pollId);
+    }
+
+    
+    @PostMapping("/{pollId}/close")
+    public Poll closePoll(@PathVariable UUID pollId) {
+        return closePoll.closePoll(pollId);
+    }
+
+    
     @PostMapping("/{pollId}/vote")
     public Vote castVote(
             @PathVariable UUID pollId,
-            @RequestBody VoteRequest request) {
-
+            @RequestBody VoteRequest request
+    ) {
         return castVote.castVote(
                 pollId,
                 request.getOptionId()
         );
     }
 
+    
     @GetMapping("/{pollId}/results")
     public Poll getPollResults(@PathVariable UUID pollId) {
-
         return getPollResults.getPollResults(pollId);
     }
 }
