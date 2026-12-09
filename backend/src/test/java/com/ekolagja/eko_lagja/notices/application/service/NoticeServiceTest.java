@@ -312,6 +312,11 @@ class NoticeServiceTest {
 		public List<Attachment> findByOwner(AttachmentOwner owner) {
 			return stored.stream().filter(attachment -> attachment.getOwner().equals(owner)).toList();
 		}
+
+		@Override
+		public void delete(Long id) {
+			throw new UnsupportedOperationException();
+		}
 	}
 
 	private static class InMemoryNotices implements Notices {

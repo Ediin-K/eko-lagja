@@ -51,6 +51,11 @@ class UserServiceTest {
 				byEmail.put(saved.getEmail(), saved);
 				return saved;
 			}
+
+			@Override
+			public java.util.List<User> findByRole(com.ekolagja.eko_lagja.users.domain.UserRole role) {
+				return byEmail.values().stream().filter(user -> user.getRole() == role).toList();
+			}
 		};
 		PasswordHasher hasher = new PasswordHasher() {
 			@Override

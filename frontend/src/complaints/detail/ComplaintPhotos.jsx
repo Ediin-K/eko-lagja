@@ -1,10 +1,16 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatNumber } from '../../common/format'
 import Icon from '../../common/icons/Icon'
-import { fetchComplaintPhoto, listComplaintPhotos, uploadComplaintPhoto } from '../complaintsApi'
+import { fetchComplaintPhoto, listComplaintPhotos, removeComplaintPhoto, uploadComplaintPhoto } from '../complaintsApi'
 import { checkPhoto, PHOTO_LIMITS, photoFailure } from '../report/photoRules'
 import styles from './ComplaintDetail.module.css'
+
+function removeFailure(error) {
+  if (error?.code === 'PHOTO_NOT_ALLOWED') return error.reason
+  if (error?.code === 'NOT_ALLOWED') return 'NOT_ALLOWED'
+  return error?.status ? 'unknown' : 'network'
+}
 
 function usePhotos(complaintId) {
   const [state, setState] = useState({ status: 'loading', photos: [] })
@@ -48,6 +54,41 @@ export default function ComplaintPhotos({ complaintId, canAdd }) {
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState(null)
   const full = photos.length >= PHOTO_LIMITS.max
+  const [confirming, setConfirming] = useState(null)
+  const [removeProblem, setRemoveProblem] = useState(null)
+  const [removed, setRemoved] = useState(false)
+  const removeButtons = useRef(new Map())
+  const cancelButton = useRef(null)
+  const section = useRef(null)
+
+  useEffect(() => {
+    if (confirming !== null) cancelButton.current?.focus()
+  }, [confirming])
+
+  function cancelRemoval() {
+    const id = confirming
+    setConfirming(null)
+    requestAnimationFrame(() => removeButtons.current.get(id)?.focus())
+  }
+
+  async function confirmRemoval() {
+    const id = confirming
+    if (busy) return
+    setBusy(true)
+    setProblem(null)
+    setRemoveProblem(null)
+    setRemoved(false)
+    try {
+      await removeComplaintPhoto(complaintId, id)
+      setRemoved(true)
+    } catch (error) {
+      if (error?.status !== 404) setRemoveProblem(removeFailure(error))
+    }
+    setConfirming(null)
+    setBusy(false)
+    reload()
+    requestAnimationFrame(() => section.current?.focus())
+  }
 
   async function choose(event) {
     const [file] = event.target.files
@@ -74,7 +115,7 @@ export default function ComplaintPhotos({ complaintId, canAdd }) {
   return (
     <div className={styles.fact}>
       <dt>{t('photos.title')}</dt>
-      <dd className={styles.photos}>
+      <dd className={styles.photos} ref={section} tabIndex={-1}>
         {status === 'loading' && <p role="status">{t('photos.loading')}</p>}
         {status === 'error' && (
           <p role="alert" className={styles.photoProblem}>
@@ -93,12 +134,53 @@ export default function ComplaintPhotos({ complaintId, canAdd }) {
                     alt={t('photos.alt', { number: formatNumber(index + 1, language) })}
                   />
                 </a>
+                {canAdd &&
+                  (confirming === photo.id ? (
+                    <div className={styles.confirm} role="group" aria-label={t('photos.removeConfirm')}>
+                      <p>{t('photos.removeConfirm')}</p>
+                      <button type="button" className={styles.confirmYes} onClick={confirmRemoval} disabled={busy}>
+                        {t('photos.removeYes')}
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.confirmNo}
+                        onClick={cancelRemoval}
+                        disabled={busy}
+                        ref={cancelButton}
+                      >
+                        {t('photos.removeCancel')}
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className={styles.removePhoto}
+                      onClick={() => setConfirming(photo.id)}
+                      disabled={busy}
+                      ref={(node) => {
+                        if (node) removeButtons.current.set(photo.id, node)
+                        else removeButtons.current.delete(photo.id)
+                      }}
+                      aria-label={t('photos.removeNumber', { number: formatNumber(index + 1, language) })}
+                    >
+                      {t('photos.removeButton')}
+                    </button>
+                  ))}
               </li>
             ))}
           </ul>
         )}
         {status === 'ready' && photos.length === 0 && <p>{t('photos.none')}</p>}
+        <p role="status" className={styles.photoHint}>
+          {removed ? t('photos.removed') : ''}
+        </p>
         <div role="alert">
+          {removeProblem && (
+            <p className={styles.photoProblem}>
+              <Icon name="error" size={18} />
+              <span>{t(`photos.removeErrors.${removeProblem}`, { defaultValue: t('photos.removeErrors.unknown') })}</span>
+            </p>
+          )}
           {problem && (
             <p className={styles.photoProblem}>
               <Icon name="error" size={18} />

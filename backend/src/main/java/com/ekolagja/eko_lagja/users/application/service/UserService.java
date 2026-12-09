@@ -94,7 +94,7 @@ public class UserService implements RegisterResidentUseCase, LoginUseCase, GetPr
 		return dummyHash;
 	}
 
-	private static void requirePassword(String password) {
+	static void requirePassword(String password) {
 		if (password == null || password.isEmpty()) {
 			throw new InvalidUserException("password", InvalidUserException.Reason.MISSING);
 		}

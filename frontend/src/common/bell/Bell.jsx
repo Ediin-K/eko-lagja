@@ -10,6 +10,12 @@ import styles from './Bell.module.css'
 
 const PHONE_SCREEN = '(max-width: 639.98px)'
 
+function itemPath(item) {
+  const base = MODULES[TYPE_MODULE[item.type]].path
+  const opensItem = item.type === 'COMPLAINT_STATUS_CHANGED' || item.type === 'NEW_NOTICE'
+  return opensItem && item.itemId != null ? `${base}/${encodeURIComponent(item.itemId)}` : base
+}
+
 function byNewestFirst(a, b) {
   return new Date(b.createdAt) - new Date(a.createdAt)
 }
@@ -79,7 +85,7 @@ export default function Bell() {
 
   function openItem(item) {
     if (!item.read) markRead(item.id)
-    leavingRef.current = MODULES[TYPE_MODULE[item.type]].path !== pathname
+    leavingRef.current = itemPath(item) !== pathname
     closePanel()
   }
 
@@ -159,7 +165,7 @@ export default function Bell() {
                 {group.items.map((item) => (
                   <li key={item.id}>
                     <Link
-                      to={MODULES[group.module].path}
+                      to={itemPath(item)}
                       className={cx(styles.item, !item.read && styles.unread)}
                       onClick={() => openItem(item)}
                     >

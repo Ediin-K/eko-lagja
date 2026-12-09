@@ -12,6 +12,7 @@ import com.ekolagja.eko_lagja.complaints.application.port.in.PhotoFile;
 import com.ekolagja.eko_lagja.complaints.application.port.in.PhotoNotAllowedException;
 import com.ekolagja.eko_lagja.complaints.application.port.in.PhotoNotAllowedException.Reason;
 import com.ekolagja.eko_lagja.complaints.application.port.in.PhotoRejectedException;
+import com.ekolagja.eko_lagja.complaints.application.port.in.RemoveComplaintPhotoUseCase;
 import com.ekolagja.eko_lagja.complaints.application.port.in.ViewComplaintPhotosUseCase;
 import com.ekolagja.eko_lagja.complaints.application.port.out.AttachmentStorage;
 import com.ekolagja.eko_lagja.complaints.application.port.out.ComplaintCategories;
@@ -20,7 +21,7 @@ import com.ekolagja.eko_lagja.complaints.application.port.out.CurrentUser;
 import com.ekolagja.eko_lagja.complaints.domain.Complaint;
 import com.ekolagja.eko_lagja.complaints.domain.ComplaintCategory;
 
-public class ComplaintPhotoService implements AddComplaintPhotoUseCase, ViewComplaintPhotosUseCase {
+public class ComplaintPhotoService implements AddComplaintPhotoUseCase, ViewComplaintPhotosUseCase, RemoveComplaintPhotoUseCase {
 
 	private static final Set<String> IMAGE_TYPES = Set.of("image/jpeg", "image/png");
 
@@ -53,6 +54,18 @@ public class ComplaintPhotoService implements AddComplaintPhotoUseCase, ViewComp
 			throw new PhotoNotAllowedException(Reason.LIMIT_REACHED);
 		}
 		return storage.storePhoto(complaintId, photo);
+	}
+
+	@Override
+	public void removePhoto(Long complaintId, Long photoId) {
+		Complaint complaint = viewableComplaint(complaintId);
+		if (!rules.canAddPhoto(currentUser, complaint)) {
+			if (rules.canHandle(currentUser, departmentOf(complaint))) {
+				throw new NotAllowedException("only the resident who submitted the complaint can remove photos");
+			}
+			throw new PhotoNotAllowedException(Reason.COMPLAINT_CLOSED);
+		}
+		storage.deletePhoto(complaintId, photoId);
 	}
 
 	@Override

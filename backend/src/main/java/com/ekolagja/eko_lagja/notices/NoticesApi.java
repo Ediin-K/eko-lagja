@@ -11,4 +11,6 @@ public interface NoticesApi {
 	AttachmentFile openComplaintPhoto(Long complaintId, Long photoId);
 
 	List<Long> complaintPhotoIds(Long complaintId);
+
+	void deleteComplaintPhoto(Long complaintId, Long photoId);
 }

@@ -11,4 +11,6 @@ public interface AttachmentStorage {
 	PhotoFile openPhoto(Long complaintId, Long photoId);
 
 	List<Long> photoIds(Long complaintId);
+
+	void deletePhoto(Long complaintId, Long photoId);
 }

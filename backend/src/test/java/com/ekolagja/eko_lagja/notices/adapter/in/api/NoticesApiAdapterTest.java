@@ -77,6 +77,24 @@ class NoticesApiAdapterTest {
 		assertThatThrownBy(() -> api.storeComplaintPhoto(42L, PHOTO)).isInstanceOf(PhotoAccessDeniedException.class);
 		assertThatThrownBy(() -> api.openComplaintPhoto(42L, 5L)).isInstanceOf(PhotoAccessDeniedException.class);
 		assertThatThrownBy(() -> api.complaintPhotoIds(42L)).isInstanceOf(PhotoAccessDeniedException.class);
+		assertThatThrownBy(() -> api.deleteComplaintPhoto(42L, 5L)).isInstanceOf(PhotoAccessDeniedException.class);
+	}
+
+	@Test
+	void photoIsDeletedThroughTheUseCase() {
+		api.deleteComplaintPhoto(42L, 5L);
+
+		assertThat(useCases.deletedComplaintId).isEqualTo(42L);
+		assertThat(useCases.deletedPhotoId).isEqualTo(5L);
+	}
+
+	@Test
+	void deletingAPhotoOfAnotherComplaintIsNotFound() {
+		useCases.failWith(new AttachmentNotFoundException(5L));
+
+		assertThatThrownBy(() -> api.deleteComplaintPhoto(42L, 5L))
+				.isInstanceOf(PhotoNotFoundException.class)
+				.extracting("photoId").isEqualTo(5L);
 	}
 
 	@Test
@@ -115,6 +133,8 @@ class NoticesApiAdapterTest {
 		private Long openedComplaintId;
 		private Long openedPhotoId;
 		private Long listedComplaintId;
+		private Long deletedComplaintId;
+		private Long deletedPhotoId;
 
 		void failWith(RuntimeException failure) {
 			this.failure = failure;
@@ -145,6 +165,13 @@ class NoticesApiAdapterTest {
 			openedComplaintId = complaintId;
 			openedPhotoId = attachmentId;
 			return new FileContent("pothole.jpg", "image/jpeg", JPEG);
+		}
+
+		@Override
+		public void deleteComplaintPhoto(Long complaintId, Long attachmentId) {
+			failIfAsked();
+			deletedComplaintId = complaintId;
+			deletedPhotoId = attachmentId;
 		}
 
 		@Override

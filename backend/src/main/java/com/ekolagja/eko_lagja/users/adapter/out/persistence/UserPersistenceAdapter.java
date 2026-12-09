@@ -12,6 +12,7 @@ import com.ekolagja.eko_lagja.users.application.port.out.NeighbourhoodCatalog;
 import com.ekolagja.eko_lagja.users.application.port.out.Neighbourhoods;
 import com.ekolagja.eko_lagja.users.application.port.out.Users;
 import com.ekolagja.eko_lagja.users.domain.User;
+import com.ekolagja.eko_lagja.users.domain.UserRole;
 
 @Component("usersPersistenceAdapter")
 class UserPersistenceAdapter implements Users, Neighbourhoods, NeighbourhoodCatalog {
@@ -41,6 +42,11 @@ class UserPersistenceAdapter implements Users, Neighbourhoods, NeighbourhoodCata
 		} catch (DataIntegrityViolationException e) {
 			throw new EmailTakenException();
 		}
+	}
+
+	@Override
+	public List<User> findByRole(UserRole role) {
+		return users.findByRoleOrderByFullNameAscIdAsc(role).stream().map(UserJpaEntity::toDomain).toList();
 	}
 
 	@Override

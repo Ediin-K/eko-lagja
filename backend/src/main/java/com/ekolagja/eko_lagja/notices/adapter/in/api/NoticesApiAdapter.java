@@ -76,6 +76,17 @@ class NoticesApiAdapter implements NoticesApi {
 	}
 
 	@Override
+	public void deleteComplaintPhoto(Long complaintId, Long photoId) {
+		try {
+			storeAttachment.deleteComplaintPhoto(complaintId, photoId);
+		} catch (NotAllowedException e) {
+			throw new PhotoAccessDeniedException(e.getMessage());
+		} catch (AttachmentNotFoundException e) {
+			throw new PhotoNotFoundException(photoId);
+		}
+	}
+
+	@Override
 	public List<Long> complaintPhotoIds(Long complaintId) {
 		try {
 			return listComplaintPhotos.complaintPhotoIds(complaintId);

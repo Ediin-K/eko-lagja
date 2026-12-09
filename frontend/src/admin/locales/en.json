@@ -1,0 +1,54 @@
+{
+  "title": "Municipal officials",
+  "lead": "Create accounts for municipal officials and see who has one. Only the administrator can do this.",
+  "loading": "Loading…",
+  "loadError": "The officials could not be loaded.",
+  "retry": "Try again",
+  "notAllowed": "Only the administrator can manage officials.",
+  "created": "The account for {{name}} was created. Give them the temporary password in person.",
+  "form": {
+    "title": "New official",
+    "fullName": "Full name",
+    "email": "Email",
+    "password": "Temporary password",
+    "passwordHint": "At least 8 characters. Give it to the official privately.",
+    "department": "Department",
+    "chooseDepartment": "Choose a department",
+    "submit": "Create official",
+    "saving": "Creating…",
+    "check": "Check the highlighted fields.",
+    "errors": {
+      "invalid": "This value is not valid.",
+      "fullName": {
+        "MISSING": "Enter the full name.",
+        "TOO_SHORT": "The name is too short.",
+        "TOO_LONG": "The name is too long."
+      },
+      "email": {
+        "MISSING": "Enter the email.",
+        "INVALID": "This is not a valid email.",
+        "TOO_LONG": "The email is too long.",
+        "TAKEN": "There is already an account with this email."
+      },
+      "password": {
+        "MISSING": "Enter a temporary password.",
+        "TOO_SHORT": "The password must have at least 8 characters.",
+        "TOO_LONG": "The password is too long."
+      },
+      "departmentId": {
+        "MISSING": "Choose a department.",
+        "INVALID": "Choose a department from the list."
+      },
+      "network": "The account was not created. Check your connection and try again.",
+      "notAllowed": "Only the administrator can create officials.",
+      "loggedOut": "You are logged out. Log in again.",
+      "unknown": "The account was not created. Try again a little later."
+    }
+  },
+  "list": {
+    "count_one": "{{count}} official",
+    "count_other": "{{count}} officials",
+    "empty": "There are no officials yet.",
+    "departmentNumber": "Department {{id}}"
+  }
+}

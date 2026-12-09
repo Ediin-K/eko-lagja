@@ -48,6 +48,17 @@ class NoticesAttachmentStorage implements AttachmentStorage {
 	}
 
 	@Override
+	public void deletePhoto(Long complaintId, Long photoId) {
+		try {
+			notices.deleteComplaintPhoto(complaintId, photoId);
+		} catch (com.ekolagja.eko_lagja.notices.PhotoNotFoundException e) {
+			throw new PhotoNotFoundException(photoId);
+		} catch (PhotoAccessDeniedException e) {
+			throw new NotAllowedException(e.getMessage());
+		}
+	}
+
+	@Override
 	public List<Long> photoIds(Long complaintId) {
 		try {
 			return notices.complaintPhotoIds(complaintId);

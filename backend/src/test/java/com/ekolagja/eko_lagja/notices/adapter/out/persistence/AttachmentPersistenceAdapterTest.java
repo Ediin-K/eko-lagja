@@ -60,6 +60,19 @@ class AttachmentPersistenceAdapterTest {
 	}
 
 	@Test
+	void deletedAttachmentIsGoneAndOthersStay() {
+		Long gone = attachments.save(attachment("a.pdf", "application/pdf", NOTICE, "key-a")).getId();
+		Long stays = attachments.save(attachment("b.pdf", "application/pdf", NOTICE, "key-b")).getId();
+
+		attachments.delete(gone);
+		entityManager.flush();
+		clearCache();
+
+		assertThat(attachments.findById(gone)).isEmpty();
+		assertThat(attachments.findById(stays)).isPresent();
+	}
+
+	@Test
 	void savedAttachmentNeverChanges() {
 		Attachment saved = attachments.save(attachment("plan.pdf", "application/pdf", NOTICE, "key-1"));
 

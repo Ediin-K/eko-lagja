@@ -41,4 +41,10 @@ class AttachmentPersistenceAdapter implements Attachments {
 				.map(AttachmentMapper::toDomain)
 				.toList();
 	}
+
+	@Override
+	@Transactional
+	public void delete(Long id) {
+		repository.deleteById(id);
+	}
 }

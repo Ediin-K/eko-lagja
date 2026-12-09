@@ -3,6 +3,7 @@ import LoginPage from './auth/LoginPage'
 import RegisterPage from './auth/RegisterPage'
 import RequireLogin from './auth/RequireLogin'
 import { useSession } from './auth/session'
+import OfficialsPage from './admin/OfficialsPage'
 import AppLayout from './common/layout/AppLayout'
 import PlaceholderPage from './common/layout/PlaceholderPage'
 import NotificationsProvider from './common/notifications/NotificationsProvider'
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="complaints/new" element={<ReportProblemPage />} />
             <Route path="complaints/categories" element={<CategoriesPage />} />
             <Route path="complaints/:id" element={<ComplaintDetailPage />} />
+            <Route path="admin/officials" element={<OfficialsPage />} />
           </Route>
           <Route path="polls" element={<PlaceholderPage key="polls" titleKey="common:modules.polls" />} />
           <Route path="help" element={<PlaceholderPage key="help" titleKey="common:modules.help" />} />

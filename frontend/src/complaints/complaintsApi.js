@@ -63,6 +63,10 @@ export function listComplaintPhotos(id) {
   return request(complaintPath(id, 'photos'))
 }
 
+export function removeComplaintPhoto(id, photoId) {
+  return request(`${complaintPath(id, 'photos')}/${encodeURIComponent(photoId)}`, { method: 'DELETE' })
+}
+
 export function fetchComplaintPhoto(id, photoId) {
   return requestBlob(`${complaintPath(id, 'photos')}/${encodeURIComponent(photoId)}`)
 }
