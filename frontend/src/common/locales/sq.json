@@ -33,14 +33,22 @@
     "close": "Mbyll",
     "newItem": "E re: ",
     "empty": "Nuk ke asnjë njoftim ende.",
+    "loading": "Po ngarkohen njoftimet…",
     "error": "Njoftimet nuk u ngarkuan. Provo përsëri më vonë."
   },
   "notification": {
     "NEW_NOTICE": "{{subject}}",
-    "COMPLAINT_STATUS_CHANGED": "Ankesa jote “{{subject}}” kaloi në “{{status}}”",
+    "COMPLAINT_STATUS_CHANGED": "Ndryshoi statusi i ankesës “{{subject}}” (tani: {{status}})",
     "POLL_OPENED": "Sondazh i ri: {{subject}}",
     "POLL_CLOSED": "Sondazhi “{{subject}}” u mbyll",
     "HELP_RESPONSE": "Një fqinj u përgjigj te postimi yt “{{subject}}”"
+  },
+  "notificationWithoutSubject": {
+    "NEW_NOTICE": "Shpallje e re",
+    "COMPLAINT_STATUS_CHANGED": "Ndryshoi statusi i një ankese tënde",
+    "POLL_OPENED": "Sondazh i ri",
+    "POLL_CLOSED": "Një sondazh u mbyll",
+    "HELP_RESPONSE": "Një fqinj u përgjigj te postimi yt"
   },
   "timeRange": "{{start}}–{{end}}",
   "byMunicipality": "Komuna · {{when}}",

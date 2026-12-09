@@ -1,15 +1,20 @@
-import { currentUser } from '../../api/client'
+import { currentUser, request } from '../../api/client'
 import { getComplaint, listComplaints } from '../../complaints/complaintsApi'
+import { getNotice } from '../../notices/noticesApi'
+import { TYPE_MODULE } from '../notifications/notificationsContext'
 import { sample, sampleTexts } from './sampleData'
 
 export const USES_SAMPLE_DATA = true
 
-const SUBJECTS = {
-  NEW_NOTICE: (texts, id) => texts.notices[id]?.title,
-  COMPLAINT_STATUS_CHANGED: (texts, id) => texts.complaints[id]?.title,
-  POLL_OPENED: (texts, id) => texts.polls[id]?.question,
-  POLL_CLOSED: (texts, id) => texts.polls[id]?.question,
-  HELP_RESPONSE: (texts, id) => texts.helpPosts[id]?.title,
+const ITEM_DETAILS = {
+  COMPLAINT_STATUS_CHANGED: async (id) => {
+    const { title, status } = await getComplaint(id)
+    return { subject: title, currentStatus: status }
+  },
+  NEW_NOTICE: async (id) => {
+    const { notice } = await getNotice(id)
+    return { subject: notice.title }
+  },
 }
 
 function pollWithTexts(poll, language) {
@@ -25,17 +30,31 @@ export async function getCurrentResident(language) {
   return { ...sample.resident, ...sampleTexts(language).resident }
 }
 
-export async function getNotifications(language) {
-  const texts = sampleTexts(language)
-  return sample.notifications.map((notification) => ({
-    ...notification,
-    subject: SUBJECTS[notification.type]?.(texts, notification.itemId) ?? '',
-  }))
+async function listNotifications() {
+  try {
+    const { items } = await request('/notifications')
+    return items.filter((item) => Object.hasOwn(TYPE_MODULE, item.type))
+  } catch (error) {
+    if (error.status === 403) return []
+    throw error
+  }
 }
 
-export async function markNotificationRead(notificationId) {
-  const notification = sample.notifications.find((item) => item.id === notificationId)
-  if (notification && !notification.readAt) notification.readAt = new Date().toISOString()
+export async function getNotifications() {
+  const items = await listNotifications()
+  const loaded = new Map()
+  function itemDetails({ type, itemId }) {
+    const key = `${type}:${itemId}`
+    if (!loaded.has(key)) {
+      loaded.set(key, ITEM_DETAILS[type]?.(itemId).catch(() => ({})) ?? Promise.resolve({}))
+    }
+    return loaded.get(key)
+  }
+  return Promise.all(items.map(async (item) => ({ ...item, ...(await itemDetails(item)) })))
+}
+
+export function markNotificationRead(notificationId) {
+  return request(`/notifications/${encodeURIComponent(notificationId)}/read`, { method: 'POST' })
 }
 
 export async function getLatestNotice(language) {

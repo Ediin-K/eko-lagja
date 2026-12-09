@@ -78,15 +78,16 @@ export default function Bell() {
   }
 
   function openItem(item) {
-    if (!item.readAt) markRead(item.id)
+    if (!item.read) markRead(item.id)
     leavingRef.current = MODULES[TYPE_MODULE[item.type]].path !== pathname
     closePanel()
   }
 
   function itemText(item) {
+    if (!item.subject) return t(`notificationWithoutSubject.${item.type}`)
     return t(`notification.${item.type}`, {
       subject: item.subject,
-      status: item.toStatus ? t(`complaints:status.${item.toStatus}`) : '',
+      status: item.currentStatus ? t(`complaints:status.${item.currentStatus}`) : '',
     })
   }
 
@@ -138,6 +139,11 @@ export default function Bell() {
           </button>
         </div>
         <div className={styles.body}>
+          {status === 'loading' && (
+            <p role="status" className={styles.message}>
+              {t('bell.loading')}
+            </p>
+          )}
           {status === 'error' && <p className={styles.message}>{t('bell.error')}</p>}
           {status === 'ready' && groups.length === 0 && <p className={styles.message}>{t('bell.empty')}</p>}
           {groups.map((group) => (
@@ -154,13 +160,13 @@ export default function Bell() {
                   <li key={item.id}>
                     <Link
                       to={MODULES[group.module].path}
-                      className={cx(styles.item, !item.readAt && styles.unread)}
+                      className={cx(styles.item, !item.read && styles.unread)}
                       onClick={() => openItem(item)}
                     >
                       <span className={styles.itemDot} aria-hidden="true" />
                       <span className={styles.itemText}>
                         <span className={styles.itemTitle}>
-                          {!item.readAt && <span className="sr-only">{t('bell.newItem')}</span>}
+                          {!item.read && <span className="sr-only">{t('bell.newItem')}</span>}
                           {itemText(item)}
                         </span>
                         <span className={styles.itemWhen}>{itemWhen(item)}</span>
