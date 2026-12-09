@@ -122,3 +122,94 @@
   font-weight: 700;
   text-decoration: underline;
 }
+
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aside {
+  min-width: 0;
+  max-width: 480px;
+  padding: 20px 16px;
+  background: var(--leaf-tint);
+  border-radius: var(--radius-card);
+}
+
+.asideTitle {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.point {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pointIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--leaf-text);
+}
+
+.pointText {
+  min-width: 0;
+  padding-top: 8px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 960px) {
+  .heading {
+    font-size: 46px;
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+
+  .content {
+    padding-block: 32px 56px;
+  }
+
+  .card {
+    max-width: none;
+    padding: 24px 28px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 40px;
+  }
+
+  .aside {
+    position: sticky;
+    top: 24px;
+    max-width: none;
+    padding: 28px;
+  }
+}

@@ -11,6 +11,12 @@
     "submit": "Log in",
     "noAccount": "No account yet?",
     "toRegister": "Create one",
+    "aside": {
+      "title": "What your account gives you",
+      "report": "Report a problem in your neighbourhood in a few steps.",
+      "schedule": "Follow each complaint from received to resolved.",
+      "notifications": "Get a notification when a complaint changes status."
+    },
     "errors": {
       "MISSING": "Enter your email and password.",
       "INVALID_CREDENTIALS": "The email or password is not correct.",
@@ -22,6 +28,12 @@
     "title": "Create an account",
     "lead": "Residents can report problems and follow them here. We only ask for what we need.",
     "passwordHint": "At least 8 characters.",
+    "aside": {
+      "title": "Why create an account",
+      "report": "Report problems in your neighbourhood and attach photos.",
+      "lock": "Your complaints are private: only you and the responsible staff see them.",
+      "notifications": "Get a notification when a complaint changes status."
+    },
     "choose": "Choose your neighbourhood",
     "neighbourhoodsFailed": "The neighbourhoods could not be loaded. Reload the page.",
     "submit": "Create account",

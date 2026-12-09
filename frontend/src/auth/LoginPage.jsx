@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { Card, Field, Page, SubmitButton, Switch } from './AuthForm'
+import { Aside, Card, Field, Page, SubmitButton, Switch } from './AuthForm'
 import { afterLoginPath } from './afterLoginPath'
 import { authApi } from './authApi'
 import { saveSession, useSession } from './session'
+
+const POINTS = ['report', 'schedule', 'notifications']
 
 export default function LoginPage() {
   const { t } = useTranslation('auth')
@@ -38,7 +40,7 @@ export default function LoginPage() {
   }
 
   return (
-    <Page title={t('login.title')} lead={t('login.lead')}>
+    <Page title={t('login.title')} lead={t('login.lead')} aside={<Aside title={t('login.aside.title')} points={POINTS.map((icon) => ({ icon, text: t(`login.aside.${icon}`) }))} />}>
       <Card onSubmit={submit} banner={error}>
         <Field label={t('fields.email')}>
           {(props) => (
