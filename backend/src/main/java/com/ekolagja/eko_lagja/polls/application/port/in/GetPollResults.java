@@ -1,9 +1,11 @@
+
 package com.ekolagja.eko_lagja.polls.application.port.in;
 
-import com.ekolagja.eko_lagja.polls.domain.Poll;
 import java.util.UUID;
+
+import com.ekolagja.eko_lagja.polls.application.port.in.dto.PollResults;
 
 public interface GetPollResults {
 
-    Poll getPollResults(UUID pollId);
+    PollResults getPollResults(UUID pollId);
 }
