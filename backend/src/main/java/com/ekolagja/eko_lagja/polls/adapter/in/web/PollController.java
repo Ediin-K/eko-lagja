@@ -17,6 +17,7 @@ import com.ekolagja.eko_lagja.polls.application.port.in.ClosePoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.CreatePoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.GetPollResults;
 import com.ekolagja.eko_lagja.polls.application.port.in.OpenPoll;
+import com.ekolagja.eko_lagja.polls.application.port.in.dto.PollResults;
 import com.ekolagja.eko_lagja.polls.domain.Poll;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
 
@@ -44,10 +45,8 @@ public class PollController {
         this.getPollResults = getPollResults;
     }
 
-    
     @PostMapping
     public Poll createPoll(@RequestBody CreatePollRequest request) {
-
         return createPoll.createPoll(
                 request.getQuestion(),
                 request.getDescription(),
@@ -58,19 +57,16 @@ public class PollController {
         );
     }
 
-    
     @PostMapping("/{pollId}/open")
     public Poll openPoll(@PathVariable UUID pollId) {
         return openPoll.openPoll(pollId);
     }
 
-    
     @PostMapping("/{pollId}/close")
     public Poll closePoll(@PathVariable UUID pollId) {
         return closePoll.closePoll(pollId);
     }
 
-    
     @PostMapping("/{pollId}/vote")
     public Vote castVote(
             @PathVariable UUID pollId,
@@ -82,9 +78,8 @@ public class PollController {
         );
     }
 
-    
     @GetMapping("/{pollId}/results")
-    public Poll getPollResults(@PathVariable UUID pollId) {
+    public PollResults getPollResults(@PathVariable UUID pollId) {
         return getPollResults.getPollResults(pollId);
     }
 }

@@ -336,10 +336,64 @@ class PollsServiceTest {
                 new FakeResidentDirectory()
         );
 
-        Poll results = service.getPollResults(poll.getId());
+        var results = service.getPollResults(poll.getId());
 
         assertNotNull(results);
-        assertEquals(poll.getId(), results.getId());
-        assertEquals(Poll.Status.CLOSED, results.getStatus());
+        assertEquals(poll.getId(), results.pollId());
+        assertEquals("Choose a park", results.question());
+        assertEquals(0, results.totalVotes());
+        assertEquals(2, results.options().size());
+
+        assertEquals("Park A", results.options().get(0).text());
+        assertEquals(0, results.options().get(0).votes());
+        assertEquals(0.0, results.options().get(0).percentage());
+
+        assertEquals("Park B", results.options().get(1).text());
+        assertEquals(0, results.options().get(1).votes());
+        assertEquals(0.0, results.options().get(1).percentage());
+    }
+
+    @Test
+    void resultsMustCalculateVotesAndPercentagesCorrectly() {
+
+        FakePolls fakePolls = new FakePolls();
+
+        PollsService service = new PollsService(
+                fakePolls,
+                new FakeCurrentUser(),
+                new FakeResidentDirectory()
+        );
+
+        Poll poll = service.createPoll(
+                "Choose a park",
+                "Community poll",
+                LocalDateTime.now().minusDays(1),
+                LocalDateTime.now().plusDays(1),
+                false,
+                List.of("Park A", "Park B")
+        );
+
+        service.openPoll(poll.getId());
+
+        service.castVote(
+                poll.getId(),
+                poll.getOptions().get(0).getId()
+        );
+
+        service.closePoll(poll.getId());
+
+        var results = service.getPollResults(poll.getId());
+
+        assertNotNull(results);
+        assertEquals(1, results.totalVotes());
+        assertEquals(2, results.options().size());
+
+        assertEquals("Park A", results.options().get(0).text());
+        assertEquals(1, results.options().get(0).votes());
+        assertEquals(100.0, results.options().get(0).percentage());
+
+        assertEquals("Park B", results.options().get(1).text());
+        assertEquals(0, results.options().get(1).votes());
+        assertEquals(0.0, results.options().get(1).percentage());
     }
 }

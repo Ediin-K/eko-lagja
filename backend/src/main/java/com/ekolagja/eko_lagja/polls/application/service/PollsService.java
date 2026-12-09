@@ -12,6 +12,7 @@ import com.ekolagja.eko_lagja.polls.application.port.in.ClosePoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.CreatePoll;
 import com.ekolagja.eko_lagja.polls.application.port.in.GetPollResults;
 import com.ekolagja.eko_lagja.polls.application.port.in.OpenPoll;
+import com.ekolagja.eko_lagja.polls.application.port.in.dto.PollResults;
 import com.ekolagja.eko_lagja.polls.application.port.out.CurrentUser;
 import com.ekolagja.eko_lagja.polls.application.port.out.Polls;
 import com.ekolagja.eko_lagja.polls.application.port.out.ResidentDirectory;
@@ -96,7 +97,7 @@ public class PollsService implements CreatePoll, OpenPoll, ClosePoll, CastVote, 
     }
 
     @Override
-    public Poll getPollResults(UUID pollId) {
+    public PollResults getPollResults(UUID pollId) {
         Poll poll = findPoll(pollId);
 
         if (poll.getStatus() == Poll.Status.OPEN
@@ -111,7 +112,35 @@ public class PollsService implements CreatePoll, OpenPoll, ClosePoll, CastVote, 
             );
         }
 
-        return poll;
+        int totalVotes = poll.getVotes().size();
+
+        List<PollResults.OptionResult> optionResults =
+                poll.getOptions().stream()
+                        .map(option -> {
+                            long optionVotes = poll.getVotes().stream()
+                                    .filter(vote -> vote.getOptionId()
+                                            .equals(option.getId()))
+                                    .count();
+
+                            double percentage = totalVotes == 0
+                                    ? 0.0
+                                    : (optionVotes * 100.0) / totalVotes;
+
+                            return new PollResults.OptionResult(
+                                    option.getId(),
+                                    option.getText(),
+                                    (int) optionVotes,
+                                    percentage
+                            );
+                        })
+                        .toList();
+
+        return new PollResults(
+                poll.getId(),
+                poll.getQuestion(),
+                totalVotes,
+                optionResults
+        );
     }
 
     private Poll findPoll(UUID pollId) {
