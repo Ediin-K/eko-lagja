@@ -11,6 +11,12 @@
     "submit": "Hyr",
     "noAccount": "Nuk ke ende llogari?",
     "toRegister": "Krijo një",
+    "aside": {
+      "title": "Çfarë bën me llogarinë",
+      "report": "Raporto një problem në lagjen tënde me disa hapa.",
+      "schedule": "Ndiq çdo ankesë nga pranimi deri te zgjidhja.",
+      "notifications": "Merr njoftim kur ankesa ndryshon statusin."
+    },
     "errors": {
       "MISSING": "Shkruaj emailin dhe fjalëkalimin.",
       "INVALID_CREDENTIALS": "Emaili ose fjalëkalimi nuk është i saktë.",
@@ -22,6 +28,12 @@
     "title": "Krijo llogari",
     "lead": "Banorët mund të raportojnë probleme dhe t'i ndjekin këtu. Kërkojmë vetëm atë që na duhet.",
     "passwordHint": "Të paktën 8 shenja.",
+    "aside": {
+      "title": "Pse të krijosh llogari",
+      "report": "Raporto probleme në lagjen tënde dhe bashkëngjit foto.",
+      "lock": "Ankesat e tua janë private: i shohin vetëm ti dhe stafi përgjegjës.",
+      "notifications": "Merr njoftim kur ankesa ndryshon statusin."
+    },
     "choose": "Zgjidh lagjen tënde",
     "neighbourhoodsFailed": "Lagjet nuk u ngarkuan. Rifresko faqen.",
     "submit": "Krijo llogarinë",

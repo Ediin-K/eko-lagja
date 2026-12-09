@@ -1,9 +1,31 @@
 import { useId } from 'react'
+import Icon from '../common/icons/Icon'
 import PageBand from '../common/layout/PageBand'
 import { cx } from '../common/cx'
 import styles from './AuthForm.module.css'
 
-export function Page({ title, lead, children }) {
+export function Aside({ title, points }) {
+  const id = useId()
+  return (
+    <aside className={cx(styles.aside, 'rise')} style={{ '--delay': 3 }} aria-labelledby={id}>
+      <h2 id={id} className={styles.asideTitle}>
+        {title}
+      </h2>
+      <ul className={styles.points}>
+        {points.map((point) => (
+          <li key={point.icon} className={styles.point}>
+            <span className={styles.pointIcon}>
+              <Icon name={point.icon} size={22} />
+            </span>
+            <span className={styles.pointText}>{point.text}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}
+
+export function Page({ title, lead, aside, children }) {
   return (
     <>
       <title>{title}</title>
@@ -17,7 +39,10 @@ export function Page({ title, lead, children }) {
           </p>
         </div>
       </PageBand>
-      <div className={cx('wrap', styles.content)}>{children}</div>
+      <div className={cx('wrap', styles.content, aside && styles.split)}>
+        {children}
+        {aside}
+      </div>
     </>
   )
 }
