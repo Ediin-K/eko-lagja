@@ -1,6 +1,7 @@
 package com.ekolagja.eko_lagja.polls.adapter.in.web;
 
 import java.util.UUID;
+import java.util.List;
 
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -12,6 +13,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import com.ekolagja.eko_lagja.polls.application.service.PollsService;
 import com.ekolagja.eko_lagja.polls.domain.Poll;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
+import com.ekolagja.eko_lagja.polls.adapter.in.web.dto.PollResponse;
+import com.ekolagja.eko_lagja.polls.adapter.in.web.dto.PollOptionResponse;
+import com.ekolagja.eko_lagja.polls.adapter.in.web.dto.VoteResponse;
 
 @RestController
 @RequestMapping("/api/polls")
@@ -24,9 +28,8 @@ public class PollController {
     }
 
     @PostMapping
-    public Poll createPoll(@RequestBody CreatePollRequest request) {
-
-        return pollsService.createPoll(
+    public PollResponse createPoll(@RequestBody CreatePollRequest request) {
+        Poll poll = pollsService.createPoll(
                 request.getQuestion(),
                 request.getDescription(),
                 request.getStartDate(),
@@ -34,23 +37,55 @@ public class PollController {
                 request.isAnonymous(),
                 request.getOptions()
         );
+
+        return toPollResponse(poll);
     }
 
     @PostMapping("/{pollId}/vote")
-    public Vote castVote(
+    public VoteResponse castVote(
             @PathVariable UUID pollId,
             @RequestBody VoteRequest request
     ) {
-        return pollsService.castVote(
-                pollId,
-                request.getOptionId()
-        );
+        Vote vote = pollsService.castVote(pollId, request.getOptionId());
+
+        return toVoteResponse(vote);
     }
 
     @GetMapping("/{pollId}/results")
-    public Poll getPollResults(@PathVariable UUID pollId) {
-
-        return pollsService.getPollResults(pollId);
+    public PollResponse getPollResults(@PathVariable UUID pollId) {
+        return toPollResponse(pollsService.getPollResults(pollId));
     }
 
+    private PollResponse toPollResponse(Poll poll) {
+        List<PollOptionResponse> options = poll.getOptions().stream()
+                .map(option -> new PollOptionResponse(
+                        option.getId(),
+                        option.getText()
+                ))
+                .toList();
+
+        List<VoteResponse> votes = poll.getVotes().stream()
+                .map(this::toVoteResponse)
+                .toList();
+
+        return new PollResponse(
+                poll.getId(),
+                poll.getQuestion(),
+                poll.getDescription(),
+                poll.getStartDate(),
+                poll.getEndDate(),
+                poll.isAnonymous(),
+                options,
+                votes
+        );
+    }
+
+    private VoteResponse toVoteResponse(Vote vote) {
+        return new VoteResponse(
+                vote.getId(),
+                vote.getPollId(),
+                vote.getOptionId(),
+                vote.getVotedAt()
+        );
+    }
 }
