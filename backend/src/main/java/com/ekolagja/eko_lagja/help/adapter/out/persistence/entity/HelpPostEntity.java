@@ -44,7 +44,7 @@ public class HelpPostEntity {
     @OneToMany(mappedBy = "helpPost", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<HelpResponseEntity> responses = new ArrayList<>();
 
-    protected HelpPostEntity() {
+    public HelpPostEntity() {
     }
 
     public Long getId() {

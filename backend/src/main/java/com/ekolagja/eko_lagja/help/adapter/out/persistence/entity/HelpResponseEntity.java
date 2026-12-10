@@ -34,7 +34,7 @@ public class HelpResponseEntity {
     @JoinColumn(name = "help_post_id", nullable = false)
     private HelpPostEntity helpPost;
 
-    protected HelpResponseEntity() {
+    public HelpResponseEntity() {
     }
 
     public Long getId() {
