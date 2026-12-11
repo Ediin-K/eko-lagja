@@ -3,9 +3,13 @@ package com.ekolagja.eko_lagja.help.application.service;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 
 import org.springframework.transaction.annotation.Transactional;
 
+import com.ekolagja.eko_lagja.help.application.port.in.AcceptHelpResponseUseCase;
+import com.ekolagja.eko_lagja.help.application.port.in.CloseHelpPostUseCase;
+import com.ekolagja.eko_lagja.help.application.port.in.DeclineHelpResponseUseCase;
 import com.ekolagja.eko_lagja.help.application.port.in.GetHelpPostUseCase;
 import com.ekolagja.eko_lagja.help.application.port.in.HelpPostFilter;
 import com.ekolagja.eko_lagja.help.application.port.in.HelpPostNotFoundException;
@@ -16,13 +20,16 @@ import com.ekolagja.eko_lagja.help.application.port.in.ListHelpPostsUseCase;
 import com.ekolagja.eko_lagja.help.application.port.in.NotAllowedException;
 import com.ekolagja.eko_lagja.help.application.port.in.PublishHelpPostCommand;
 import com.ekolagja.eko_lagja.help.application.port.in.PublishHelpPostUseCase;
+import com.ekolagja.eko_lagja.help.application.port.in.RespondToHelpPostUseCase;
 import com.ekolagja.eko_lagja.help.application.port.out.CurrentUser;
 import com.ekolagja.eko_lagja.help.application.port.out.HelpPosts;
 import com.ekolagja.eko_lagja.help.application.port.out.ResidentDirectory;
 import com.ekolagja.eko_lagja.help.domain.HelpPost;
+import com.ekolagja.eko_lagja.help.domain.HelpResponse;
 
 @Transactional
-public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUseCase, GetHelpPostUseCase {
+public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUseCase, GetHelpPostUseCase,
+		RespondToHelpPostUseCase, AcceptHelpResponseUseCase, DeclineHelpResponseUseCase, CloseHelpPostUseCase {
 
 	private final HelpPosts helpPosts;
 	private final CurrentUser currentUser;
@@ -68,6 +75,45 @@ public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUse
 				.toList();
 		return new HelpPostView(post.getId(), post.getType(), post.getTitle(), post.getDescription(),
 				post.getCategory(), post.getStatus(), post.getPublishedAt(), responses, ownPost);
+	}
+
+	@Override
+	public Long respond(Long helpPostId, String message) {
+		Resident resident = requireResident();
+		HelpPost post = loadInNeighbourhood(helpPostId, resident.neighbourhoodId());
+		post.respond(resident.id(), message, Instant.now(clock));
+		HelpPost saved = helpPosts.save(post);
+		Long responseId = saved.getResponses().stream()
+				.filter(response -> resident.id().equals(response.getResponderId()))
+				.map(HelpResponse::getId)
+				.filter(Objects::nonNull)
+				.findFirst()
+				.orElseThrow(() -> new IllegalStateException("Saved response has no id"));
+		return responseId;
+	}
+
+	@Override
+	public void accept(Long helpPostId, Long responseId) {
+		Resident resident = requireResident();
+		HelpPost post = loadInNeighbourhood(helpPostId, resident.neighbourhoodId());
+		post.accept(responseId, resident.id());
+		helpPosts.save(post);
+	}
+
+	@Override
+	public void decline(Long helpPostId, Long responseId) {
+		Resident resident = requireResident();
+		HelpPost post = loadInNeighbourhood(helpPostId, resident.neighbourhoodId());
+		post.decline(responseId, resident.id());
+		helpPosts.save(post);
+	}
+
+	@Override
+	public void close(Long helpPostId) {
+		Resident resident = requireResident();
+		HelpPost post = loadInNeighbourhood(helpPostId, resident.neighbourhoodId());
+		post.close(resident.id(), Instant.now(clock));
+		helpPosts.save(post);
 	}
 
 	private Resident requireResident() {
