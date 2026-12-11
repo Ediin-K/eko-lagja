@@ -42,9 +42,6 @@
         <mxCell id="notices" value="Notices module&lt;br&gt;(event listener)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="1200" y="650" width="180" height="55" as="geometry" />
         </mxCell>
-        <mxCell id="note" value="Solid arrow: calls or uses.&lt;br&gt;Dashed arrow: implements a port.&lt;br&gt;Dotted arrow: an event; Notices listens to it, Polls does not depend on Notices.&lt;br&gt;Solid and dashed arrows point inwards: adapters depend on ports, the domain depends on nothing." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;" parent="1" vertex="1">
-          <mxGeometry x="20" y="640" width="230" height="140" as="geometry" />
-        </mxCell>
         <mxCell id="db" value="PostgreSQL" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="1210" y="360" width="120" height="80" as="geometry" />
         </mxCell>
@@ -76,9 +73,6 @@
         </mxCell>
         <mxCell id="e9" value="calls" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#000000;strokeColor=#000000;" parent="1" source="resad" target="shared" edge="1">
           <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="rules" value="Business rules:&lt;br&gt;• One vote per resident per poll&lt;br&gt;• A poll must have at least 2 options" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;align=left;verticalAlign=middle;spacing=8;" parent="1" vertex="1">
-          <mxGeometry x="470" y="735" width="460" height="55" as="geometry" />
         </mxCell>
       <mxCell id="e11" value="PollOpened / PollClosed (event)" style="endArrow=open;endFill=0;dashed=1;dashPattern=1 3;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;rounded=0;edgeStyle=none;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#000000;strokeColor=#000000;" edge="1" parent="1" source="svc" target="notices"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="700" y="677" /></Array></mxGeometry></mxCell></root>
     </mxGraphModel>

@@ -43,9 +43,6 @@
         <mxCell id="notices" value="Notices module&lt;br&gt;(NoticesApi, event listener)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="1200" y="650" width="180" height="55" as="geometry" />
         </mxCell>
-        <mxCell id="note" value="Solid arrow: calls or uses.&lt;br&gt;Dashed arrow: implements a port.&lt;br&gt;Dotted arrow: an event; Notices listens to it, Complaints does not depend on Notices.&lt;br&gt;Solid and dashed arrows point inwards: adapters depend on ports, the domain depends on nothing." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;" parent="1" vertex="1">
-          <mxGeometry x="20" y="640" width="230" height="140" as="geometry" />
-        </mxCell>
         <mxCell id="mysql" value="PostgreSQL" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="1230" y="360" width="120" height="80" as="geometry" />
         </mxCell>
