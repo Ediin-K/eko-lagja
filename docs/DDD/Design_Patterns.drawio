@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="patterns-sq" name="Shqip">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" page="1" pageWidth="900" pageHeight="900">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="f1" value="Observer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=15;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="860" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="o1" value="&lt;b&gt;ComplaintService&lt;/b&gt;&lt;br&gt;&lt;i&gt;publikuesi&lt;/i&gt;&lt;hr&gt;+ changeStatus(...)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="o2" value="«event»&lt;br&gt;&lt;b&gt;ComplaintStatusChanged&lt;/b&gt;&lt;hr&gt;complaintId, residentId" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="340" y="80" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="o3" value="&lt;b&gt;NotificationEventListener&lt;/b&gt;&lt;br&gt;&lt;i&gt;dëgjuesi&lt;/i&gt;&lt;hr&gt;+ on(ComplaintStatusChanged)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="640" y="80" width="220" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="oe1" value="publikon" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;fontSize=12;endSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="o1" target="o2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="oe2" value="dëgjon" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;fontSize=12;endSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="o3" target="o2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="f2" value="Adapter" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=15;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="230" width="860" height="310" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="&lt;b&gt;ComplaintService&lt;/b&gt;&lt;br&gt;&lt;i&gt;klienti&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="285" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="«interface»&lt;br&gt;&lt;b&gt;Complaints&lt;/b&gt;&lt;hr&gt;+ save(complaint)&lt;br&gt;+ findById(id)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="340" y="270" width="200" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="&lt;b&gt;ComplaintPersistenceAdapter&lt;/b&gt;&lt;br&gt;&lt;i&gt;adaptori&lt;/i&gt;&lt;hr&gt;+ save(complaint)&lt;br&gt;+ findById(id)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="330" y="420" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" value="«interface»&lt;br&gt;&lt;b&gt;ComplaintJpaRepository&lt;/b&gt;&lt;br&gt;&lt;i&gt;Spring Data JPA&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="640" y="430" width="220" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="ae1" value="përdor" style="endArrow=open;html=1;strokeColor=#000000;fontSize=12;endSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="a2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ae2" value="" style="endArrow=block;endFill=0;dashed=1;html=1;strokeColor=#000000;endSize=14;" edge="1" parent="1" source="a3" target="a2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ae3" value="përdor" style="endArrow=open;html=1;strokeColor=#000000;fontSize=12;endSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a3" target="a4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="f3" value="Factory Method" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=15;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="560" width="860" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1" value="&lt;b&gt;ComplaintService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="625" width="170" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="&lt;b&gt;Complaint&lt;/b&gt;&lt;hr&gt;- Complaint(...)&lt;br&gt;&lt;u&gt;+ submit(...): Complaint&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ restore(...): Complaint&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="340" y="610" width="220" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="&lt;b&gt;ComplaintMapper&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="690" y="625" width="170" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="me1" value="krijon me&lt;br&gt;submit" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;fontSize=12;endSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="m1" target="m2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="me2" value="rindërton me&lt;br&gt;restore" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;fontSize=12;endSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="m3" target="m2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
