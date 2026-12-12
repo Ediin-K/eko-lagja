@@ -7,8 +7,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 import com.jayway.jsonpath.JsonPath;
 
@@ -17,16 +23,22 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.dao.ConcurrencyFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import com.ekolagja.eko_lagja.help.application.port.out.HelpPosts;
 import com.ekolagja.eko_lagja.help.domain.HelpPost;
+import com.ekolagja.eko_lagja.help.domain.HelpPostStatus;
+import com.ekolagja.eko_lagja.help.domain.HelpPostType;
 import com.ekolagja.eko_lagja.help.domain.HelpResponse;
+import com.ekolagja.eko_lagja.help.domain.HelpResponseStatus;
 
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:help-rest")
 @AutoConfigureMockMvc
@@ -57,6 +69,9 @@ class HelpPostControllerTest {
 
 	@Autowired
 	private JdbcTemplate jdbc;
+
+	@Autowired
+	private PlatformTransactionManager transactionManager;
 
 	private final List<Long> postIds = new ArrayList<>();
 
@@ -209,6 +224,69 @@ class HelpPostControllerTest {
 				.andExpectAll(status().isNotFound(), jsonPath("$.error").value("NOT_FOUND"));
 		mvc.perform(get(API + "/{id}", Long.MAX_VALUE).headers(AUTHOR))
 				.andExpectAll(status().isNotFound(), jsonPath("$.error").value("NOT_FOUND"));
+	}
+
+	@Test
+	void onlyOneAcceptanceCommitsInEachOfOneHundredConcurrentTrials() throws Exception {
+		ExecutorService clients = Executors.newFixedThreadPool(2);
+		try {
+			for (int trial = 0; trial < 100; trial++) {
+				HelpPost post = seedPostWithTwoResponses();
+				Long first = post.getResponses().get(0).getId();
+				Long second = post.getResponses().get(1).getId();
+
+				// Both requests use the same version so every trial exercises optimistic locking.
+				CyclicBarrier loaded = new CyclicBarrier(2);
+				Future<MvcResult> left = clients.submit(() -> acceptFromSameVersion(post.getId(), first, loaded));
+				Future<MvcResult> right = clients.submit(() -> acceptFromSameVersion(post.getId(), second, loaded));
+				MvcResult leftResult = left.get(15, TimeUnit.SECONDS);
+				MvcResult rightResult = right.get(15, TimeUnit.SECONDS);
+
+				assertThat(List.of(leftResult.getResponse().getStatus(), rightResult.getResponse().getStatus()))
+						.as("trial %s", trial + 1).containsExactlyInAnyOrder(204, 409);
+				boolean leftWon = leftResult.getResponse().getStatus() == 204;
+				MvcResult loser = leftWon ? rightResult : leftResult;
+				assertThat(loser.getResolvedException()).isInstanceOf(ConcurrencyFailureException.class);
+				jsonPath("$.error").value("CONFLICT").match(loser);
+
+				HelpPost stored = posts.findById(post.getId()).orElseThrow();
+				assertThat(stored.getStatus()).isEqualTo(HelpPostStatus.IN_PROGRESS);
+				assertThat(stored.getResponses()).extracting(HelpResponse::getStatus)
+						.containsExactlyInAnyOrder(HelpResponseStatus.ACCEPTED, HelpResponseStatus.DECLINED);
+				assertThat(stored.acceptedResponse()).get().extracting(HelpResponse::getId)
+						.isEqualTo(leftWon ? first : second);
+			}
+		} finally {
+			clients.shutdownNow();
+		}
+	}
+
+	private HelpPost seedPostWithTwoResponses() {
+		Instant now = Instant.now();
+		HelpPost post = HelpPost.publish(1L, 1L, HelpPostType.REQUEST, "Title", "Description", "Category", now);
+		post.respond(2L, "First", now);
+		post.respond(4L, "Second", now);
+		HelpPost saved = posts.save(post);
+		postIds.add(saved.getId());
+		return saved;
+	}
+
+	private MvcResult acceptFromSameVersion(Long id, Long responseId, CyclicBarrier loaded) {
+		TransactionTemplate transaction = new TransactionTemplate(transactionManager);
+		return transaction.execute(current -> {
+			posts.findById(id).orElseThrow();
+			try {
+				loaded.await(10, TimeUnit.SECONDS);
+				MvcResult result = mvc.perform(post(API + "/{id}/responses/{responseId}/accept", id, responseId)
+						.headers(AUTHOR)).andReturn();
+				if (result.getResponse().getStatus() != 204) {
+					current.setRollbackOnly();
+				}
+				return result;
+			} catch (Exception ex) {
+				throw new IllegalStateException("Concurrent acceptance trial did not finish", ex);
+			}
+		});
 	}
 
 	private long publish(HttpHeaders user, String body) throws Exception {
