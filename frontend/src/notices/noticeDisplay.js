@@ -9,12 +9,14 @@ export function localDay(value) {
   return new Date(year, month - 1, day)
 }
 
-export function scopeOf(notice, resident) {
-  if (notice.neighbourhoodIds.length === 0) return { key: 'municipality' }
-  if (resident?.neighbourhoodId && notice.neighbourhoodIds.includes(resident.neighbourhoodId)) {
-    return { key: 'yourNeighbourhood', name: resident.neighbourhood }
+export function scopeOf(notice, { neighbourhoodId, names }) {
+  const ids = notice.neighbourhoodIds
+  if (ids.length === 0) return { key: 'municipality' }
+  if (neighbourhoodId && ids.includes(neighbourhoodId)) {
+    return { key: 'yourNeighbourhood', name: names[neighbourhoodId] }
   }
-  return { key: 'neighbourhoods', count: notice.neighbourhoodIds.length }
+  if (ids.every((id) => names[id])) return { key: 'named', names: ids.map((id) => names[id]).join(', ') }
+  return { key: 'neighbourhoods', count: ids.length }
 }
 
 export function fileKind(contentType) {

@@ -24,6 +24,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
@@ -76,6 +77,9 @@ class NoticeControllerTest {
 	private MockMvc mvc;
 
 	@Autowired
+	private JdbcTemplate jdbc;
+
+	@Autowired
 	private Attachments attachments;
 
 	@Autowired
@@ -106,6 +110,27 @@ class NoticeControllerTest {
 				.andExpect(jsonPath("$.notice.title").value("Water cut"))
 				.andExpect(jsonPath("$.notice.expiresOn").value(NEXT_WEEK.toString()))
 				.andExpect(jsonPath("$.files").isEmpty());
+	}
+
+	@Test
+	void onlyOfficialsListTheNoticesOfEveryNeighbourhood() throws Exception {
+		jdbc.update("insert into neighbourhoods (id, name) values (9001, 'Center')");
+		String oneNeighbourhood = noticeJson("Water cut")
+				.replace("\"neighbourhoodIds\": []", "\"neighbourhoodIds\": [9001]");
+		Long id = idOf(mvc.perform(post("/api/notices").headers(OFFICIAL).contentType(MediaType.APPLICATION_JSON)
+				.content(oneNeighbourhood))
+				.andExpect(status().isCreated()));
+
+		mvc.perform(get("/api/notices"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[?(@.id == %d)]", id).isEmpty());
+		mvc.perform(get("/api/notices/all").headers(OFFICIAL))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[?(@.id == %d)]", id).isNotEmpty());
+		mvc.perform(get("/api/notices/all").headers(RESIDENT))
+				.andExpect(status().isForbidden())
+				.andExpect(jsonPath("$.error").value("NOT_ALLOWED"));
+		mvc.perform(get("/api/notices/all")).andExpect(status().isForbidden());
 	}
 
 	@Test

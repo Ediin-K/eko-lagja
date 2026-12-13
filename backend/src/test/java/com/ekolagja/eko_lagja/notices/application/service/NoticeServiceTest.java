@@ -143,6 +143,26 @@ class NoticeServiceTest {
 	}
 
 	@Test
+	void officialSeesTheActiveNoticesOfEveryNeighbourhood() {
+		currentUser.logInAsOfficial();
+		Long center = service.publish(command(Set.of(CENTER), false));
+		Long sunnyHill = service.publish(command(Set.of(SUNNY_HILL), true));
+		Long withdrawn = service.publish(command(Set.of(), false));
+		service.withdraw(withdrawn);
+
+		assertThat(service.listAll()).extracting(NoticeView::id).containsExactly(sunnyHill, center);
+	}
+
+	@Test
+	void residentsAndVisitorsCannotListEveryNeighbourhood() {
+		currentUser.logInAsResident();
+		assertThatThrownBy(service::listAll).isInstanceOf(NotAllowedException.class);
+
+		currentUser.logOut();
+		assertThatThrownBy(service::listAll).isInstanceOf(NotAllowedException.class);
+	}
+
+	@Test
 	void expiredWithdrawnOrMissingNoticesAreNotFound() {
 		Long expired = notices.seed(Set.of(), false, NOW, TODAY.minusDays(1), null);
 		Long withdrawn = notices.seed(Set.of(), false, NOW, NEXT_WEEK, NOW);
@@ -359,6 +379,13 @@ class NoticeServiceTest {
 		@Override
 		public List<Notice> findActiveFor(Long neighbourhoodId, LocalDate today) {
 			return List.copyOf(byId.values());
+		}
+
+		@Override
+		public List<Notice> findAllActive(LocalDate today) {
+			return byId.values().stream()
+					.filter(notice -> notice.statusOn(today) == NoticeStatus.ACTIVE)
+					.toList();
 		}
 	}
 }

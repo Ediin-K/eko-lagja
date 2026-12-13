@@ -3,12 +3,6 @@
     "firstName": "Arta",
     "neighbourhood": "Dardania"
   },
-  "notices": {
-    "41": {
-      "title": "Ndërprerje e ujit",
-      "content": "Për shkak të punimeve në rrjet, uji ndërpritet në Rr. Agim Ramadani dhe në rrugët përreth."
-    }
-  },
   "polls": {
     "8": {
       "question": "Ku të ndërtohet këndi i ri i lojërave?",

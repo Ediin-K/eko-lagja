@@ -104,6 +104,15 @@ public class NoticeService implements PublishNoticeUseCase, EditNoticeUseCase,
 	}
 
 	@Override
+	public List<NoticeView> listAll() {
+		requireOfficial();
+		return notices.findAllActive(today()).stream()
+				.sorted(URGENT_FIRST_THEN_NEWEST)
+				.map(NoticeView::of)
+				.toList();
+	}
+
+	@Override
 	public NoticeDetails get(Long noticeId) {
 		Notice notice = load(noticeId);
 		if (notice.statusOn(today()) != NoticeStatus.ACTIVE) {

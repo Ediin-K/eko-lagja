@@ -13,4 +13,6 @@ public interface Notices {
 	Optional<Notice> findById(Long id);
 
 	List<Notice> findActiveFor(Long neighbourhoodId, LocalDate today);
+
+	List<Notice> findAllActive(LocalDate today);
 }

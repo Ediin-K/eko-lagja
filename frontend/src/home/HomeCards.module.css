@@ -12,10 +12,51 @@
   font-weight: 700;
 }
 
-.hours {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.timebox svg {
+  flex: none;
+}
+
+.linked {
+  position: relative;
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.titleLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.titleLink:focus-visible {
+  outline: none;
+}
+
+.titleLink:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .titleLink:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 .options {

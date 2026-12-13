@@ -2,6 +2,7 @@ package com.ekolagja.eko_lagja.users.adapter.out.persistence;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Component;
@@ -10,12 +11,13 @@ import com.ekolagja.eko_lagja.users.application.port.in.EmailTakenException;
 import com.ekolagja.eko_lagja.users.application.port.in.NeighbourhoodView;
 import com.ekolagja.eko_lagja.users.application.port.out.NeighbourhoodCatalog;
 import com.ekolagja.eko_lagja.users.application.port.out.Neighbourhoods;
+import com.ekolagja.eko_lagja.users.application.port.out.Residents;
 import com.ekolagja.eko_lagja.users.application.port.out.Users;
 import com.ekolagja.eko_lagja.users.domain.User;
 import com.ekolagja.eko_lagja.users.domain.UserRole;
 
 @Component("usersPersistenceAdapter")
-class UserPersistenceAdapter implements Users, Neighbourhoods, NeighbourhoodCatalog {
+class UserPersistenceAdapter implements Users, Residents, Neighbourhoods, NeighbourhoodCatalog {
 
 	private final UserJpaRepository users;
 	private final NeighbourhoodJpaRepository neighbourhoods;
@@ -47,6 +49,16 @@ class UserPersistenceAdapter implements Users, Neighbourhoods, NeighbourhoodCata
 	@Override
 	public List<User> findByRole(UserRole role) {
 		return users.findByRoleOrderByFullNameAscIdAsc(role).stream().map(UserJpaEntity::toDomain).toList();
+	}
+
+	@Override
+	public Set<Long> allIds() {
+		return users.findIdsByRole(UserRole.RESIDENT);
+	}
+
+	@Override
+	public Set<Long> idsIn(Set<Long> neighbourhoodIds) {
+		return neighbourhoodIds.isEmpty() ? Set.of() : users.findIdsByRoleIn(UserRole.RESIDENT, neighbourhoodIds);
 	}
 
 	@Override

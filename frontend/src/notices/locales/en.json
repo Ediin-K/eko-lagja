@@ -1,7 +1,11 @@
 {
   "list": {
     "title": "Notices",
-    "lead": "Municipal notices for the whole municipality and for your neighbourhood.",
+    "lead": {
+      "resident": "Municipal notices for the whole municipality and for your neighbourhood.",
+      "visitor": "Municipal notices for everyone. Log in to also see those for your neighbourhood.",
+      "official": "All active notices of the municipality."
+    },
     "yourNeighbourhood": "Your neighbourhood: {{name}}",
     "loading": "Loading notices…",
     "error": "The notices could not be loaded. Check your connection and try again.",
@@ -10,8 +14,12 @@
     "count_other": "{{formatted}} active notices",
     "empty": {
       "title": "No notices right now",
-      "body": "When the municipality publishes something for your neighbourhood or the whole municipality, you will find it here."
-    }
+      "body": "When the municipality publishes something for your neighbourhood or the whole municipality, you will find it here.",
+      "bodyOfficial": "Notices the municipality publishes appear here until they expire or are withdrawn.",
+      "bodyVisitor": "When the municipality publishes something for everyone, you will find it here."
+    },
+    "publish": "Publish a notice",
+    "withdrawn": "The notice “{{title}}” was withdrawn."
   },
   "notice": {
     "urgent": "Important",
@@ -20,7 +28,8 @@
       "municipality": "Whole municipality",
       "yourNeighbourhood": "Your neighbourhood",
       "neighbourhoods_one": "{{count}} neighbourhood",
-      "neighbourhoods_other": "{{count}} neighbourhoods"
+      "neighbourhoods_other": "{{count}} neighbourhoods",
+      "named": "{{names}}"
     }
   },
   "detail": {
@@ -38,9 +47,10 @@
     "scope": "Who it is for",
     "scopeText": {
       "municipality": "For the whole municipality",
-      "yourNeighbourhood": "For your neighbourhood, {{name}}",
+      "yourNeighbourhood": "For your neighbourhood",
       "neighbourhoods_one": "For {{count}} neighbourhood",
-      "neighbourhoods_other": "For {{count}} neighbourhoods"
+      "neighbourhoods_other": "For {{count}} neighbourhoods",
+      "named": "{{names}}"
     },
     "validUntil": "Valid until",
     "files": "Files",
@@ -48,6 +58,101 @@
     "size": {
       "kb": "{{size}} KB",
       "mb": "{{size}} MB"
+    },
+    "noFiles": "There are no files.",
+    "done": {
+      "published": "The notice is published. If you have files, add them under “Files”.",
+      "edited": "Your changes are saved."
+    }
+  },
+  "form": {
+    "newTitle": "New notice",
+    "newLead": "Residents see the notice as soon as you publish it.",
+    "editTitle": "Edit the notice",
+    "editLead": "Residents see the changes as soon as you save them.",
+    "backToNotice": "Back to the notice",
+    "loading": "Loading the form…",
+    "loadError": "The form could not be loaded. Check your connection and try again.",
+    "notAllowed": "Only municipal officials can publish and edit notices.",
+    "title": "Title",
+    "titleHint": "Say briefly what is happening and where.",
+    "content": "Text",
+    "contentHint": "When it happens, where, and what residents need to do.",
+    "category": "Category (optional)",
+    "categoryHint": "For example Water, Roads, Environment.",
+    "scope": "Who it is for",
+    "scopeMunicipality": "The whole municipality",
+    "scopeNeighbourhoods": "Only some neighbourhoods",
+    "neighbourhoods": "Neighbourhoods",
+    "expiresOn": "Valid until",
+    "expiresOnHint": "The last day residents can see the notice.",
+    "urgent": "Important",
+    "urgentHint": "Shown first in the list, marked “Important”.",
+    "urgentHintNew": "Shown first in the list, and the residents it is for get a notification.",
+    "count": "{{used}} of {{max}} characters",
+    "submit": "Publish the notice",
+    "save": "Save changes",
+    "sending": "Saving…",
+    "cancel": "Cancel",
+    "check": "Check the marked fields.",
+    "errors": {
+      "title": {
+        "MISSING": "Enter a title.",
+        "TOO_LONG": "The title can have at most {{max}} characters."
+      },
+      "content": {
+        "MISSING": "Enter the text of the notice.",
+        "TOO_LONG": "The text can have at most {{max}} characters."
+      },
+      "category": {
+        "TOO_LONG": "The category can have at most {{max}} characters."
+      },
+      "neighbourhoodIds": {
+        "MISSING": "Choose at least one neighbourhood."
+      },
+      "expiresOn": {
+        "MISSING": "Choose how long the notice is valid.",
+        "PAST": "The date must be today or later."
+      },
+      "invalid": "This value is not accepted. Check it and try again.",
+      "network": "We could not reach the server. Check your connection and try again.",
+      "notActive": "This notice is no longer active, so it cannot be changed.",
+      "notAllowed": "Only municipal officials can do this.",
+      "loggedOut": "Your session has ended. Log in again.",
+      "unknown": "Something went wrong. Try again."
+    }
+  },
+  "manage": {
+    "title": "Manage the notice",
+    "edit": "Edit",
+    "withdraw": "Withdraw the notice",
+    "confirm": "Withdraw this notice? Residents will no longer see it, and this cannot be undone.",
+    "confirmYes": "Yes, withdraw it",
+    "confirmNo": "Cancel",
+    "withdrawing": "Withdrawing…",
+    "files": {
+      "label": "Add files",
+      "hint": "PDF, JPG or PNG, up to {{size}} MB each. A file cannot be removed once it is uploaded.",
+      "choose": "Choose files",
+      "waiting": "Ready to upload",
+      "remove": "Remove {{name}}",
+      "upload_one": "Upload {{count}} file",
+      "upload_other": "Upload {{count}} files",
+      "uploading": "Uploading…",
+      "done_one": "{{count}} file uploaded.",
+      "done_other": "{{count}} files uploaded.",
+      "errors": {
+        "TYPE_NOT_ALLOWED": "“{{name}}” is not accepted. Choose a PDF, JPG or PNG.",
+        "EMPTY": "“{{name}}” is empty.",
+        "TOO_LARGE": "“{{name}}” is larger than {{size}} MB.",
+        "NAME_TOO_LONG": "The file name “{{name}}” is too long.",
+        "NAME_MISSING": "The file has no name.",
+        "CONTENT_MISMATCH": "The content of “{{name}}” does not match its file type.",
+        "NETWORK": "“{{name}}” was not uploaded. Check your connection and try again.",
+        "NOT_ACTIVE": "The notice is no longer active, so “{{name}}” was not uploaded.",
+        "NOT_ALLOWED": "You are not allowed to upload “{{name}}”.",
+        "UNKNOWN": "“{{name}}” was not uploaded. Try again."
+      }
     }
   }
 }

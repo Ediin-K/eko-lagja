@@ -24,6 +24,38 @@
   box-decoration-break: clone;
 }
 
+.band {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.bandText {
+  min-width: 0;
+}
+
+.publish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 22px 11px 16px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--sun-ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.publish svg {
+  flex: none;
+}
+
 .chip {
   display: inline-flex;
   align-items: center;
@@ -64,7 +96,7 @@
   transform: scaleX(-1);
 }
 
-.bandTags {
+.tags.bandTags {
   margin-top: 14px;
 }
 
@@ -87,6 +119,24 @@
 
 .content {
   padding-block: 20px 32px;
+}
+
+.done {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--leaf-tint);
+  color: var(--leaf-text);
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.done svg {
+  flex: none;
 }
 
 .loading {
@@ -369,6 +419,11 @@
   overflow-wrap: anywhere;
 }
 
+.noFiles {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+}
+
 .files {
   display: flex;
   flex-direction: column;
@@ -470,6 +525,22 @@
 
   .message {
     max-width: 640px;
+  }
+
+  .band {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .publish {
+    flex: none;
+  }
+
+  .formCard {
+    max-width: 760px;
+    padding: 28px 32px;
   }
 
   .layout {

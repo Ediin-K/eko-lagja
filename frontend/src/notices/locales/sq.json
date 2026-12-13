@@ -1,7 +1,11 @@
 {
   "list": {
     "title": "Shpalljet",
-    "lead": "Njoftimet e komunës për gjithë komunën dhe për lagjen tënde.",
+    "lead": {
+      "resident": "Njoftimet e komunës për gjithë komunën dhe për lagjen tënde.",
+      "visitor": "Njoftimet e komunës për të gjithë. Hyr në llogari për të parë edhe ato të lagjes tënde.",
+      "official": "Të gjitha shpalljet aktive të komunës."
+    },
     "yourNeighbourhood": "Lagjja jote: {{name}}",
     "loading": "Po ngarkohen shpalljet…",
     "error": "Shpalljet nuk u ngarkuan. Kontrollo lidhjen dhe provo përsëri.",
@@ -10,8 +14,12 @@
     "count_other": "{{formatted}} shpallje aktive",
     "empty": {
       "title": "Asnjë shpallje tani",
-      "body": "Kur komuna publikon diçka për lagjen tënde ose për gjithë komunën, do ta gjesh këtu."
-    }
+      "body": "Kur komuna publikon diçka për lagjen tënde ose për gjithë komunën, do ta gjesh këtu.",
+      "bodyOfficial": "Shpalljet që publikon komuna shfaqen këtu derisa të skadojnë ose të tërhiqen.",
+      "bodyVisitor": "Kur komuna publikon diçka për gjithë komunën, do ta gjesh këtu."
+    },
+    "publish": "Publiko shpallje",
+    "withdrawn": "Shpallja “{{title}}” u tërhoq."
   },
   "notice": {
     "urgent": "E rëndësishme",
@@ -20,7 +28,8 @@
       "municipality": "Gjithë komuna",
       "yourNeighbourhood": "Lagjja jote",
       "neighbourhoods_one": "{{count}} lagje",
-      "neighbourhoods_other": "{{count}} lagje"
+      "neighbourhoods_other": "{{count}} lagje",
+      "named": "{{names}}"
     }
   },
   "detail": {
@@ -38,9 +47,10 @@
     "scope": "Për kë është",
     "scopeText": {
       "municipality": "Për gjithë komunën",
-      "yourNeighbourhood": "Për lagjen tënde, {{name}}",
+      "yourNeighbourhood": "Për lagjen tënde",
       "neighbourhoods_one": "Për {{count}} lagje",
-      "neighbourhoods_other": "Për {{count}} lagje"
+      "neighbourhoods_other": "Për {{count}} lagje",
+      "named": "{{names}}"
     },
     "validUntil": "Vlen deri më",
     "files": "Skedarët",
@@ -48,6 +58,101 @@
     "size": {
       "kb": "{{size}} KB",
       "mb": "{{size}} MB"
+    },
+    "noFiles": "Nuk ka skedarë.",
+    "done": {
+      "published": "Shpallja u publikua. Nëse ke skedarë, shtoji te “Skedarët”.",
+      "edited": "Ndryshimet u ruajtën."
+    }
+  },
+  "form": {
+    "newTitle": "Shpallje e re",
+    "newLead": "Banorët e shohin shpalljen sapo ta publikosh.",
+    "editTitle": "Ndrysho shpalljen",
+    "editLead": "Banorët i shohin ndryshimet sapo t’i ruash.",
+    "backToNotice": "Te shpallja",
+    "loading": "Po ngarkohet formulari…",
+    "loadError": "Formulari nuk u ngarkua. Kontrollo lidhjen dhe provo përsëri.",
+    "notAllowed": "Vetëm zyrtarët e komunës mund të publikojnë dhe ndryshojnë shpallje.",
+    "title": "Titulli",
+    "titleHint": "Shkruaj shkurt çka ndodh dhe ku.",
+    "content": "Teksti",
+    "contentHint": "Kur ndodh, ku, dhe çka duhet të bëjnë banorët.",
+    "category": "Kategoria (jo e detyrueshme)",
+    "categoryHint": "P.sh. Ujësjellës, Rrugë, Mjedis.",
+    "scope": "Për kë është",
+    "scopeMunicipality": "Për gjithë komunën",
+    "scopeNeighbourhoods": "Vetëm për disa lagje",
+    "neighbourhoods": "Lagjet",
+    "expiresOn": "Vlen deri më",
+    "expiresOnHint": "Dita e fundit kur banorët e shohin shpalljen.",
+    "urgent": "E rëndësishme",
+    "urgentHint": "Del e para në listë, me shenjën “E rëndësishme”.",
+    "urgentHintNew": "Del e para në listë dhe banorët për të cilët vlen marrin njoftim.",
+    "count": "{{used}} nga {{max}} shkronja",
+    "submit": "Publiko shpalljen",
+    "save": "Ruaj ndryshimet",
+    "sending": "Po ruhet…",
+    "cancel": "Anulo",
+    "check": "Kontrollo fushat e shënuara.",
+    "errors": {
+      "title": {
+        "MISSING": "Shkruaj titullin.",
+        "TOO_LONG": "Titulli mund të ketë më së shumti {{max}} shkronja."
+      },
+      "content": {
+        "MISSING": "Shkruaj tekstin e shpalljes.",
+        "TOO_LONG": "Teksti mund të ketë më së shumti {{max}} shkronja."
+      },
+      "category": {
+        "TOO_LONG": "Kategoria mund të ketë më së shumti {{max}} shkronja."
+      },
+      "neighbourhoodIds": {
+        "MISSING": "Zgjidh së paku një lagje."
+      },
+      "expiresOn": {
+        "MISSING": "Zgjidh deri kur vlen shpallja.",
+        "PAST": "Data duhet të jetë sot ose më vonë."
+      },
+      "invalid": "Kjo vlerë nuk pranohet. Kontrolloje dhe provo përsëri.",
+      "network": "Nuk u lidhëm me serverin. Kontrollo lidhjen dhe provo përsëri.",
+      "notActive": "Kjo shpallje nuk është më aktive, prandaj nuk mund të ndryshohet.",
+      "notAllowed": "Vetëm zyrtarët e komunës mund ta bëjnë këtë.",
+      "loggedOut": "Seanca ka skaduar. Hyr përsëri në llogari.",
+      "unknown": "Diçka shkoi keq. Provo përsëri."
+    }
+  },
+  "manage": {
+    "title": "Menaxho shpalljen",
+    "edit": "Ndrysho",
+    "withdraw": "Tërhiq shpalljen",
+    "confirm": "Ta tërheqim shpalljen? Banorët nuk do ta shohin më dhe kjo nuk mund të kthehet.",
+    "confirmYes": "Po, tërhiqe",
+    "confirmNo": "Anulo",
+    "withdrawing": "Po tërhiqet…",
+    "files": {
+      "label": "Shto skedarë",
+      "hint": "PDF, JPG ose PNG, deri në {{size}} MB secili. Një skedar i ngarkuar nuk mund të hiqet më.",
+      "choose": "Zgjidh skedarë",
+      "waiting": "Gati për ngarkim",
+      "remove": "Hiqe {{name}}",
+      "upload_one": "Ngarko {{count}} skedar",
+      "upload_other": "Ngarko {{count}} skedarë",
+      "uploading": "Po ngarkohet…",
+      "done_one": "U ngarkua {{count}} skedar.",
+      "done_other": "U ngarkuan {{count}} skedarë.",
+      "errors": {
+        "TYPE_NOT_ALLOWED": "“{{name}}” nuk pranohet. Zgjidh PDF, JPG ose PNG.",
+        "EMPTY": "“{{name}}” është bosh.",
+        "TOO_LARGE": "“{{name}}” është më i madh se {{size}} MB.",
+        "NAME_TOO_LONG": "Emri i skedarit “{{name}}” është shumë i gjatë.",
+        "NAME_MISSING": "Skedari nuk ka emër.",
+        "CONTENT_MISMATCH": "Përmbajtja e “{{name}}” nuk përputhet me llojin e skedarit.",
+        "NETWORK": "“{{name}}” nuk u ngarkua. Kontrollo lidhjen dhe provo përsëri.",
+        "NOT_ACTIVE": "Shpallja nuk është më aktive, prandaj “{{name}}” nuk u ngarkua.",
+        "NOT_ALLOWED": "Nuk ke leje të ngarkosh “{{name}}”.",
+        "UNKNOWN": "“{{name}}” nuk u ngarkua. Provo përsëri."
+      }
     }
   }
 }
