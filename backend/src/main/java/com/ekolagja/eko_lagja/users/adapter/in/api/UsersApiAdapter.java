@@ -36,6 +36,12 @@ class UsersApiAdapter implements UsersApi {
 	}
 
 	@Override
+	public Optional<Long> neighbourhoodOf(Long residentId) {
+		return users.findById(residentId).filter(user -> user.getRole() == UserRole.RESIDENT)
+				.map(User::getNeighbourhoodId);
+	}
+
+	@Override
 	public Set<Long> residentIds() {
 		return residents.allIds();
 	}

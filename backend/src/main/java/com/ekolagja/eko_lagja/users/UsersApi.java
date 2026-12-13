@@ -9,6 +9,8 @@ public interface UsersApi {
 
 	boolean isResident(Long userId);
 
+	Optional<Long> neighbourhoodOf(Long residentId);
+
 	Set<Long> residentIds();
 
 	Set<Long> residentIdsIn(Set<Long> neighbourhoodIds);
