@@ -7,7 +7,7 @@ import { CheckField, DateField, ScopeField, TextField } from './fields'
 import { checkNotice, failureOf, FIELDS, LIMITS, todayIso, toNoticeRequest } from './noticeRules'
 import styles from './NoticeForm.module.css'
 
-export default function NoticeForm({ initial, neighbourhoods, submitLabel, cancelTo, onSubmit }) {
+export default function NoticeForm({ initial, neighbourhoods, urgentHint, submitLabel, cancelTo, onSubmit }) {
   const { t, i18n } = useTranslation('notices')
   const [values, setValues] = useState(initial)
   const [problems, setProblems] = useState({})
@@ -111,7 +111,7 @@ export default function NoticeForm({ initial, neighbourhoods, submitLabel, cance
       <CheckField
         name="urgent"
         label={t('form.urgent')}
-        hint={t('form.urgentHint')}
+        hint={urgentHint}
         checked={values.urgent}
         onChange={change}
       />

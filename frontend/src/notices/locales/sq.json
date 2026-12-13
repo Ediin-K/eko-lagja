@@ -88,6 +88,7 @@
     "expiresOnHint": "Dita e fundit kur banorët e shohin shpalljen.",
     "urgent": "E rëndësishme",
     "urgentHint": "Del e para në listë, me shenjën “E rëndësishme”.",
+    "urgentHintNew": "Del e para në listë dhe banorët për të cilët vlen marrin njoftim.",
     "count": "{{used}} nga {{max}} shkronja",
     "submit": "Publiko shpalljen",
     "save": "Ruaj ndryshimet",

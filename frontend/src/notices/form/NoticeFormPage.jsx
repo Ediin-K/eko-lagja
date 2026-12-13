@@ -48,6 +48,7 @@ function FormContent({ id }) {
       <NoticeForm
         initial={notice ? valuesOf(notice) : EMPTY_NOTICE}
         neighbourhoods={neighbourhoods}
+        urgentHint={t(id ? 'form.urgentHint' : 'form.urgentHintNew')}
         submitLabel={t(id ? 'form.save' : 'form.submit')}
         cancelTo={id ? `/notices/${id}` : '/notices'}
         onSubmit={submit}

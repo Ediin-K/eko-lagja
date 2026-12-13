@@ -88,6 +88,7 @@
     "expiresOnHint": "The last day residents can see the notice.",
     "urgent": "Important",
     "urgentHint": "Shown first in the list, marked “Important”.",
+    "urgentHintNew": "Shown first in the list, and the residents it is for get a notification.",
     "count": "{{used}} of {{max}} characters",
     "submit": "Publish the notice",
     "save": "Save changes",

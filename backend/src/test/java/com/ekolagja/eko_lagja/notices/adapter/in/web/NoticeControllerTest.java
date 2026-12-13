@@ -24,6 +24,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
@@ -76,6 +77,9 @@ class NoticeControllerTest {
 	private MockMvc mvc;
 
 	@Autowired
+	private JdbcTemplate jdbc;
+
+	@Autowired
 	private Attachments attachments;
 
 	@Autowired
@@ -110,7 +114,9 @@ class NoticeControllerTest {
 
 	@Test
 	void onlyOfficialsListTheNoticesOfEveryNeighbourhood() throws Exception {
-		String oneNeighbourhood = noticeJson("Water cut").replace("\"neighbourhoodIds\": []", "\"neighbourhoodIds\": [7]");
+		jdbc.update("insert into neighbourhoods (id, name) values (9001, 'Center')");
+		String oneNeighbourhood = noticeJson("Water cut")
+				.replace("\"neighbourhoodIds\": []", "\"neighbourhoodIds\": [9001]");
 		Long id = idOf(mvc.perform(post("/api/notices").headers(OFFICIAL).contentType(MediaType.APPLICATION_JSON)
 				.content(oneNeighbourhood))
 				.andExpect(status().isCreated()));
