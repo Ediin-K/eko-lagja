@@ -45,3 +45,45 @@ button {
   cursor: pointer;
 }
 .error { color: #b91c1c; }
+
+:root {
+  --surface: #FFFFFF;
+  --ink: #14221A;
+  --ink-soft: #56655C;
+  --line: #D8E0D6;
+  --control-line: #7E8C83;
+  --leaf: #1E7A4C;
+  --leaf-ink: #FFFFFF;
+  --leaf-tint: #E0EFE5;
+  --leaf-text: #17643E;
+  --help-tint: #FAE6DD;
+  --help-ink: #8E3417;
+  --danger: #B4232C;
+  --focus: #2D6CB0;
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --radius-card: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #17211C;
+    --ink: #E4EDE7;
+    --ink-soft: #9DAFA5;
+    --line: #29382F;
+    --control-line: #5F7D6B;
+    --leaf: #47BF81;
+    --leaf-ink: #05130B;
+    --leaf-tint: #17331F;
+    --leaf-text: #74D6A2;
+    --help-tint: #3B2118;
+    --help-ink: #F8C9B4;
+    --danger: #F2878C;
+    --focus: #86B6EE;
+  }
+}
+
+.header nav { flex-wrap: wrap; }
+@media (max-width: 480px) {
+  .header { flex-wrap: wrap; gap: 8px; padding-inline: 16px; }
+}

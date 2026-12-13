@@ -1,0 +1,151 @@
+.page {
+  color-scheme: light dark;
+  display: grid;
+  gap: 18px;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.page :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.heading {
+  padding: 20px;
+  border-radius: var(--radius-card);
+  color: var(--leaf-ink);
+  background: var(--leaf);
+}
+
+.heading h1 {
+  margin: 0;
+  font: 700 clamp(30px, 5vw, 44px)/1.1 var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+.heading p {
+  margin: 10px 0 0;
+}
+
+.filters,
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field select {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  border-color: var(--control-line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.grid {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.post,
+.feedback,
+.problem {
+  min-width: 0;
+  padding: 14px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.post {
+  display: grid;
+  gap: 10px;
+}
+
+.post h2 {
+  margin: 0;
+  font: 700 18px/1.25 var(--font-display);
+}
+
+.tags,
+.metadata,
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.type,
+.badge {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.type {
+  color: var(--help-ink);
+  background: var(--help-tint);
+}
+
+.badge {
+  color: var(--leaf-text);
+  background: var(--leaf-tint);
+}
+
+.metadata {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.problem {
+  border-color: var(--danger);
+}
+
+.problem p {
+  margin: 0 0 8px;
+}
+
+.pager {
+  justify-content: space-between;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--leaf);
+  border-radius: 999px;
+  color: var(--leaf-text);
+  background: var(--surface);
+  font: 700 14px/1.25 var(--font-body);
+  text-decoration: none;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (min-width: 600px) {
+  .filters,
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
