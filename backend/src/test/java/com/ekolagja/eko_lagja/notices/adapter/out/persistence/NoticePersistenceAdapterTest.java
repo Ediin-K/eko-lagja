@@ -91,6 +91,21 @@ class NoticePersistenceAdapterTest {
 	}
 
 	@Test
+	void allActiveNoticesAreFoundWhateverTheNeighbourhood() {
+		LocalDate later = TODAY.plusDays(5);
+		Long whole = notices.save(publish(Set.of(), false, TODAY.plusDays(10))).getId();
+		Long lastDay = notices.save(publish(Set.of(CENTER, SUNNY_HILL), false, later)).getId();
+		notices.save(publish(Set.of(CENTER), false, TODAY.plusDays(4)));
+		Notice withdrawn = notices.save(publish(Set.of(CENTER), false, TODAY.plusDays(10)));
+		withdrawn.withdraw(NOW);
+		notices.save(withdrawn);
+		clearCache();
+
+		assertThat(notices.findAllActive(later)).extracting(Notice::getId)
+				.containsExactlyInAnyOrder(whole, lastDay);
+	}
+
+	@Test
 	void savingANoticeThatWasNeverStoredFails() {
 		Notice unknown = Notice.restore(999L, "Water cut", "No water.", "WATER", Set.of(), false,
 				OFFICIAL_ID, NOW, TODAY, null);

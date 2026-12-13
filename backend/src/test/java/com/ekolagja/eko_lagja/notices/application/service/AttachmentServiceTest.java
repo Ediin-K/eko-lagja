@@ -456,6 +456,11 @@ class AttachmentServiceTest {
 		public List<Notice> findActiveFor(Long neighbourhoodId, LocalDate today) {
 			return List.copyOf(byId.values());
 		}
+
+		@Override
+		public List<Notice> findAllActive(LocalDate today) {
+			return List.copyOf(byId.values());
+		}
 	}
 
 	private static class InMemoryAttachments implements Attachments {

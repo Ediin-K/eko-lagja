@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { getCurrentResident } from '../common/data/summaries'
-import { getNotice, listNotices } from './noticesApi'
+import { useSession } from '../auth/session'
+import { getNotice, listAllNotices, listNeighbourhoods, listNotices } from './noticesApi'
 
 function problemOf(error) {
   return error?.status === 404 || error?.status === 400 ? 'notFound' : 'failed'
@@ -30,26 +29,50 @@ function useLoaded(load) {
     setAttempt((count) => count + 1)
   }, [])
 
-  return { ...state, retry }
+  const refresh = useCallback(() => load().then((data) => setState({ status: 'ready', ...data })), [load])
+
+  return { ...state, retry, refresh }
+}
+
+async function neighbourhoodNames() {
+  try {
+    const neighbourhoods = await listNeighbourhoods()
+    return Object.fromEntries(neighbourhoods.map(({ id, name }) => [id, name]))
+  } catch {
+    return {}
+  }
+}
+
+export function useIsOfficial() {
+  return useSession()?.user?.role === 'OFFICIAL'
 }
 
 export function useNoticeList() {
-  const { i18n } = useTranslation()
-  const language = i18n.resolvedLanguage
+  const official = useIsOfficial()
+  const neighbourhoodId = useSession()?.user?.neighbourhoodId ?? null
   const load = useCallback(async () => {
-    const resident = await getCurrentResident(language)
-    const notices = await listNotices(resident?.neighbourhoodId)
-    return { notices, resident }
-  }, [language])
+    const [notices, names] = await Promise.all([
+      official ? listAllNotices() : listNotices(neighbourhoodId),
+      neighbourhoodNames(),
+    ])
+    return { notices, place: { neighbourhoodId, names } }
+  }, [official, neighbourhoodId])
   return useLoaded(load)
 }
 
 export function useNotice(id) {
-  const { i18n } = useTranslation()
-  const language = i18n.resolvedLanguage
+  const neighbourhoodId = useSession()?.user?.neighbourhoodId ?? null
   const load = useCallback(async () => {
-    const [details, resident] = await Promise.all([getNotice(id), getCurrentResident(language)])
-    return { ...details, resident }
-  }, [id, language])
+    const [details, names] = await Promise.all([getNotice(id), neighbourhoodNames()])
+    return { ...details, place: { neighbourhoodId, names } }
+  }, [id, neighbourhoodId])
+  return useLoaded(load)
+}
+
+export function useNoticeForm(id) {
+  const load = useCallback(async () => {
+    const [details, neighbourhoods] = await Promise.all([id ? getNotice(id) : null, listNeighbourhoods()])
+    return { notice: details?.notice ?? null, neighbourhoods }
+  }, [id])
   return useLoaded(load)
 }

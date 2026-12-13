@@ -46,4 +46,11 @@ class NoticePersistenceAdapter implements Notices {
 				.map(NoticeMapper::toDomain)
 				.toList();
 	}
+
+	@Override
+	public List<Notice> findAllActive(LocalDate today) {
+		return repository.findByWithdrawnAtIsNullAndExpiresOnGreaterThanEqual(today).stream()
+				.map(NoticeMapper::toDomain)
+				.toList();
+	}
 }

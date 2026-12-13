@@ -1,0 +1,204 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: 700 15px/1.2 var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible,
+.remove:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.button[aria-disabled='true'],
+.remove:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.button svg {
+  flex: none;
+}
+
+.outline {
+  color: var(--module-ink);
+  box-shadow: inset 0 0 0 1.5px var(--module);
+}
+
+.send {
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+
+.danger {
+  color: var(--danger);
+  box-shadow: inset 0 0 0 1.5px var(--danger);
+}
+
+.confirm {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--danger-tint);
+}
+
+.question {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.confirm .danger {
+  background: var(--surface);
+}
+
+.confirm .outline {
+  background: var(--surface);
+}
+
+.problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.confirm .problem {
+  color: var(--ink);
+}
+
+.problem svg {
+  flex: none;
+  color: var(--danger);
+}
+
+.upload {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.heading {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.waiting {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.waitingFile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 6px 6px 14px;
+  border: 1px dashed var(--control-line);
+  border-radius: 14px;
+}
+
+.waitingText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.waitingName {
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.waitingSize {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.choose {
+  position: relative;
+}
+
+.choose:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.done {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: var(--leaf-text);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.done svg {
+  flex: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .remove:hover {
+    background: var(--module-tint);
+    color: var(--ink);
+  }
+}

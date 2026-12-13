@@ -5,17 +5,21 @@ import { cx } from '../../common/cx'
 import { formatDate } from '../../common/format'
 import Icon from '../../common/icons/Icon'
 import PageBand from '../../common/layout/PageBand'
+import FileUpload from '../manage/FileUpload'
+import ManageNotice from '../manage/ManageNotice'
 import { noticeFileUrl } from '../noticesApi'
 import { fileKind, fileSize, localDay, scopeOf } from '../noticeDisplay'
 import styles from '../Notices.module.css'
+import DoneMessage from '../ui/DoneMessage'
 import NoticeTags from '../ui/NoticeTags'
 import NoticesProblem from '../ui/NoticesProblem'
-import { useNotice } from '../useNoticesData'
+import { useDone } from '../useDone'
+import { useIsOfficial, useNotice } from '../useNoticesData'
 
-function DetailsSection({ notice, resident }) {
+function DetailsSection({ notice, place }) {
   const { t, i18n } = useTranslation('notices')
   const titleId = useId()
-  const scope = scopeOf(notice, resident)
+  const scope = scopeOf(notice, place)
 
   return (
     <section className={cx(styles.card, 'rise')} style={{ '--delay': 3 }} aria-labelledby={titleId}>
@@ -25,7 +29,7 @@ function DetailsSection({ notice, resident }) {
       <dl className={styles.facts}>
         <div className={styles.fact}>
           <dt>{t('detail.scope')}</dt>
-          <dd>{t(`detail.scopeText.${scope.key}`, { name: scope.name, count: scope.count })}</dd>
+          <dd>{t(`detail.scopeText.${scope.key}`, { name: scope.name, names: scope.names, count: scope.count })}</dd>
         </div>
         <div className={styles.fact}>
           <dt>{t('detail.validUntil')}</dt>
@@ -44,7 +48,7 @@ function DetailsSection({ notice, resident }) {
   )
 }
 
-function FilesSection({ files }) {
+function FilesSection({ files, children }) {
   const { t, i18n } = useTranslation('notices')
   const titleId = useId()
 
@@ -53,27 +57,32 @@ function FilesSection({ files }) {
       <h2 id={titleId} className={styles.cardTitle}>
         {t('detail.files')}
       </h2>
-      <ul className={styles.files}>
-        {files.map((file) => (
-          <li key={file.id}>
-            <a className={styles.file} href={noticeFileUrl(file.id)} target="_blank" rel="noopener noreferrer">
-              <span className={styles.fileKind}>{fileKind(file.contentType)}</span>
-              <span className={styles.fileText}>
-                <span className={styles.fileName}>{file.fileName}</span>
-                <span className={styles.fileSize}>
-                  {fileSize(file.sizeBytes, i18n.resolvedLanguage, t)}
-                  <span className="sr-only">, {t('detail.newTab')}</span>
+      {files.length === 0 && <p className={styles.noFiles}>{t('detail.noFiles')}</p>}
+      {files.length > 0 && (
+        <ul className={styles.files}>
+          {files.map((file) => (
+            <li key={file.id}>
+              <a className={styles.file} href={noticeFileUrl(file.id)} target="_blank" rel="noopener noreferrer">
+                <span className={styles.fileKind}>{fileKind(file.contentType)}</span>
+                <span className={styles.fileText}>
+                  <span className={styles.fileName}>{file.fileName}</span>
+                  <span className={styles.fileSize}>
+                    {fileSize(file.sizeBytes, i18n.resolvedLanguage, t)}
+                    <span className="sr-only">, {t('detail.newTab')}</span>
+                  </span>
                 </span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {children}
     </section>
   )
 }
 
-function NoticeBody({ notice, files, resident }) {
+function NoticeBody({ notice, files, place, onUploaded }) {
+  const official = useIsOfficial()
   return (
     <div className={styles.layout}>
       <article className={cx(styles.card, styles.body, 'rise')} style={{ '--delay': 2 }}>
@@ -82,8 +91,13 @@ function NoticeBody({ notice, files, resident }) {
         </p>
       </article>
       <div className={styles.side}>
-        <DetailsSection notice={notice} resident={resident} />
-        {files.length > 0 && <FilesSection files={files} />}
+        {official && <ManageNotice notice={notice} />}
+        <DetailsSection notice={notice} place={place} />
+        {(official || files.length > 0) && (
+          <FilesSection files={files}>
+            {official && <FileUpload noticeId={notice.id} onUploaded={onUploaded} />}
+          </FilesSection>
+        )}
       </div>
     </div>
   )
@@ -92,7 +106,8 @@ function NoticeBody({ notice, files, resident }) {
 export default function NoticeDetailPage() {
   const { id } = useParams()
   const { t, i18n } = useTranslation('notices')
-  const { status, notice, files, resident, problem, retry } = useNotice(id)
+  const { status, notice, files, place, problem, retry, refresh } = useNotice(id)
+  const done = useDone()
   const ready = status === 'ready'
   const notFound = status === 'error' && problem === 'notFound'
   const heading = ready ? notice.title : notFound ? t('detail.notFound.title') : t('list.title')
@@ -120,6 +135,7 @@ export default function NoticeDetailPage() {
         </div>
       </PageBand>
       <div className={cx('wrap', styles.content)}>
+        <DoneMessage>{ready && done && t(`detail.done.${done.action}`)}</DoneMessage>
         {status === 'loading' && (
           <p role="status" className={styles.loading}>
             {t('detail.loading')}
@@ -133,7 +149,7 @@ export default function NoticeDetailPage() {
           </NoticesProblem>
         )}
         {status === 'error' && !notFound && <NoticesProblem message={t('detail.error')} onRetry={retry} />}
-        {ready && <NoticeBody notice={notice} files={files} resident={resident} />}
+        {ready && <NoticeBody key={notice.id} notice={notice} files={files} place={place} onUploaded={refresh} />}
       </div>
     </div>
   )

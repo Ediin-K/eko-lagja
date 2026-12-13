@@ -5,4 +5,6 @@ import java.util.List;
 public interface ListNoticesUseCase {
 
 	List<NoticeView> list(Long neighbourhoodId);
+
+	List<NoticeView> listAll();
 }

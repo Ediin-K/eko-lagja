@@ -16,4 +16,6 @@ interface NoticeJpaRepository extends JpaRepository<NoticeJpaEntity, Long> {
 			""")
 	List<NoticeJpaEntity> findActiveFor(@Param("neighbourhoodId") Long neighbourhoodId,
 			@Param("today") LocalDate today);
+
+	List<NoticeJpaEntity> findByWithdrawnAtIsNullAndExpiresOnGreaterThanEqual(LocalDate today);
 }

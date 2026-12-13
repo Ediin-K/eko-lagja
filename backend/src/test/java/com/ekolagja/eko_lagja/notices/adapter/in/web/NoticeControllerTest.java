@@ -109,6 +109,25 @@ class NoticeControllerTest {
 	}
 
 	@Test
+	void onlyOfficialsListTheNoticesOfEveryNeighbourhood() throws Exception {
+		String oneNeighbourhood = noticeJson("Water cut").replace("\"neighbourhoodIds\": []", "\"neighbourhoodIds\": [7]");
+		Long id = idOf(mvc.perform(post("/api/notices").headers(OFFICIAL).contentType(MediaType.APPLICATION_JSON)
+				.content(oneNeighbourhood))
+				.andExpect(status().isCreated()));
+
+		mvc.perform(get("/api/notices"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[?(@.id == %d)]", id).isEmpty());
+		mvc.perform(get("/api/notices/all").headers(OFFICIAL))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[?(@.id == %d)]", id).isNotEmpty());
+		mvc.perform(get("/api/notices/all").headers(RESIDENT))
+				.andExpect(status().isForbidden())
+				.andExpect(jsonPath("$.error").value("NOT_ALLOWED"));
+		mvc.perform(get("/api/notices/all")).andExpect(status().isForbidden());
+	}
+
+	@Test
 	void residentsAndVisitorsCannotPublish() throws Exception {
 		mvc.perform(post("/api/notices").headers(RESIDENT).contentType(MediaType.APPLICATION_JSON)
 				.content(noticeJson("Water cut")))

@@ -84,6 +84,11 @@ class NoticeController {
 		return listNotices.list(neighbourhoodId);
 	}
 
+	@GetMapping("/all")
+	List<NoticeView> listAll() {
+		return listNotices.listAll();
+	}
+
 	@GetMapping("/{id}")
 	NoticeDetails get(@PathVariable Long id) {
 		return getNotice.get(id);
