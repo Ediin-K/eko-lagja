@@ -235,7 +235,6 @@ class HelpPostControllerTest {
 				Long first = post.getResponses().get(0).getId();
 				Long second = post.getResponses().get(1).getId();
 
-				// Both requests use the same version so every trial exercises optimistic locking.
 				CyclicBarrier loaded = new CyclicBarrier(2);
 				Future<MvcResult> left = clients.submit(() -> acceptFromSameVersion(post.getId(), first, loaded));
 				Future<MvcResult> right = clients.submit(() -> acceptFromSameVersion(post.getId(), second, loaded));

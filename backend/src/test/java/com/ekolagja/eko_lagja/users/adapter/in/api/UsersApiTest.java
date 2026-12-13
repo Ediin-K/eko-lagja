@@ -62,6 +62,14 @@ class UsersApiTest {
 	}
 
 	@Test
+	void onlyAResidentWithANeighbourhoodHasOne() {
+		assertThat(users.neighbourhoodOf(ARTA)).contains(CENTER);
+		assertThat(users.neighbourhoodOf(NEWCOMER)).isEmpty();
+		assertThat(users.neighbourhoodOf(OFFICIAL)).isEmpty();
+		assertThat(users.neighbourhoodOf(9999L)).isEmpty();
+	}
+
+	@Test
 	void everyNeighbourhoodMustExist() {
 		assertThat(users.neighbourhoodsExist(Set.of(CENTER, SUNNY_HILL))).isTrue();
 		assertThat(users.neighbourhoodsExist(Set.of(CENTER, 9999L))).isFalse();

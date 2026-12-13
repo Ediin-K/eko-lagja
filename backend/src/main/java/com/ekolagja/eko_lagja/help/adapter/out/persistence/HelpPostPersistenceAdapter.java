@@ -32,11 +32,9 @@ class HelpPostPersistenceAdapter implements HelpPosts {
 			return HelpPostMapper.toDomain(repository.saveAndFlush(HelpPostMapper.toNewEntity(post)));
 		}
 
-		// The application's transaction keeps the version from findById in the persistence context.
 		HelpPostJpaEntity entity = repository.findById(post.getId())
 				.orElseThrow(() -> new IllegalArgumentException("Cannot update a missing help post"));
 		if (entity.getStatus() == post.getStatus()) {
-			// Inserts and status changes on responses alone do not dirty the parent row.
 			entityManager.lock(entity, LockModeType.OPTIMISTIC_FORCE_INCREMENT);
 		}
 

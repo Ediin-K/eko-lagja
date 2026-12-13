@@ -2,6 +2,7 @@ package com.ekolagja.eko_lagja.help.adapter.out.shared;
 
 import java.util.Optional;
 
+import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -10,6 +11,7 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import com.ekolagja.eko_lagja.help.application.port.out.CurrentUser;
 
 @Component("helpStubCurrentUser")
+@Primary
 @Profile("dev & !prod")
 class StubCurrentUser implements CurrentUser {
 
