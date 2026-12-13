@@ -1,0 +1,20 @@
+package com.ekolagja.eko_lagja.help.adapter.out.shared;
+
+import java.util.Map;
+import java.util.Optional;
+
+import org.springframework.stereotype.Component;
+
+import com.ekolagja.eko_lagja.help.application.port.out.ResidentDirectory;
+
+@Component("helpStubResidentDirectory")
+class StubResidentDirectory implements ResidentDirectory {
+
+	// The two residents in the dev user switch share a neighbourhood for testing interactions.
+	private static final Map<Long, Long> NEIGHBOURHOODS = Map.of(1L, 1L, 2L, 1L, 3L, 2L, 4L, 1L, 5L, 2L);
+
+	@Override
+	public Optional<Long> neighbourhoodOf(Long residentId) {
+		return Optional.ofNullable(NEIGHBOURHOODS.get(residentId));
+	}
+}
