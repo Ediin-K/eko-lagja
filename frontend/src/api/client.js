@@ -45,9 +45,3 @@ export async function requestBlob(path, options = {}) {
   const res = await send(path, options)
   return res.blob()
 }
-
-export const noticesApi = {
-  list: () => request('/notices'),
-  create: (data) => request('/notices', { method: 'POST', body: JSON.stringify(data) }),
-  remove: (id) => request(`/notices/${id}`, { method: 'DELETE' }),
-}
