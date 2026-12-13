@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { cx } from '../common/cx'
-import { capitalize, formatRelative, formatTime, formatWeekdayDate } from '../common/format'
+import { formatDate, formatRelative } from '../common/format'
 import Icon from '../common/icons/Icon'
 import card from '../common/ui/FeedCard.module.css'
 import ModuleTag from '../common/ui/ModuleTag'
+import { localDay } from '../notices/noticeDisplay'
 import styles from './HomeCards.module.css'
 
 export default function NoticeCard({ notice, delay }) {
@@ -11,7 +13,7 @@ export default function NoticeCard({ notice, delay }) {
   const language = i18n.resolvedLanguage
 
   return (
-    <article className={cx(card.card, 'module-notices', 'rise')} style={{ '--delay': delay }}>
+    <article className={cx(card.card, styles.linked, 'module-notices', 'rise')} style={{ '--delay': delay }}>
       <div className={card.head}>
         <div className={card.tags}>
           <ModuleTag module="notices">{t('notice.tag')}</ModuleTag>
@@ -21,20 +23,18 @@ export default function NoticeCard({ notice, delay }) {
           {t('common:byMunicipality', { when: formatRelative(notice.publishedAt, language) })}
         </span>
       </div>
-      <h3 className={card.title}>{notice.title}</h3>
-      <p className={card.text}>{notice.content}</p>
-      {notice.startsAt && notice.endsAt && (
-        <p className={styles.timebox}>
-          <Icon name="schedule" size={20} />
-          <span>{capitalize(formatWeekdayDate(notice.startsAt, language))}</span>
-          <span className={styles.hours}>
-            {t('common:timeRange', {
-              start: formatTime(notice.startsAt, language),
-              end: formatTime(notice.endsAt, language),
-            })}
-          </span>
-        </p>
-      )}
+      <h3 className={card.title} lang="sq">
+        <Link to={`/notices/${notice.id}`} className={styles.titleLink}>
+          {notice.title}
+        </Link>
+      </h3>
+      <p className={cx(card.text, styles.excerpt)} lang="sq">
+        {notice.content}
+      </p>
+      <p className={styles.timebox}>
+        <Icon name="schedule" size={20} />
+        <span>{t('notice.validUntil', { date: formatDate(localDay(notice.expiresOn), language) })}</span>
+      </p>
     </article>
   )
 }

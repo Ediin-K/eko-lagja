@@ -25,7 +25,8 @@
   },
   "notice": {
     "tag": "Shpallje",
-    "urgent": "E rëndësishme"
+    "urgent": "E rëndësishme",
+    "validUntil": "Vlen deri më {{date}}"
   },
   "poll": {
     "tag": "Sondazh",

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useSession } from '../auth/session'
-import { getNotice, listAllNotices, listNeighbourhoods, listNotices } from './noticesApi'
+import { getNotice, listNeighbourhoods, listNoticesFor } from './noticesApi'
 
 function problemOf(error) {
   return error?.status === 404 || error?.status === 400 ? 'notFound' : 'failed'
@@ -48,15 +48,11 @@ export function useIsOfficial() {
 }
 
 export function useNoticeList() {
-  const official = useIsOfficial()
-  const neighbourhoodId = useSession()?.user?.neighbourhoodId ?? null
+  const user = useSession()?.user
   const load = useCallback(async () => {
-    const [notices, names] = await Promise.all([
-      official ? listAllNotices() : listNotices(neighbourhoodId),
-      neighbourhoodNames(),
-    ])
-    return { notices, place: { neighbourhoodId, names } }
-  }, [official, neighbourhoodId])
+    const [notices, names] = await Promise.all([listNoticesFor(user), neighbourhoodNames()])
+    return { notices, place: { neighbourhoodId: user?.neighbourhoodId ?? null, names } }
+  }, [user])
   return useLoaded(load)
 }
 

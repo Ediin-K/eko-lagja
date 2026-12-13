@@ -25,7 +25,8 @@
   },
   "notice": {
     "tag": "Notice",
-    "urgent": "Important"
+    "urgent": "Important",
+    "validUntil": "Valid until {{date}}"
   },
   "poll": {
     "tag": "Poll",

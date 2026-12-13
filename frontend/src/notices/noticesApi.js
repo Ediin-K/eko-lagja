@@ -9,6 +9,10 @@ export function listAllNotices() {
   return request('/notices/all')
 }
 
+export function listNoticesFor(user) {
+  return user?.role === 'OFFICIAL' ? listAllNotices() : listNotices(user?.neighbourhoodId)
+}
+
 export function getNotice(id) {
   return request(`/notices/${encodeURIComponent(id)}`)
 }

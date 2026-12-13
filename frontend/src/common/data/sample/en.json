@@ -3,12 +3,6 @@
     "firstName": "Arta",
     "neighbourhood": "Dardania"
   },
-  "notices": {
-    "41": {
-      "title": "Water cut",
-      "content": "Because of work on the network, water is cut on Agim Ramadani street and the streets nearby."
-    }
-  },
   "polls": {
     "8": {
       "question": "Where should the new playground go?",

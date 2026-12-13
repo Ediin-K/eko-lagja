@@ -1,7 +1,7 @@
 import { currentUser, request } from '../../api/client'
 import { getSession } from '../../auth/session'
 import { getComplaint, listComplaints } from '../../complaints/complaintsApi'
-import { getNotice } from '../../notices/noticesApi'
+import { getNotice, listNoticesFor } from '../../notices/noticesApi'
 import { TYPE_MODULE } from '../notifications/notificationsContext'
 import { sample, sampleTexts } from './sampleData'
 
@@ -61,10 +61,13 @@ export function markNotificationRead(notificationId) {
   return request(`/notifications/${encodeURIComponent(notificationId)}/read`, { method: 'POST' })
 }
 
-export async function getLatestNotice(language) {
-  const notice = sample.notices[0]
-  if (!notice) return null
-  return { ...notice, ...sampleTexts(language).notices[notice.id] }
+export async function getLatestNotice() {
+  try {
+    const [latest] = await listNoticesFor(getSession()?.user)
+    return latest ?? null
+  } catch {
+    return null
+  }
 }
 
 export async function getMyLatestComplaint() {
