@@ -8,6 +8,6 @@ public interface CastVoteUseCase {
 
     Vote castVote(
             UUID pollId,
-            UUID optionId
+            int optionIndex
     );
 }

@@ -65,7 +65,7 @@ function FeedEmpty() {
 
 export default function HomePage() {
   const { t, i18n } = useTranslation('home')
-  const { status, resident, notice, complaint, poll, helpPost, retry, updatePoll } = useHomeData(
+  const { status, resident, notice, complaint, poll, helpPost, retry } = useHomeData(
     i18n.resolvedLanguage,
   )
   const feedTitleId = useId()
@@ -99,7 +99,7 @@ export default function HomePage() {
             <div className={styles.feed}>
               {notice && <NoticeCard notice={notice} delay={4} />}
               {complaint && <MyComplaintCard complaint={complaint} delay={5} />}
-              {poll && <PollCard poll={poll} onPollChange={updatePoll} delay={6} />}
+              {poll && <PollCard poll={poll} delay={6} />}
               {helpPost && <HelpCard post={helpPost} delay={7} />}
             </div>
           )}

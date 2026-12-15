@@ -16,6 +16,7 @@ import NoticeDetailPage from './notices/detail/NoticeDetailPage'
 import NoticeFormPage from './notices/form/NoticeFormPage'
 import NoticesListPage from './notices/list/NoticesListPage'
 import SettingsPage from './settings/SettingsPage'
+import PollsPage from './polls/PollsPage'
 
 export default function App() {
   const session = useSession()
@@ -39,7 +40,7 @@ export default function App() {
             <Route path="notices/:id/edit" element={<NoticeFormPage key="edit" />} />
             <Route path="admin/officials" element={<OfficialsPage />} />
           </Route>
-          <Route path="polls" element={<PlaceholderPage key="polls" titleKey="common:modules.polls" />} />
+          <Route path="polls" element={<PollsPage />} />
           <Route path="help" element={<PlaceholderPage key="help" titleKey="common:modules.help" />} />
           <Route
             path="*"

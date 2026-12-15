@@ -4,4 +4,8 @@ public interface CurrentUser {
 
     String getCurrentResidentId();
 
+    boolean isAuthenticated();
+
+    boolean isOfficial();
+
 }

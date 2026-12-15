@@ -16,6 +16,9 @@ import org.junit.jupiter.api.Test;
 import com.ekolagja.eko_lagja.polls.application.port.out.CurrentUser;
 import com.ekolagja.eko_lagja.polls.application.port.out.Polls;
 import com.ekolagja.eko_lagja.polls.application.port.out.ResidentDirectory;
+import com.ekolagja.eko_lagja.polls.application.port.in.NotAllowedException;
+import com.ekolagja.eko_lagja.polls.application.port.in.PollConflictException;
+import com.ekolagja.eko_lagja.polls.application.port.in.PollNotFoundException;
 import com.ekolagja.eko_lagja.polls.domain.Poll;
 import com.ekolagja.eko_lagja.polls.domain.PollOption;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
@@ -32,6 +35,11 @@ class PollsServiceTest {
         }
 
         @Override
+        public List<Poll> findAll() {
+            return List.copyOf(storage.values());
+        }
+
+        @Override
         public Poll save(Poll poll) {
             storage.put(poll.getId(), poll);
             return poll;
@@ -43,6 +51,12 @@ class PollsServiceTest {
         public String getCurrentResidentId() {
             return "resident-1";
         }
+
+        @Override
+        public boolean isAuthenticated() { return true; }
+
+        @Override
+        public boolean isOfficial() { return true; }
     }
 
     private static class FakeResidentDirectory implements ResidentDirectory {
@@ -103,7 +117,7 @@ class PollsServiceTest {
 
         Vote vote = service.castVote(
                 poll.getId(),
-                poll.getOptions().get(0).getId()
+                0
         );
 
         assertNotNull(vote);
@@ -122,8 +136,8 @@ class PollsServiceTest {
         );
 
         assertThrows(
-                IllegalArgumentException.class,
-                () -> service.castVote(UUID.randomUUID(), UUID.randomUUID())
+                PollNotFoundException.class,
+                () -> service.castVote(UUID.randomUUID(), 0)
         );
     }
 
@@ -145,7 +159,16 @@ class PollsServiceTest {
 
         fakePolls.save(poll);
 
-        CurrentUser unknownUser = () -> "unknown-resident";
+        CurrentUser unknownUser = new CurrentUser() {
+            @Override
+            public String getCurrentResidentId() { return "unknown-resident"; }
+
+            @Override
+            public boolean isAuthenticated() { return true; }
+
+            @Override
+            public boolean isOfficial() { return false; }
+        };
 
         ResidentDirectory residentDirectory = residentId -> false;
 
@@ -156,10 +179,10 @@ class PollsServiceTest {
         );
 
         assertThrows(
-                IllegalArgumentException.class,
+                NotAllowedException.class,
                 () -> service.castVote(
                         poll.getId(),
-                        poll.getOptions().get(0).getId()
+                        0
                 )
         );
     }
@@ -189,7 +212,7 @@ class PollsServiceTest {
         );
 
         assertThrows(
-                IllegalStateException.class,
+                PollConflictException.class,
                 () -> service.getPollResults(poll.getId())
         );
     }
