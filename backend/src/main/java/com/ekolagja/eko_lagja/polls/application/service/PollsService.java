@@ -1,7 +1,6 @@
 package com.ekolagja.eko_lagja.polls.application.service;
 
 import java.time.LocalDateTime;
-import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -80,7 +79,7 @@ public class PollsService implements CreatePollUseCase, CastVoteUseCase, GetPoll
         );
 
         Poll saved = polls.save(poll);
-        events.publishEvent(new PollOpened(saved.getId(), saved.getQuestion(), Instant.now()));
+        events.publishEvent(new PollOpened(saved.getId(), saved.getQuestion(), LocalDateTime.now()));
         return saved;
     }
 
