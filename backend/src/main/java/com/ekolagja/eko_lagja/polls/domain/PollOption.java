@@ -13,6 +13,9 @@ public class PollOption {
         if (text == null || text.isBlank()) {
             throw new IllegalArgumentException("Option text cannot be empty.");
         }
+        if (text.trim().length() > 255) {
+            throw new IllegalArgumentException("Option text is too long.");
+        }
 
         this.id = UUID.randomUUID();
         this.text = text.trim();
@@ -27,6 +30,9 @@ public class PollOption {
 
         if (text == null || text.isBlank()) {
             throw new IllegalArgumentException("Option text cannot be empty.");
+        }
+        if (text.trim().length() > 255) {
+            throw new IllegalArgumentException("Option text is too long.");
         }
 
         this.id = id;

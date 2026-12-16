@@ -1,0 +1,45 @@
+{
+  "title": "Sondazhet",
+  "lead": "Jep mendimin tënd për çështjet e lagjes.",
+  "loading": "Po ngarkohen sondazhet…",
+  "retry": "Provo përsëri",
+  "open": "I hapur",
+  "closed": "I mbyllur",
+  "upcoming": "Nuk ka filluar",
+  "ends": "Mbyllet më {{date}}",
+  "starts": "Fillon më {{date}}",
+  "ended": "U mbyll më {{date}}",
+  "notStarted": "Sondazhi nuk ka filluar ende.",
+  "chooseOption": "Zgjidh një përgjigje për: {{question}}",
+  "votes": "{{count}} vota",
+  "vote": "Voto",
+  "voting": "Po ruhet…",
+  "loginToVote": "Hyr për të votuar",
+  "results": { "refresh": "Shfaq rezultatet" },
+  "create": {
+    "title": "Krijo sondazh",
+    "question": "Pyetja",
+    "description": "Përshkrimi",
+    "anonymous": "Votimi anonim",
+    "starts": "Fillon",
+    "ends": "Mbyllet",
+    "options": "Përgjigjet",
+    "option": "Përgjigjja {{number}}",
+    "addOption": "Shto përgjigje",
+    "saving": "Po ruhet…",
+    "submit": "Publiko sondazhin"
+  },
+  "empty": { "title": "Nuk ka sondazhe", "body": "Sondazhet e reja do të shfaqen këtu." },
+  "errors": {
+    "load": "Sondazhet nuk u ngarkuan. Kontrollo lidhjen dhe provo përsëri.",
+    "forbidden": "Nuk ke leje për ta krijuar këtë sondazh.",
+    "invalid": "Kontrollo pyetjen, datat dhe të paktën dy përgjigje."
+  },
+  "messages": {
+    "voted": "Faleminderit, vota u regjistrua.",
+    "forbidden": "Duhet të jesh banor i kyçur për të votuar.",
+    "conflict": "Ke votuar tashmë ose sondazhi është mbyllur.",
+    "failed": "Veprimi dështoi. Provo përsëri.",
+    "resultsPending": "Rezultatet shfaqen pasi të mbyllet sondazhi."
+  }
+}

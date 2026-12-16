@@ -18,15 +18,6 @@ const ITEM_DETAILS = {
   },
 }
 
-function pollWithTexts(poll, language) {
-  const texts = sampleTexts(language).polls[poll.id]
-  return {
-    ...poll,
-    question: texts.question,
-    options: poll.options.map((option) => ({ ...option, text: texts.options[option.id] })),
-  }
-}
-
 export async function getCurrentResident() {
   const user = getSession()?.user
   if (!user) return null
@@ -82,18 +73,19 @@ export async function getMyLatestComplaint() {
   }
 }
 
-export async function getOpenPoll(language) {
-  const poll = sample.polls[0]
-  return poll ? pollWithTexts(poll, language) : null
-}
-
-export async function voteInPoll(pollId, optionId, language) {
-  const poll = sample.polls.find((item) => item.id === pollId)
-  const option = poll?.options.find((item) => item.id === optionId)
-  if (!option || poll.myVote != null) throw new Error('VOTE_NOT_ALLOWED')
-  option.votes += 1
-  poll.myVote = optionId
-  return pollWithTexts(poll, language)
+export async function getOpenPoll() {
+  try {
+    const now = Date.now()
+    const polls = await request('/polls')
+    const poll = polls.find((item) => new Date(item.startDate).getTime() <= now && new Date(item.endDate).getTime() > now)
+    return poll ? {
+      ...poll,
+      closesAt: poll.endDate,
+      options: poll.options.map((option) => ({ ...option, votes: option.voteCount })),
+    } : null
+  } catch {
+    return null
+  }
 }
 
 export async function getLatestHelpPost(language) {

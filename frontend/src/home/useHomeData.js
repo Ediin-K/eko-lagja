@@ -36,9 +36,5 @@ export function useHomeData(language) {
     setAttempt((count) => count + 1)
   }, [])
 
-  const updatePoll = useCallback((poll) => {
-    setState((current) => ({ ...current, poll }))
-  }, [])
-
-  return { ...state, retry, updatePoll }
+  return { ...state, retry }
 }

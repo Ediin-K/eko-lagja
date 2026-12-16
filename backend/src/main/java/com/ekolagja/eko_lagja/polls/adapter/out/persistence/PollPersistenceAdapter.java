@@ -1,8 +1,10 @@
 package com.ekolagja.eko_lagja.polls.adapter.out.persistence;
 
 import org.springframework.stereotype.Component;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import com.ekolagja.eko_lagja.polls.application.port.out.Polls;
+import com.ekolagja.eko_lagja.polls.application.port.in.PollConflictException;
 import com.ekolagja.eko_lagja.polls.adapter.out.persistence.entity.PollEntity;
 import com.ekolagja.eko_lagja.polls.adapter.out.persistence.entity.PollOptionEntity;
 import com.ekolagja.eko_lagja.polls.adapter.out.persistence.entity.VoteEntity;
@@ -12,6 +14,7 @@ import com.ekolagja.eko_lagja.polls.domain.PollOption;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
 
 import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -60,6 +63,13 @@ public class PollPersistenceAdapter implements Polls {
     }
 
     @Override
+    public List<Poll> findAll() {
+        return pollRepository.findAllByOrderByStartDateDesc().stream()
+                .map(entity -> findById(entity.getId()).orElseThrow())
+                .toList();
+    }
+
+    @Override
     public Poll save(Poll poll) {
 
         PollEntity entity = new PollEntity(
@@ -102,7 +112,11 @@ public class PollPersistenceAdapter implements Polls {
             entity.addVote(voteEntity);
         });
 
-        pollRepository.save(entity);
+        try {
+            pollRepository.saveAndFlush(entity);
+        } catch (DataIntegrityViolationException exception) {
+            throw new PollConflictException("ALREADY_VOTED");
+        }
 
         return poll;
     }

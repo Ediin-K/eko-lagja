@@ -12,4 +12,14 @@ public class AuthenticatedCurrentUser implements CurrentUser {
     public String getCurrentResidentId() {
         return AuthenticatedUser.current().map(user -> String.valueOf(user.id())).orElse(null);
     }
+
+    @Override
+    public boolean isAuthenticated() {
+        return AuthenticatedUser.current().isPresent();
+    }
+
+    @Override
+    public boolean isOfficial() {
+        return AuthenticatedUser.current().filter(user -> user.hasRole("OFFICIAL")).isPresent();
+    }
 }

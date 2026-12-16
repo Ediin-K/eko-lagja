@@ -34,6 +34,7 @@
     "voters_one": "{{number}} votues",
     "voters_other": "{{number}} votues",
     "vote": "Voto",
+    "login": "Hyr për të votuar",
     "chooseFirst": "Zgjidh një përgjigje para se të votosh.",
     "thanks": "Faleminderit, vota u regjistrua",
     "failed": "Vota nuk u regjistrua. Provo përsëri.",

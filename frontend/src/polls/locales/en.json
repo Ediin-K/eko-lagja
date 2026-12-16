@@ -1,0 +1,45 @@
+{
+  "title": "Polls",
+  "lead": "Share your view on neighbourhood questions.",
+  "loading": "Loading polls…",
+  "retry": "Try again",
+  "open": "Open",
+  "closed": "Closed",
+  "upcoming": "Not started",
+  "ends": "Closes {{date}}",
+  "starts": "Starts {{date}}",
+  "ended": "Closed {{date}}",
+  "notStarted": "This poll has not started yet.",
+  "chooseOption": "Choose an answer for: {{question}}",
+  "votes": "{{count}} votes",
+  "vote": "Vote",
+  "voting": "Saving…",
+  "loginToVote": "Sign in to vote",
+  "results": { "refresh": "Show results" },
+  "create": {
+    "title": "Create a poll",
+    "question": "Question",
+    "description": "Description",
+    "anonymous": "Anonymous voting",
+    "starts": "Starts",
+    "ends": "Closes",
+    "options": "Answers",
+    "option": "Answer {{number}}",
+    "addOption": "Add answer",
+    "saving": "Saving…",
+    "submit": "Publish poll"
+  },
+  "empty": { "title": "No polls yet", "body": "New polls will appear here." },
+  "errors": {
+    "load": "Polls could not be loaded. Check your connection and try again.",
+    "forbidden": "You are not allowed to create this poll.",
+    "invalid": "Check the question, dates, and at least two answers."
+  },
+  "messages": {
+    "voted": "Thank you, your vote was recorded.",
+    "forbidden": "You must be a signed in resident to vote.",
+    "conflict": "You have already voted or this poll has closed.",
+    "failed": "The action failed. Try again.",
+    "resultsPending": "Results appear after the poll closes."
+  }
+}

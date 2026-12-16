@@ -29,6 +29,9 @@ public class Poll {
         if (question == null || question.isBlank()) {
             throw new IllegalArgumentException("Poll question cannot be empty.");
         }
+        if (question.trim().length() > 255 || (description != null && description.length() > 255)) {
+            throw new IllegalArgumentException("Poll text is too long.");
+        }
 
         if (startDate == null || endDate == null) {
             throw new IllegalArgumentException("Poll dates cannot be null.");
@@ -69,6 +72,9 @@ public class Poll {
 
         if (question == null || question.isBlank()) {
             throw new IllegalArgumentException("Poll question cannot be empty.");
+        }
+        if (question.trim().length() > 255 || (description != null && description.length() > 255)) {
+            throw new IllegalArgumentException("Poll text is too long.");
         }
 
         if (startDate == null || endDate == null) {
@@ -132,7 +138,7 @@ public class Poll {
     }
 
     public boolean isOpen(LocalDateTime now) {
-        return !now.isBefore(startDate) && !now.isAfter(endDate);
+        return !now.isBefore(startDate) && now.isBefore(endDate);
     }
 
     public int getVoteCountForOption(UUID optionId) {
