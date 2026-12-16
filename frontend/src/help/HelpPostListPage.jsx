@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { getHelpText, helpLanguage } from './helpText'
 import { listHelpPosts } from './helpApi'
 import { HELP_STATUSES, HELP_TYPES } from './helpOptions'
@@ -16,6 +16,7 @@ function readPage(value) {
 
 export default function HelpPostListPage() {
   const [params, setParams] = useSearchParams()
+  const { state } = useLocation()
   const language = helpLanguage(params)
   const t = (key, values) => getHelpText(language, key, values)
   const date = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'long' })
@@ -52,6 +53,12 @@ export default function HelpPostListPage() {
         <h1 id="help-heading">{t('list.title')}</h1>
         <p>{t('list.intro')}</p>
       </header>
+      {error?.status !== 403 && (
+        <Link className={styles.button + ' ' + styles.primary} to={{ pathname: '/help/new', search: params.toString() }}>
+          {t('actions.newPost')}
+        </Link>
+      )}
+      {state?.published && <p className={styles.feedback} role="status">{t('form.published')}</p>}
       <div className={styles.filters}>
         <label className={styles.field}>
           {t('fields.type')}
