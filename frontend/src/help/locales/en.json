@@ -1,0 +1,50 @@
+{
+  "list": {
+    "title": "Neighbourly help",
+    "intro": "Ask for or offer help among neighbours in your neighbourhood.",
+    "allTypes": "All types",
+    "loading": "Loading posts…",
+    "empty": "No posts match these filters.",
+    "emptyPage": "There are no posts on this page.",
+    "results": "Help posts",
+    "responses": {
+      "zero": "No responses",
+      "one": "{{number}} response",
+      "other": "{{number}} responses"
+    }
+  },
+  "fields": {
+    "type": "Post type",
+    "status": "Status"
+  },
+  "types": {
+    "REQUEST": "Request for help",
+    "OFFER": "Offer of help"
+  },
+  "statuses": {
+    "OPEN": "Open",
+    "IN_PROGRESS": "In progress",
+    "CLOSED": "Closed"
+  },
+  "actions": {
+    "retry": "Try again"
+  },
+  "pager": {
+    "label": "Post pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{number}}"
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again.",
+    "required": "Complete this field.",
+    "NOT_ALLOWED": "You do not have permission for this action. Check your account and neighbourhood.",
+    "NOT_FOUND": "The post was not found.",
+    "INVALID_HELP_POST": "Check the details and try again.",
+    "INVALID_REQUEST": "The request was invalid.",
+    "HELP_POST_NOT_OPEN": "The post is no longer open for responses or decisions on them.",
+    "RESPONSE_NOT_ALLOWED": "This response cannot be saved or changed.",
+    "RESPONSE_NOT_OFFERED": "This response is no longer pending.",
+    "CONFLICT": "The post changed in the meantime. Check its status and try again if the action is still available."
+  }
+}
