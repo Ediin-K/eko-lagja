@@ -1,16 +1,14 @@
 package com.ekolagja.eko_lagja.polls.adapter.in.web;
 
-import java.util.UUID;
-
 public class VoteRequest {
 
-    private UUID optionId;
+    private Integer optionIndex;
 
-    public UUID getOptionId() {
-        return optionId;
+    public Integer getOptionIndex() {
+        return optionIndex;
     }
 
-    public void setOptionId(UUID optionId) {
-        this.optionId = optionId;
+    public void setOptionIndex(Integer optionIndex) {
+        this.optionIndex = optionIndex;
     }
 }

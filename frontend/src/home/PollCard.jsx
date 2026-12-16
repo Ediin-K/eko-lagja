@@ -1,16 +1,17 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { currentUser } from '../api/client'
 import { cx } from '../common/cx'
-import { voteInPoll } from '../common/data/summaries'
 import { MODULES } from '../common/modules'
 import { formatNumber, formatPercent, formatRelative } from '../common/format'
 import Icon from '../common/icons/Icon'
 import card from '../common/ui/FeedCard.module.css'
 import ModuleTag from '../common/ui/ModuleTag'
+import { voteInPoll } from '../polls/pollsApi'
 import styles from './HomeCards.module.css'
 
-export default function PollCard({ poll, onPollChange, delay }) {
+export default function PollCard({ poll, delay }) {
   const { t, i18n } = useTranslation('home')
   const language = i18n.resolvedLanguage
   const [selected, setSelected] = useState(null)
@@ -21,8 +22,9 @@ export default function PollCard({ poll, onPollChange, delay }) {
   const questionId = useId()
   const problemId = useId()
   const groupName = useId()
-  const voted = poll.myVote != null
-  const total = poll.options.reduce((sum, option) => sum + option.votes, 0)
+  const voted = justVoted
+  const total = poll.options.reduce((sum, option) => sum + (option.votes ?? 0), 0)
+  const hasResults = poll.options.some((option) => Number.isInteger(option.votes))
 
   useEffect(() => {
     if (justVoted) thanksRef.current?.focus()
@@ -36,9 +38,8 @@ export default function PollCard({ poll, onPollChange, delay }) {
     setProblem(null)
     setSaving(true)
     try {
-      const updated = await voteInPoll(poll.id, selected, language)
+      await voteInPoll(poll.id, selected)
       setJustVoted(true)
-      onPollChange(updated)
     } catch {
       setProblem('failed')
     } finally {
@@ -65,20 +66,20 @@ export default function PollCard({ poll, onPollChange, delay }) {
         aria-labelledby={questionId}
         aria-describedby={problem ? problemId : undefined}
       >
-        {poll.options.map((option) => {
+        {poll.options.map((option, index) => {
           const percent = total ? Math.round((option.votes * 100) / total) : 0
-          const checked = voted ? poll.myVote === option.id : selected === option.id
+          const checked = selected === index
           return (
-            <label key={option.id} className={cx(styles.option, voted && styles.optionVoted)}>
+            <label key={index} className={cx(styles.option, voted && styles.optionVoted)}>
               <input
                 type="radio"
                 name={groupName}
-                value={option.id}
+                value={index}
                 checked={checked}
                 disabled={voted}
-                onChange={() => choose(option.id)}
+                onChange={() => choose(index)}
               />
-              {voted && (
+              {voted && hasResults && (
                 <span
                   className={cx(styles.fill, justVoted && styles.fillGrow)}
                   style={{ width: `${percent}%` }}
@@ -87,7 +88,7 @@ export default function PollCard({ poll, onPollChange, delay }) {
               )}
               <span className={styles.radio} aria-hidden="true" />
               <span className={styles.optionText}>{option.text}</span>
-              {voted && <span className={styles.percent}>{formatPercent(percent, language)}</span>}
+              {voted && hasResults && <span className={styles.percent}>{formatPercent(percent, language)}</span>}
             </label>
           )
         })}
@@ -96,18 +97,20 @@ export default function PollCard({ poll, onPollChange, delay }) {
         {problem && t(`poll.${problem}`)}
       </p>
       <div className={card.foot}>
-        <span className={card.when}>
+        {hasResults && <span className={card.when}>
           {t('poll.voters', { count: total, number: formatNumber(total, language) })}
-        </span>
+        </span>}
         {voted ? (
           <p ref={thanksRef} tabIndex={-1} className={styles.thanks}>
             <Icon name="check" size={20} />
             {t('poll.thanks')}
           </p>
-        ) : (
+        ) : currentUser()?.role === 'RESIDENT' ? (
           <button type="button" className={cx(card.button, card.solid)} onClick={vote} disabled={saving}>
             {t('poll.vote')}
           </button>
+        ) : (
+          <Link to="/login" className={cx(card.button, card.outline)}>{t('poll.login')}</Link>
         )}
       </div>
       <Link to={MODULES.polls.path} className={cx(card.button, card.outline)}>

@@ -34,6 +34,7 @@
     "voters_one": "{{number}} voter",
     "voters_other": "{{number}} voters",
     "vote": "Vote",
+    "login": "Sign in to vote",
     "chooseFirst": "Choose an answer before you vote.",
     "thanks": "Thanks, your vote is in",
     "failed": "Your vote was not saved. Try again.",
