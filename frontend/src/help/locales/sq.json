@@ -1,0 +1,50 @@
+{
+  "list": {
+    "title": "Ndihma fqinjësore",
+    "intro": "Kërko ose ofro ndihmë mes fqinjëve në lagjen tënde.",
+    "allTypes": "Të gjitha llojet",
+    "loading": "Po ngarkohen postimet…",
+    "empty": "Nuk ka postime që përputhen me filtrat.",
+    "emptyPage": "Nuk ka postime në këtë faqe.",
+    "results": "Postimet për ndihmë",
+    "responses": {
+      "zero": "Pa përgjigje",
+      "one": "{{number}} përgjigje",
+      "other": "{{number}} përgjigje"
+    }
+  },
+  "fields": {
+    "type": "Lloji i postimit",
+    "status": "Gjendja"
+  },
+  "types": {
+    "REQUEST": "Kërkesë për ndihmë",
+    "OFFER": "Ofertë për ndihmë"
+  },
+  "statuses": {
+    "OPEN": "I hapur",
+    "IN_PROGRESS": "Në proces",
+    "CLOSED": "I mbyllur"
+  },
+  "actions": {
+    "retry": "Provo përsëri"
+  },
+  "pager": {
+    "label": "Faqet e postimeve",
+    "previous": "Mbrapa",
+    "next": "Para",
+    "page": "Faqja {{number}}"
+  },
+  "errors": {
+    "generic": "Ndodhi një gabim. Provo përsëri.",
+    "required": "Plotëso këtë fushë.",
+    "NOT_ALLOWED": "Nuk ke leje për këtë veprim. Kontrollo llogarinë dhe lagjen tënde.",
+    "NOT_FOUND": "Postimi nuk u gjet.",
+    "INVALID_HELP_POST": "Kontrollo të dhënat dhe provo përsëri.",
+    "INVALID_REQUEST": "Kërkesa nuk ishte e vlefshme.",
+    "HELP_POST_NOT_OPEN": "Postimi nuk është më i hapur për përgjigje ose vendime mbi to.",
+    "RESPONSE_NOT_ALLOWED": "Kjo përgjigje nuk mund të ruhet ose të ndryshohet.",
+    "RESPONSE_NOT_OFFERED": "Kjo përgjigje nuk është më në pritje.",
+    "CONFLICT": "Postimi ndryshoi ndërkohë. Kontrollo gjendjen dhe provo përsëri nëse veprimi është ende i mundur."
+  }
+}

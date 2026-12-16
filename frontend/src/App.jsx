@@ -11,6 +11,7 @@ import CategoriesPage from './complaints/categories/CategoriesPage'
 import ComplaintDetailPage from './complaints/detail/ComplaintDetailPage'
 import ComplaintsListPage from './complaints/list/ComplaintsListPage'
 import ReportProblemPage from './complaints/report/ReportProblemPage'
+import HelpPostListPage from './help/HelpPostListPage'
 import HomePage from './home/HomePage'
 import NoticeDetailPage from './notices/detail/NoticeDetailPage'
 import NoticeFormPage from './notices/form/NoticeFormPage'
@@ -38,9 +39,9 @@ export default function App() {
             <Route path="notices/new" element={<NoticeFormPage key="new" />} />
             <Route path="notices/:id/edit" element={<NoticeFormPage key="edit" />} />
             <Route path="admin/officials" element={<OfficialsPage />} />
+            <Route path="help" element={<HelpPostListPage />} />
           </Route>
           <Route path="polls" element={<PlaceholderPage key="polls" titleKey="common:modules.polls" />} />
-          <Route path="help" element={<PlaceholderPage key="help" titleKey="common:modules.help" />} />
           <Route
             path="*"
             element={
