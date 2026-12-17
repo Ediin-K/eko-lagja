@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.ConcurrencyFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -39,6 +40,7 @@ import com.ekolagja.eko_lagja.help.domain.HelpPostStatus;
 import com.ekolagja.eko_lagja.help.domain.HelpPostType;
 import com.ekolagja.eko_lagja.help.domain.HelpResponse;
 import com.ekolagja.eko_lagja.help.domain.HelpResponseStatus;
+import com.ekolagja.eko_lagja.shared.events.HelpPostResponseCreated;
 
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:help-rest")
 @AutoConfigureMockMvc
@@ -73,11 +75,15 @@ class HelpPostControllerTest {
 	@Autowired
 	private PlatformTransactionManager transactionManager;
 
+	@Autowired
+	private ApplicationEventPublisher events;
+
 	private final List<Long> postIds = new ArrayList<>();
 
 	@AfterEach
 	void removePosts() {
 		for (Long id : postIds) {
+			jdbc.update("delete from notifications where type = 'HELP_RESPONSE' and item_id = ?", id);
 			jdbc.update("delete from help_responses where help_post_id = ?", id);
 			jdbc.update("delete from help_posts where id = ?", id);
 		}
@@ -224,6 +230,62 @@ class HelpPostControllerTest {
 				.andExpectAll(status().isNotFound(), jsonPath("$.error").value("NOT_FOUND"));
 		mvc.perform(get(API + "/{id}", Long.MAX_VALUE).headers(AUTHOR))
 				.andExpectAll(status().isNotFound(), jsonPath("$.error").value("NOT_FOUND"));
+	}
+
+	@Test
+	void aSavedResponseCreatesOneUnreadNotificationForTheAuthor() throws Exception {
+		long id = publish(AUTHOR, REQUEST);
+		respond(id, NEIGHBOUR, MESSAGE);
+		mvc.perform(post(API + "/{id}/responses", id).headers(NEIGHBOUR)
+						.contentType(MediaType.APPLICATION_JSON).content(MESSAGE))
+				.andExpect(status().isConflict());
+
+		mvc.perform(get("/api/notifications"))
+				.andExpectAll(status().isForbidden(), jsonPath("$.error").value("NOT_ALLOWED"));
+
+		MvcResult result = mvc.perform(get("/api/notifications").headers(AUTHOR))
+				.andExpectAll(status().isOk(), header().string("Cache-Control", "no-store"),
+						jsonPath("$.items.length()").value(1),
+						jsonPath("$.items[0].type").value("HELP_RESPONSE"), jsonPath("$.items[0].itemId").value(id),
+						jsonPath("$.items[0].read").value(false), jsonPath("$.unreadCount").value(1))
+				.andReturn();
+		Number notificationId = JsonPath.read(result.getResponse().getContentAsString(), "$.items[0].id");
+		mvc.perform(get("/api/notifications").headers(NEIGHBOUR))
+				.andExpectAll(status().isOk(), jsonPath("$.items").isEmpty());
+		mvc.perform(post("/api/notifications/{id}/read", notificationId).headers(NEIGHBOUR))
+				.andExpect(status().isNotFound());
+		mvc.perform(post("/api/notifications/{id}/read", notificationId).headers(AUTHOR))
+				.andExpect(status().isNoContent());
+		mvc.perform(get("/api/notifications").headers(AUTHOR))
+				.andExpectAll(status().isOk(), jsonPath("$.items[0].read").value(true), jsonPath("$.unreadCount").value(0));
+	}
+
+	@Test
+	void rolledBackResponseDoesNotLeaveANotification() throws Exception {
+		long id = publish(AUTHOR, REQUEST);
+		new TransactionTemplate(transactionManager).executeWithoutResult(transaction -> {
+			try {
+				respond(id, NEIGHBOUR, MESSAGE);
+			} catch (Exception ex) {
+				throw new IllegalStateException("Could not create the response within the test transaction", ex);
+			}
+			assertThat(jdbc.queryForObject("select count(*) from notifications where item_id = ?",
+					Long.class, id)).isZero();
+			transaction.setRollbackOnly();
+		});
+		assertThat(posts.findById(id).orElseThrow().getResponses()).isEmpty();
+		mvc.perform(get("/api/notifications").headers(AUTHOR))
+				.andExpectAll(status().isOk(), jsonPath("$.items").isEmpty());
+	}
+
+	@Test
+	void helpEventOutsideAResponseTransactionDoesNotNotify() throws Exception {
+		long id = publish(AUTHOR, REQUEST);
+
+		events.publishEvent(new HelpPostResponseCreated(id, 1L));
+
+		mvc.perform(get("/api/notifications").headers(AUTHOR))
+				.andExpectAll(status().isOk(), jsonPath("$.items").isEmpty());
 	}
 
 	@Test
