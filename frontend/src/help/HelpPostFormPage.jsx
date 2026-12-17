@@ -5,19 +5,25 @@ import { HELP_TYPES } from './helpOptions'
 import { getHelpText, helpLanguage } from './helpText'
 import styles from './Help.module.css'
 
-const TEXT_FIELDS = ['title', 'category', 'description']
+const TEXT_FIELDS = ['category', 'title', 'description']
+const FORM_FIELDS = ['type', ...TEXT_FIELDS]
 
 export default function HelpPostFormPage() {
   const [params] = useSearchParams()
   const language = helpLanguage(params)
   const t = (key) => getHelpText(language, key)
   const navigate = useNavigate()
+  const heading = useRef(null)
   const active = useRef(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const [invalid, setInvalid] = useState([])
+  const serverField = FORM_FIELDS.includes(error?.field) ? error.field : null
 
-  useEffect(() => () => active.current?.abort(), [])
+  useEffect(() => {
+    heading.current?.focus()
+    return () => active.current?.abort()
+  }, [])
 
   async function submit(event) {
     event.preventDefault()
@@ -39,10 +45,15 @@ export default function HelpPostFormPage() {
     active.current = controller
     setBusy(true)
     try {
-      await publishHelpPost(post, controller.signal)
-      if (!controller.signal.aborted) navigate({ pathname: '/help', search: language === 'en' ? '?lang=en' : '' }, { replace: true, state: { published: true } })
+      const { id } = await publishHelpPost(post, controller.signal)
+      if (!controller.signal.aborted) {
+        navigate({ pathname: '/help/' + id, search: params.toString() }, { replace: true, state: { published: true } })
+      }
     } catch (problem) {
-      if (!controller.signal.aborted) setError(problem)
+      if (!controller.signal.aborted) {
+        setError(problem)
+        if (FORM_FIELDS.includes(problem.field)) form.elements.namedItem(problem.field)?.focus()
+      }
     } finally {
       active.current = null
       if (!controller.signal.aborted) setBusy(false)
@@ -50,7 +61,7 @@ export default function HelpPostFormPage() {
   }
 
   function fieldProps(field) {
-    const marked = invalid.includes(field) || error?.field === field
+    const marked = invalid.includes(field) || serverField === field
     return {
       id: 'help-' + field,
       name: field,
@@ -61,32 +72,33 @@ export default function HelpPostFormPage() {
   }
 
   function fieldError(field) {
-    if (invalid.includes(field) || error?.field === field) {
-      return <span id={field + '-problem'} className={styles.fieldError} role="alert">{t('errors.required')}</span>
-    }
-    return null
+    const missing = invalid.includes(field)
+    if (!missing && serverField !== field) return null
+    const message = missing ? 'errors.required' : 'errors.invalidField'
+    return <span id={field + '-problem'} className={styles.fieldError} role="alert">{t(message)}</span>
   }
 
   function clearFieldError(event) {
     const field = event.target.name
     setInvalid((fields) => fields.filter((item) => item !== field))
-    if (error?.field === field) setError(null)
+    if (serverField === field) setError(null)
   }
 
   return (
     <section className={styles.page} lang={language} aria-labelledby="help-form-heading">
       <title>{t('form.title')}</title>
       <header className={styles.heading}>
-        <h1 id="help-form-heading">{t('form.title')}</h1>
+        <h1 ref={heading} id="help-form-heading" tabIndex={-1}>{t('form.title')}</h1>
       </header>
       <form className={styles.form} onSubmit={submit} onChange={clearFieldError} noValidate aria-busy={busy}>
         <div className={styles.formFields}>
-          <label className={styles.field}>
-            {t('fields.type')}
-            <select name="type" defaultValue="REQUEST">
+          <div className={styles.field}>
+            <label htmlFor="help-type">{t('fields.type')}</label>
+            <select {...fieldProps('type')} defaultValue="REQUEST">
               {HELP_TYPES.map((type) => <option key={type} value={type}>{t('types.' + type)}</option>)}
             </select>
-          </label>
+            {fieldError('type')}
+          </div>
           <div className={styles.field}>
             <label htmlFor="help-category">{t('fields.category')}</label>
             <input {...fieldProps('category')} />
@@ -103,7 +115,7 @@ export default function HelpPostFormPage() {
             {fieldError('description')}
           </div>
         </div>
-        {error && <p className={styles.fieldError} role="alert">{t('errors.' + error.code) || t('errors.generic')}</p>}
+        {error && !serverField && <p className={styles.fieldError} role="alert">{t('errors.' + error.code) || t('errors.generic')}</p>}
         <div className={styles.actions}>
           <button type="submit" className={styles.button + ' ' + styles.primary} disabled={busy}>
             {t(busy ? 'actions.publishing' : 'actions.publish')}

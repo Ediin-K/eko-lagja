@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 export function useHelpData(load) {
   const [result, setResult] = useState(null)
@@ -17,5 +17,6 @@ export function useHelpData(load) {
   }, [load, revision])
 
   const current = result?.load === load && result.revision === revision ? result : null
-  return { data: current?.data, error: current?.error, loading: !current, reload: () => setRevision((value) => value + 1) }
+  const reload = useCallback(() => setRevision((value) => value + 1), [])
+  return { data: current?.data, error: current?.error, loading: !current, reload }
 }

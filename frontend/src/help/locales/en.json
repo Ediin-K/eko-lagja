@@ -11,14 +11,16 @@
       "zero": "No responses",
       "one": "{{number}} response",
       "other": "{{number}} responses"
-    }
+    },
+    "openNamed": "View details for “{{title}}”"
   },
   "fields": {
     "type": "Post type",
     "status": "Status",
     "title": "Title",
     "category": "Category",
-    "description": "Description"
+    "description": "Description",
+    "message": "Message"
   },
   "types": {
     "REQUEST": "Request for help",
@@ -34,7 +36,14 @@
     "newPost": "New post",
     "publish": "Publish",
     "publishing": "Publishing…",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "back": "Back to posts",
+    "respond": "Send response",
+    "responding": "Sending…",
+    "accept": "Accept",
+    "decline": "Decline",
+    "close": "Close post",
+    "confirmClose": "Confirm closure"
   },
   "pager": {
     "label": "Post pages",
@@ -52,10 +61,49 @@
     "HELP_POST_NOT_OPEN": "The post is no longer open for responses or decisions on them.",
     "RESPONSE_NOT_ALLOWED": "This response cannot be saved or changed.",
     "RESPONSE_NOT_OFFERED": "This response is no longer pending.",
-    "CONFLICT": "The post changed in the meantime. Check its status and try again if the action is still available."
+    "CONFLICT": "The post changed in the meantime. Check its status and try again if the action is still available.",
+    "invalidField": "Check this field."
   },
   "form": {
     "title": "Publish a help post",
     "published": "Your post was published."
+  },
+  "detail": {
+    "title": "Post details",
+    "loading": "Loading the post…",
+    "responses": "Responses",
+    "yourResponse": "Your response",
+    "noResponses": "There are no responses yet.",
+    "replyTitle": "Respond to the post",
+    "messagePrivacy": "Only the post author can see your message.",
+    "responded": "Your response was sent.",
+    "accepted": "The response was accepted.",
+    "declined": "The response was declined.",
+    "closed": "The post was closed.",
+    "confirmClose": "Once closed, the post stops accepting responses. Pending responses will be declined.",
+    "acceptNamed": "Accept response {{number}}",
+    "declineNamed": "Decline response {{number}}"
+  },
+  "responseStatuses": {
+    "OFFERED": "Pending",
+    "ACCEPTED": "Accepted",
+    "DECLINED": "Declined"
+  },
+  "notification": {
+    "title": "Notifications",
+    "label": "Notifications, {{number}} unread",
+    "close": "Close",
+    "loading": "Loading notifications…",
+    "error": "Notifications could not be loaded.",
+    "retry": "Try again",
+    "readError": "The notification could not be marked as read.",
+    "empty": "You have no response notifications.",
+    "new": "New",
+    "received": "A neighbour replied to your help post."
+  },
+  "home": {
+    "loading": "Loading the latest post…",
+    "empty": "There are no open posts in your neighbourhood.",
+    "all": "Browse help posts"
   }
 }

@@ -2,9 +2,11 @@ package com.ekolagja.eko_lagja.help.application.service;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Objects;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ekolagja.eko_lagja.help.application.port.in.AcceptHelpResponseUseCase;
@@ -26,6 +28,7 @@ import com.ekolagja.eko_lagja.help.application.port.out.HelpPosts;
 import com.ekolagja.eko_lagja.help.application.port.out.ResidentDirectory;
 import com.ekolagja.eko_lagja.help.domain.HelpPost;
 import com.ekolagja.eko_lagja.help.domain.HelpResponse;
+import com.ekolagja.eko_lagja.shared.events.HelpPostResponseCreated;
 
 @Transactional
 public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUseCase, GetHelpPostUseCase,
@@ -34,12 +37,15 @@ public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUse
 	private final HelpPosts helpPosts;
 	private final CurrentUser currentUser;
 	private final ResidentDirectory residents;
+	private final ApplicationEventPublisher events;
 	private final Clock clock;
 
-	public HelpPostService(HelpPosts helpPosts, CurrentUser currentUser, ResidentDirectory residents, Clock clock) {
+	public HelpPostService(HelpPosts helpPosts, CurrentUser currentUser, ResidentDirectory residents,
+			ApplicationEventPublisher events, Clock clock) {
 		this.helpPosts = helpPosts;
 		this.currentUser = currentUser;
 		this.residents = residents;
+		this.events = events;
 		this.clock = clock;
 	}
 
@@ -47,7 +53,7 @@ public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUse
 	public Long publish(PublishHelpPostCommand command) {
 		Resident resident = requireResident();
 		HelpPost post = HelpPost.publish(resident.id(), resident.neighbourhoodId(), command.type(), command.title(),
-				command.description(), command.category(), Instant.now(clock));
+				command.description(), command.category(), Instant.now(clock).truncatedTo(ChronoUnit.MICROS));
 		return helpPosts.save(post).getId();
 	}
 
@@ -81,7 +87,7 @@ public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUse
 	public Long respond(Long helpPostId, String message) {
 		Resident resident = requireResident();
 		HelpPost post = loadInNeighbourhood(helpPostId, resident.neighbourhoodId());
-		post.respond(resident.id(), message, Instant.now(clock));
+		post.respond(resident.id(), message, Instant.now(clock).truncatedTo(ChronoUnit.MICROS));
 		HelpPost saved = helpPosts.save(post);
 		Long responseId = saved.getResponses().stream()
 				.filter(response -> resident.id().equals(response.getResponderId()))
@@ -89,6 +95,7 @@ public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUse
 				.filter(Objects::nonNull)
 				.findFirst()
 				.orElseThrow(() -> new IllegalStateException("Saved response has no id"));
+		events.publishEvent(new HelpPostResponseCreated(saved.getId(), saved.getAuthorId()));
 		return responseId;
 	}
 
@@ -112,7 +119,7 @@ public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUse
 	public void close(Long helpPostId) {
 		Resident resident = requireResident();
 		HelpPost post = loadInNeighbourhood(helpPostId, resident.neighbourhoodId());
-		post.close(resident.id(), Instant.now(clock));
+		post.close(resident.id(), Instant.now(clock).truncatedTo(ChronoUnit.MICROS));
 		helpPosts.save(post);
 	}
 

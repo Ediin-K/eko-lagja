@@ -1,6 +1,8 @@
 package com.ekolagja.eko_lagja.notices.adapter.in.web;
 
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,8 +28,8 @@ class NotificationController {
 	}
 
 	@GetMapping
-	MyNotifications mine() {
-		return listMyNotifications.listMine();
+	ResponseEntity<MyNotifications> mine() {
+		return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(listMyNotifications.listMine());
 	}
 
 	@PostMapping("/{id}/read")
