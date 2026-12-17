@@ -4,7 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Set;
+import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -15,6 +17,8 @@ import org.springframework.transaction.support.SimpleTransactionStatus;
 import com.ekolagja.eko_lagja.notices.application.port.in.CreateNotificationUseCase;
 import com.ekolagja.eko_lagja.notices.domain.NotificationType;
 import com.ekolagja.eko_lagja.shared.events.ComplaintStatusChanged;
+import com.ekolagja.eko_lagja.shared.events.PollClosed;
+import com.ekolagja.eko_lagja.shared.events.PollOpened;
 
 class NotificationEventListenerTest {
 
@@ -23,7 +27,8 @@ class NotificationEventListenerTest {
 
 	private final FakeCreateNotification createNotification = new FakeCreateNotification();
 	private final FakeTransactions transactions = new FakeTransactions();
-	private final NotificationEventListener listener = new NotificationEventListener(createNotification, transactions);
+	private final NotificationEventListener listener = new NotificationEventListener(createNotification,
+			neighbourhoodIds -> Set.of(1L, 2L, 3L), transactions);
 
 	@Test
 	void complaintStatusChangeNotifiesTheResidentWhoSubmittedIt() {
@@ -49,6 +54,31 @@ class NotificationEventListenerTest {
 		assertThatNoException().isThrownBy(() -> listener.on(STATUS_CHANGED));
 		assertThat(transactions.rolledBack).isEqualTo(1);
 		assertThat(transactions.committed).isZero();
+	}
+
+	@Test
+	void openedPollNotifiesEveryResidentExceptItsCreator() {
+		listener.on(new PollOpened(UUID.randomUUID(), "Park?", 2L, LocalDateTime.now()));
+
+		assertThat(createNotification.type).isEqualTo(NotificationType.POLL_OPENED);
+		assertThat(createNotification.recipientIds).containsExactlyInAnyOrder(1L, 3L);
+		assertThat(createNotification.itemId).isNotNull().isNotNegative();
+	}
+
+	@Test
+	void closedPollNotifiesEveryResident() {
+		listener.on(new PollClosed(UUID.randomUUID(), "Park?", LocalDateTime.now()));
+
+		assertThat(createNotification.type).isEqualTo(NotificationType.POLL_CLOSED);
+		assertThat(createNotification.recipientIds).containsExactlyInAnyOrder(1L, 2L, 3L);
+	}
+
+	@Test
+	void failedPollNotificationDoesNotBreakThePollAction() {
+		createNotification.failure = new IllegalStateException("database is down");
+
+		assertThatNoException().isThrownBy(
+				() -> listener.on(new PollOpened(UUID.randomUUID(), "Park?", null, LocalDateTime.now())));
 	}
 
 	private static class FakeCreateNotification implements CreateNotificationUseCase {
