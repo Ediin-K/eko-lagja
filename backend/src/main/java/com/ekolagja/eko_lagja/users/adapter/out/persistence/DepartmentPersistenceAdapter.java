@@ -2,6 +2,7 @@ package com.ekolagja.eko_lagja.users.adapter.out.persistence;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Component;
 
@@ -20,6 +21,12 @@ class DepartmentPersistenceAdapter implements Departments {
 	@Override
 	public boolean exists(Long departmentId) {
 		return departmentId != null && departments.existsById(departmentId);
+	}
+
+	@Override
+	public Optional<String> nameOf(Long departmentId) {
+		return departmentId == null ? Optional.empty()
+				: departments.findById(departmentId).map(department -> department.toView().name());
 	}
 
 	@Override

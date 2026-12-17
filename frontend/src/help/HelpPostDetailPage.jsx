@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { acceptHelpResponse, closeHelpPost, declineHelpResponse, getHelpPost, respondToHelpPost } from './helpApi'
-import { formatHelpDate, getHelpText, helpLanguage } from './helpText'
+import { formatHelpDate, getHelpText, useHelpLanguage } from './helpText'
 import { useHelpData } from './useHelpData'
 import styles from './Help.module.css'
 
@@ -11,8 +11,7 @@ export default function HelpPostDetailPage() {
 }
 
 function HelpPostDetail({ id }) {
-  const [params] = useSearchParams()
-  const language = helpLanguage(params)
+  const language = useHelpLanguage()
   const t = (key, values) => getHelpText(language, key, values)
   const numbers = new Intl.NumberFormat(language)
   const { search, state } = useLocation()
@@ -156,6 +155,7 @@ function HelpPostDetail({ id }) {
                             {t('responseStatuses.' + response.status)}
                           </span>
                         </div>
+                        <p className={styles.responder}>{response.responderName || t('detail.unknownResponder')}</p>
                         <p className={styles.postText}>{response.message}</p>
                         {allowed && (
                           <div className={styles.actions}>

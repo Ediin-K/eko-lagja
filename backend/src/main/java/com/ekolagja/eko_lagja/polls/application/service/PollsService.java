@@ -79,8 +79,16 @@ public class PollsService implements CreatePollUseCase, CastVoteUseCase, GetPoll
         );
 
         Poll saved = polls.save(poll);
-        events.publishEvent(new PollOpened(saved.getId(), saved.getQuestion(), LocalDateTime.now()));
+        events.publishEvent(new PollOpened(saved.getId(), saved.getQuestion(), creatorId(), LocalDateTime.now()));
         return saved;
+    }
+
+    private Long creatorId() {
+        try {
+            return Long.valueOf(currentUser.getCurrentResidentId());
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
     @Override

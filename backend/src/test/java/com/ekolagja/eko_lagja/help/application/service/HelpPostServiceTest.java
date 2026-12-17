@@ -126,11 +126,12 @@ class HelpPostServiceTest {
 		assertThat(authorView.responses()).extracting(ResponseView::message)
 				.containsExactly("First private reply", "Second private reply");
 
+		when(residents.nameOf(RESPONDER)).thenReturn("Responder Name");
 		signIn(RESPONDER, NEIGHBOURHOOD);
 		var responderView = service.get(POST_ID);
 		assertThat(responderView.ownPost()).isFalse();
 		assertThat(responderView.responses()).containsExactly(
-				new ResponseView(101L, "First private reply", RESPONDED_AT, HelpResponseStatus.OFFERED));
+				new ResponseView(101L, "Responder Name", "First private reply", RESPONDED_AT, HelpResponseStatus.OFFERED));
 
 		signIn(4L, NEIGHBOURHOOD);
 		assertThat(service.get(POST_ID).responses()).isEmpty();

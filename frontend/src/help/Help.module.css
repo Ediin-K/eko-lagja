@@ -259,6 +259,12 @@
   overflow-wrap: anywhere;
 }
 
+.responder {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .postText {
   margin: 0;
   white-space: pre-wrap;

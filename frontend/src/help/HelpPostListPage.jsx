@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { formatHelpDate, getHelpText, helpLanguage } from './helpText'
+import { formatHelpDate, getHelpText, useHelpLanguage } from './helpText'
 import { listHelpPosts } from './helpApi'
 import { HELP_STATUSES, HELP_TYPES } from './helpOptions'
 import { useHelpData } from './useHelpData'
@@ -17,7 +17,7 @@ function readPage(value) {
 export default function HelpPostListPage() {
   const [params, setParams] = useSearchParams()
   const heading = useRef(null)
-  const language = helpLanguage(params)
+  const language = useHelpLanguage()
   const t = (key, values) => getHelpText(language, key, values)
   const number = new Intl.NumberFormat(language)
   const selectedType = params.get('type')

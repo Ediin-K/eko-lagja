@@ -76,7 +76,8 @@ public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUse
 		boolean ownPost = post.getAuthorId().equals(resident.id());
 		List<ResponseView> responses = post.getResponses().stream()
 				.filter(response -> ownPost || resident.id().equals(response.getResponderId()))
-				.map(response -> new ResponseView(response.getId(), response.getMessage(), response.getRespondedAt(),
+				.map(response -> new ResponseView(response.getId(), residents.nameOf(response.getResponderId()),
+						response.getMessage(), response.getRespondedAt(),
 						response.getStatus()))
 				.toList();
 		return new HelpPostView(post.getId(), post.getType(), post.getTitle(), post.getDescription(),
