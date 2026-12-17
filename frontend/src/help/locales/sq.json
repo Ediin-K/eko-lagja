@@ -99,5 +99,24 @@
     "empty": "Nuk ke njoftime për përgjigje.",
     "new": "I ri",
     "received": "Një fqinj iu përgjigj postimit tënd për ndihmë."
-  }
+  },
+  "home": {
+    "loading": "Po ngarkohet postimi i fundit…",
+    "empty": "Nuk ka postime të hapura në lagjen tënde.",
+    "all": "Shiko postimet për ndihmë"
+  },
+  "months": [
+    "janar",
+    "shkurt",
+    "mars",
+    "prill",
+    "maj",
+    "qershor",
+    "korrik",
+    "gusht",
+    "shtator",
+    "tetor",
+    "nëntor",
+    "dhjetor"
+  ]
 }

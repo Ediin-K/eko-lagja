@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { request } from '../api/client'
-import { getHelpText, helpLanguage } from './helpText'
+import { formatHelpDate, getHelpText, helpLanguage } from './helpText'
 import { useHelpData } from './useHelpData'
 import styles from './HelpNotificationBell.module.css'
 
@@ -24,7 +24,6 @@ export default function HelpNotificationBell() {
   const items = data?.items.filter((item) => item.type === 'HELP_RESPONSE') ?? []
   const unread = items.filter((item) => !item.read && !read.includes(item.id)).length
   const number = new Intl.NumberFormat(language).format(unread)
-  const date = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' })
   const search = language === 'en' ? '?lang=en' : ''
 
   useEffect(() => {
@@ -86,7 +85,7 @@ export default function HelpNotificationBell() {
                   className={styles.item} onClick={(event) => follow(event, item)}>
                   {!item.read && !read.includes(item.id) && <span className={styles.newItem}>{t('new')}</span>}
                   <span>{t('received')}</span>
-                  <time dateTime={item.createdAt}>{date.format(new Date(item.createdAt))}</time>
+                  <time dateTime={item.createdAt}>{formatHelpDate(item.createdAt, language, { withTime: true })}</time>
                 </Link>
               </li>
             ))}

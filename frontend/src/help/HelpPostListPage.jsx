@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { getHelpText, helpLanguage } from './helpText'
+import { formatHelpDate, getHelpText, helpLanguage } from './helpText'
 import { listHelpPosts } from './helpApi'
 import { HELP_STATUSES, HELP_TYPES } from './helpOptions'
 import { useHelpData } from './useHelpData'
@@ -18,7 +18,6 @@ export default function HelpPostListPage() {
   const [params, setParams] = useSearchParams()
   const language = helpLanguage(params)
   const t = (key, values) => getHelpText(language, key, values)
-  const date = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'long' })
   const number = new Intl.NumberFormat(language)
   const selectedType = params.get('type')
   const selectedStatus = params.get('status')
@@ -96,7 +95,7 @@ export default function HelpPostListPage() {
                 </Link>
               </h2>
               <div className={styles.metadata}>
-                <time dateTime={post.publishedAt}>{date.format(new Date(post.publishedAt))}</time>
+                <time dateTime={post.publishedAt}>{formatHelpDate(post.publishedAt, language)}</time>
                 <span>{t('list.responses', { count: post.responseCount, number: number.format(post.responseCount) })}</span>
               </div>
             </li>

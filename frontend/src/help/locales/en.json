@@ -99,5 +99,10 @@
     "empty": "You have no response notifications.",
     "new": "New",
     "received": "A neighbour replied to your help post."
+  },
+  "home": {
+    "loading": "Loading the latest post…",
+    "empty": "There are no open posts in your neighbourhood.",
+    "all": "Browse help posts"
   }
 }

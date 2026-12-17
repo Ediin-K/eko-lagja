@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { acceptHelpResponse, closeHelpPost, declineHelpResponse, getHelpPost, respondToHelpPost } from './helpApi'
-import { getHelpText, helpLanguage } from './helpText'
+import { formatHelpDate, getHelpText, helpLanguage } from './helpText'
 import { useHelpData } from './useHelpData'
 import styles from './Help.module.css'
 
@@ -14,7 +14,6 @@ function HelpPostDetail({ id }) {
   const [params] = useSearchParams()
   const language = helpLanguage(params)
   const t = (key, values) => getHelpText(language, key, values)
-  const date = new Intl.DateTimeFormat(language, { dateStyle: 'medium' })
   const numbers = new Intl.NumberFormat(language)
   const { search, state } = useLocation()
   const heading = useRef(null)
@@ -99,7 +98,7 @@ function HelpPostDetail({ id }) {
             </div>
             <div className={styles.metadata}>
               <span>{post.category}</span>
-              <time dateTime={post.publishedAt}>{date.format(new Date(post.publishedAt))}</time>
+              <time dateTime={post.publishedAt}>{formatHelpDate(post.publishedAt, language)}</time>
             </div>
             <p className={styles.postText}>{post.description}</p>
             {canClose && (
@@ -147,7 +146,7 @@ function HelpPostDetail({ id }) {
                       <li key={response.id} className={styles.response}>
                         <div className={styles.tags}>
                           <time dateTime={response.respondedAt} className={styles.metadata}>
-                            {date.format(new Date(response.respondedAt))}
+                            {formatHelpDate(response.respondedAt, language)}
                           </time>
                           <span className={styles.badge}>
                             {t('responseStatuses.' + response.status)}
