@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { formatHelpDate, getHelpText, helpLanguage } from './helpText'
 import { listHelpPosts } from './helpApi'
@@ -16,6 +16,7 @@ function readPage(value) {
 
 export default function HelpPostListPage() {
   const [params, setParams] = useSearchParams()
+  const heading = useRef(null)
   const language = helpLanguage(params)
   const t = (key, values) => getHelpText(language, key, values)
   const number = new Intl.NumberFormat(language)
@@ -27,6 +28,10 @@ export default function HelpPostListPage() {
   const load = useCallback((signal) => listHelpPosts({ type, status, page, size: PAGE_SIZE }, signal), [type, status, page])
   const { data: posts, error, loading, reload } = useHelpData(load)
   const next = posts?.length === PAGE_SIZE && page < MAX_PAGE
+
+  useEffect(() => {
+    heading.current?.focus()
+  }, [])
 
   function changeFilter(event) {
     const { name, value } = event.target
@@ -48,7 +53,7 @@ export default function HelpPostListPage() {
     <section className={styles.page} lang={language} aria-labelledby="help-heading">
       <title>{t('list.title')}</title>
       <header className={styles.heading}>
-        <h1 id="help-heading">{t('list.title')}</h1>
+        <h1 ref={heading} id="help-heading" tabIndex={-1}>{t('list.title')}</h1>
         <p>{t('list.intro')}</p>
       </header>
       {error?.status !== 403 && (

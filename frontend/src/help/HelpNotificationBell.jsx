@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { request } from '../api/client'
 import { formatHelpDate, getHelpText, helpLanguage } from './helpText'
 import { useHelpData } from './useHelpData'
@@ -9,7 +9,12 @@ function loadNotifications(signal) {
   return request('/notifications', { signal })
 }
 
+function notificationPath(item) {
+  return '/help/' + encodeURIComponent(item.itemId)
+}
+
 export default function HelpNotificationBell() {
+  const { pathname } = useLocation()
   const [params] = useSearchParams()
   const language = helpLanguage(params)
   const t = (key, values) => getHelpText(language, 'notification.' + key, values)
@@ -19,6 +24,7 @@ export default function HelpNotificationBell() {
   const [open, setOpen] = useState(false)
   const trigger = useRef(null)
   const panel = useRef(null)
+  const leavingPage = useRef(false)
   const panelId = useId()
   const titleId = useId()
   const items = data?.items.filter((item) => item.type === 'HELP_RESPONSE') ?? []
@@ -39,11 +45,13 @@ export default function HelpNotificationBell() {
 
   function closePanel() {
     setOpen(false)
-    trigger.current?.focus()
+    if (!leavingPage.current) trigger.current?.focus()
+    leavingPage.current = false
   }
 
   function follow(event, item) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return
+    leavingPage.current = notificationPath(item) !== pathname
     panel.current.close()
     if (item.read || read.includes(item.id)) return
     request('/notifications/' + encodeURIComponent(item.id) + '/read', { method: 'POST' })
@@ -81,7 +89,7 @@ export default function HelpNotificationBell() {
           <ul className={styles.items}>
             {items.map((item) => (
               <li key={item.id}>
-                <Link to={{ pathname: '/help/' + encodeURIComponent(item.itemId), search }}
+                <Link to={{ pathname: notificationPath(item), search }}
                   className={styles.item} onClick={(event) => follow(event, item)}>
                   {!item.read && !read.includes(item.id) && <span className={styles.newItem}>{t('new')}</span>}
                   <span>{t('received')}</span>

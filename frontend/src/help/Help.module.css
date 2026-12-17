@@ -41,6 +41,11 @@
   overflow-wrap: anywhere;
 }
 
+.heading h1:focus {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
 .heading p {
   margin: 10px 0 0;
 }

@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { acceptHelpResponse, closeHelpPost, declineHelpResponse, getHelpPost, respondToHelpPost } from './helpApi'
 import { formatHelpDate, getHelpText, helpLanguage } from './helpText'
@@ -31,6 +31,10 @@ function HelpPostDetail({ id }) {
   const canClose = post?.ownPost && post.status !== 'CLOSED'
   const showResponses = post && (post.ownPost || post.responses.length > 0)
   const feedback = success || (post?.ownPost && state?.published ? 'form.published' : '')
+
+  useEffect(() => {
+    heading.current?.focus()
+  }, [])
 
   async function run(action, done) {
     if (busy) return

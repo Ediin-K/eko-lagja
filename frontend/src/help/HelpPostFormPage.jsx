@@ -13,13 +13,17 @@ export default function HelpPostFormPage() {
   const language = helpLanguage(params)
   const t = (key) => getHelpText(language, key)
   const navigate = useNavigate()
+  const heading = useRef(null)
   const active = useRef(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const [invalid, setInvalid] = useState([])
   const serverField = FORM_FIELDS.includes(error?.field) ? error.field : null
 
-  useEffect(() => () => active.current?.abort(), [])
+  useEffect(() => {
+    heading.current?.focus()
+    return () => active.current?.abort()
+  }, [])
 
   async function submit(event) {
     event.preventDefault()
@@ -84,7 +88,7 @@ export default function HelpPostFormPage() {
     <section className={styles.page} lang={language} aria-labelledby="help-form-heading">
       <title>{t('form.title')}</title>
       <header className={styles.heading}>
-        <h1 id="help-form-heading">{t('form.title')}</h1>
+        <h1 ref={heading} id="help-form-heading" tabIndex={-1}>{t('form.title')}</h1>
       </header>
       <form className={styles.form} onSubmit={submit} onChange={clearFieldError} noValidate aria-busy={busy}>
         <div className={styles.formFields}>
