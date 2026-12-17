@@ -147,6 +147,7 @@ class HelpPostControllerTest {
 						jsonPath("$.responses[0].id").value(first), jsonPath("$.responses[1].id").value(second),
 						jsonPath("$.responses[0].message").value("First private reply"),
 						jsonPath("$.responses[0].responderId").doesNotExist(),
+						jsonPath("$.responses[0].responderName").value("Resident 2"),
 						jsonPath("$.address").doesNotExist(), jsonPath("$.phone").doesNotExist());
 		mvc.perform(get(API + "/{id}", postId).headers(NEIGHBOUR))
 				.andExpectAll(status().isOk(), jsonPath("$.ownPost").value(false),

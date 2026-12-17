@@ -14,6 +14,6 @@ public record HelpPostView(Long id, HelpPostType type, String title, String desc
 		responses = List.copyOf(responses);
 	}
 
-	public record ResponseView(Long id, String message, Instant respondedAt, HelpResponseStatus status) {
+	public record ResponseView(Long id, String responderName, String message, Instant respondedAt, HelpResponseStatus status) {
 	}
 }
