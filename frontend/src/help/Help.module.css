@@ -2,8 +2,25 @@
   color-scheme: light dark;
   display: grid;
   gap: 18px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: var(--radius-card);
+  background: var(--ground-app);
   color: var(--ink);
   font-family: var(--font-body);
+}
+
+.navLink:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  overflow-wrap: anywhere;
 }
 
 .page :is(a, button, input, select, textarea):focus-visible {
@@ -98,6 +115,7 @@
 }
 
 .type {
+  border: 1px solid var(--help);
   color: var(--help-ink);
   background: var(--help-tint);
 }
@@ -125,6 +143,11 @@
 }
 
 .button {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-inline: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -172,7 +195,12 @@
 
 .primary {
   justify-self: start;
-  padding: 0 14px;
+  border-color: var(--sun);
+  color: var(--sun-ink);
+  background: var(--sun);
+}
+
+.decision {
   color: var(--leaf-ink);
   background: var(--leaf);
 }
@@ -265,6 +293,7 @@
 
 .homeCard {
   margin-block-end: 20px;
+  padding: 0;
 }
 
 .homeCard :is(h3, p) {
@@ -273,8 +302,4 @@
 
 .homeCard h3 {
   font: 700 18px/1.25 var(--font-display);
-}
-
-.homeCard a {
-  padding-inline: 12px;
 }

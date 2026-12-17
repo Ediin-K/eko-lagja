@@ -27,8 +27,8 @@
 .newItem {
   padding: 3px 7px;
   border-radius: 999px;
-  color: var(--leaf-text);
-  background: var(--leaf-tint);
+  color: var(--sun-ink);
+  background: var(--sun);
   font-weight: 700;
 }
 

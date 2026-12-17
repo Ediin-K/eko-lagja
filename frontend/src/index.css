@@ -56,6 +56,10 @@ button {
   --leaf-ink: #FFFFFF;
   --leaf-tint: #E0EFE5;
   --leaf-text: #17643E;
+  --sun: #F4B740;
+  --sun-ink: #3D2A00;
+  --ground-app: #F4F7F2;
+  --help: #C4532C;
   --help-tint: #FAE6DD;
   --help-ink: #8E3417;
   --danger: #B4232C;
@@ -76,6 +80,9 @@ button {
     --leaf-ink: #05130B;
     --leaf-tint: #17331F;
     --leaf-text: #74D6A2;
+    --sun-ink: #2B1D00;
+    --ground-app: #101814;
+    --help: #F09A75;
     --help-tint: #3B2118;
     --help-ink: #F8C9B4;
     --danger: #F2878C;

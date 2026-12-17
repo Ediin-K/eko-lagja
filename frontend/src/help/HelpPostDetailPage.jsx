@@ -118,7 +118,7 @@ function HelpPostDetail({ id }) {
                   <div id="confirm-help-close" className={styles.confirm}>
                     <p>{t('detail.confirmClose')}</p>
                     <div className={styles.actions}>
-                      <button type="button" className={styles.button + ' ' + styles.primary} disabled={busy}
+                      <button type="button" className={styles.button + ' ' + styles.decision} disabled={busy}
                         onClick={() => run(() => closeHelpPost(id), 'detail.closed')}>
                         {t('actions.confirmClose')}
                       </button>
@@ -155,7 +155,7 @@ function HelpPostDetail({ id }) {
                         <p className={styles.postText}>{response.message}</p>
                         {allowed && (
                           <div className={styles.actions}>
-                            <button type="button" className={styles.button + ' ' + styles.primary}
+                            <button type="button" className={styles.button + ' ' + styles.decision}
                               aria-label={t('detail.acceptNamed', { number })} disabled={busy}
                               onClick={() => run(() => acceptHelpResponse(id, response.id), 'detail.accepted')}>
                               {t('actions.accept')}
