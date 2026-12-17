@@ -5,6 +5,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ekolagja.eko_lagja.help.application.port.in.AcceptHelpResponseUseCase;
@@ -26,6 +27,7 @@ import com.ekolagja.eko_lagja.help.application.port.out.HelpPosts;
 import com.ekolagja.eko_lagja.help.application.port.out.ResidentDirectory;
 import com.ekolagja.eko_lagja.help.domain.HelpPost;
 import com.ekolagja.eko_lagja.help.domain.HelpResponse;
+import com.ekolagja.eko_lagja.shared.events.HelpPostResponseCreated;
 
 @Transactional
 public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUseCase, GetHelpPostUseCase,
@@ -34,12 +36,15 @@ public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUse
 	private final HelpPosts helpPosts;
 	private final CurrentUser currentUser;
 	private final ResidentDirectory residents;
+	private final ApplicationEventPublisher events;
 	private final Clock clock;
 
-	public HelpPostService(HelpPosts helpPosts, CurrentUser currentUser, ResidentDirectory residents, Clock clock) {
+	public HelpPostService(HelpPosts helpPosts, CurrentUser currentUser, ResidentDirectory residents,
+			ApplicationEventPublisher events, Clock clock) {
 		this.helpPosts = helpPosts;
 		this.currentUser = currentUser;
 		this.residents = residents;
+		this.events = events;
 		this.clock = clock;
 	}
 
@@ -89,6 +94,7 @@ public class HelpPostService implements PublishHelpPostUseCase, ListHelpPostsUse
 				.filter(Objects::nonNull)
 				.findFirst()
 				.orElseThrow(() -> new IllegalStateException("Saved response has no id"));
+		events.publishEvent(new HelpPostResponseCreated(saved.getId(), saved.getAuthorId()));
 		return responseId;
 	}
 
