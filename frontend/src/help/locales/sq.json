@@ -61,7 +61,8 @@
     "HELP_POST_NOT_OPEN": "Postimi nuk është më i hapur për përgjigje ose vendime mbi to.",
     "RESPONSE_NOT_ALLOWED": "Kjo përgjigje nuk mund të ruhet ose të ndryshohet.",
     "RESPONSE_NOT_OFFERED": "Kjo përgjigje nuk është më në pritje.",
-    "CONFLICT": "Postimi ndryshoi ndërkohë. Kontrollo gjendjen dhe provo përsëri nëse veprimi është ende i mundur."
+    "CONFLICT": "Postimi ndryshoi ndërkohë. Kontrollo gjendjen dhe provo përsëri nëse veprimi është ende i mundur.",
+    "invalidField": "Kontrollo këtë fushë."
   },
   "form": {
     "title": "Publiko një postim",

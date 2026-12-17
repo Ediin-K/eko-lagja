@@ -61,7 +61,8 @@
     "HELP_POST_NOT_OPEN": "The post is no longer open for responses or decisions on them.",
     "RESPONSE_NOT_ALLOWED": "This response cannot be saved or changed.",
     "RESPONSE_NOT_OFFERED": "This response is no longer pending.",
-    "CONFLICT": "The post changed in the meantime. Check its status and try again if the action is still available."
+    "CONFLICT": "The post changed in the meantime. Check its status and try again if the action is still available.",
+    "invalidField": "Check this field."
   },
   "form": {
     "title": "Publish a help post",
