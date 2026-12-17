@@ -20,4 +20,9 @@ class UsersResidentDirectory implements ResidentDirectory {
 	public Optional<Long> neighbourhoodOf(Long residentId) {
 		return users.neighbourhoodOf(residentId);
 	}
+
+	@Override
+	public String nameOf(Long residentId) {
+		return residentId == null ? null : users.fullNameOf(residentId).orElse(null);
+	}
 }

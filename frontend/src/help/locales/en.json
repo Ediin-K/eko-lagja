@@ -74,6 +74,7 @@
     "responses": "Responses",
     "yourResponse": "Your response",
     "noResponses": "There are no responses yet.",
+    "unknownResponder": "A neighbour",
     "replyTitle": "Respond to the post",
     "messagePrivacy": "Only the post author can see your message.",
     "responded": "Your response was sent.",

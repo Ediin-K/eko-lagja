@@ -1,11 +1,13 @@
+import { useTranslation } from 'react-i18next'
 import sq from './locales/sq.json'
 import en from './locales/en.json'
 
 const texts = { sq, en }
 const LOCALES = { sq: 'sq-XK', en: 'en-GB' }
 
-export function helpLanguage(params) {
-  return params.get('lang') === 'en' ? 'en' : 'sq'
+export function useHelpLanguage() {
+  const { i18n } = useTranslation()
+  return i18n.language === 'en' ? 'en' : 'sq'
 }
 
 export function getHelpText(language, key, values = {}) {

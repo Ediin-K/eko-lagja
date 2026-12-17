@@ -5,4 +5,6 @@ import java.util.Optional;
 public interface ResidentDirectory {
 
 	Optional<Long> neighbourhoodOf(Long residentId);
+
+	String nameOf(Long residentId);
 }

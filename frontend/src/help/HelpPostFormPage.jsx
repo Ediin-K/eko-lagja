@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { publishHelpPost } from './helpApi'
 import { HELP_TYPES } from './helpOptions'
-import { getHelpText, helpLanguage } from './helpText'
+import { getHelpText, useHelpLanguage } from './helpText'
 import styles from './Help.module.css'
 
 const TEXT_FIELDS = ['category', 'title', 'description']
@@ -10,7 +10,7 @@ const FORM_FIELDS = ['type', ...TEXT_FIELDS]
 
 export default function HelpPostFormPage() {
   const [params] = useSearchParams()
-  const language = helpLanguage(params)
+  const language = useHelpLanguage()
   const t = (key) => getHelpText(language, key)
   const navigate = useNavigate()
   const heading = useRef(null)
