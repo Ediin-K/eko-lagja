@@ -21,6 +21,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
+import org.springframework.context.ApplicationEventPublisher;
 
 import com.ekolagja.eko_lagja.help.application.port.in.HelpPostFilter;
 import com.ekolagja.eko_lagja.help.application.port.in.HelpPostNotFoundException;
@@ -39,6 +40,7 @@ import com.ekolagja.eko_lagja.help.domain.HelpResponse;
 import com.ekolagja.eko_lagja.help.domain.HelpResponseStatus;
 import com.ekolagja.eko_lagja.help.domain.NotPostAuthorException;
 import com.ekolagja.eko_lagja.help.domain.ResponseNotAllowedException;
+import com.ekolagja.eko_lagja.shared.events.HelpPostResponseCreated;
 
 class HelpPostServiceTest {
 
@@ -57,7 +59,8 @@ class HelpPostServiceTest {
 	private final HelpPosts posts = Mockito.mock(HelpPosts.class);
 	private final CurrentUser currentUser = Mockito.mock(CurrentUser.class);
 	private final ResidentDirectory residents = Mockito.mock(ResidentDirectory.class);
-	private final HelpPostService service = new HelpPostService(posts, currentUser, residents,
+	private final ApplicationEventPublisher events = Mockito.mock(ApplicationEventPublisher.class);
+	private final HelpPostService service = new HelpPostService(posts, currentUser, residents, events,
 			Clock.fixed(NOW, ZoneOffset.UTC));
 
 	@Test
@@ -186,7 +189,9 @@ class HelpPostServiceTest {
 		});
 
 		assertThat(service.respond(POST_ID, "My reply")).isEqualTo(101L);
-		verify(posts).save(any());
+		var ordered = Mockito.inOrder(posts, events);
+		ordered.verify(posts).save(any());
+		ordered.verify(events).publishEvent(new HelpPostResponseCreated(POST_ID, AUTHOR));
 	}
 
 	@Test
@@ -202,6 +207,7 @@ class HelpPostServiceTest {
 		assertThatThrownBy(() -> service.decline(POST_ID, 101L)).isInstanceOf(NotPostAuthorException.class);
 		assertThatThrownBy(() -> service.close(POST_ID)).isInstanceOf(NotPostAuthorException.class);
 		verify(posts, never()).save(any());
+		verifyNoInteractions(events);
 	}
 
 	@Test

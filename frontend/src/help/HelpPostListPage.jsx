@@ -1,6 +1,6 @@
-import { useCallback } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { getHelpText, helpLanguage } from './helpText'
+import { useCallback, useEffect, useRef } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { formatHelpDate, getHelpText, helpLanguage } from './helpText'
 import { listHelpPosts } from './helpApi'
 import { HELP_STATUSES, HELP_TYPES } from './helpOptions'
 import { useHelpData } from './useHelpData'
@@ -16,10 +16,9 @@ function readPage(value) {
 
 export default function HelpPostListPage() {
   const [params, setParams] = useSearchParams()
-  const { state } = useLocation()
+  const heading = useRef(null)
   const language = helpLanguage(params)
   const t = (key, values) => getHelpText(language, key, values)
-  const date = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'long' })
   const number = new Intl.NumberFormat(language)
   const selectedType = params.get('type')
   const selectedStatus = params.get('status')
@@ -29,6 +28,10 @@ export default function HelpPostListPage() {
   const load = useCallback((signal) => listHelpPosts({ type, status, page, size: PAGE_SIZE }, signal), [type, status, page])
   const { data: posts, error, loading, reload } = useHelpData(load)
   const next = posts?.length === PAGE_SIZE && page < MAX_PAGE
+
+  useEffect(() => {
+    heading.current?.focus()
+  }, [])
 
   function changeFilter(event) {
     const { name, value } = event.target
@@ -50,7 +53,7 @@ export default function HelpPostListPage() {
     <section className={styles.page} lang={language} aria-labelledby="help-heading">
       <title>{t('list.title')}</title>
       <header className={styles.heading}>
-        <h1 id="help-heading">{t('list.title')}</h1>
+        <h1 ref={heading} id="help-heading" tabIndex={-1}>{t('list.title')}</h1>
         <p>{t('list.intro')}</p>
       </header>
       {error?.status !== 403 && (
@@ -58,7 +61,6 @@ export default function HelpPostListPage() {
           {t('actions.newPost')}
         </Link>
       )}
-      {state?.published && <p className={styles.feedback} role="status">{t('form.published')}</p>}
       <div className={styles.filters}>
         <label className={styles.field}>
           {t('fields.type')}
@@ -91,9 +93,14 @@ export default function HelpPostListPage() {
                 <span className={styles.type}>{t('types.' + post.type)}</span>
                 <span className={styles.badge}>{t('statuses.' + post.status)}</span>
               </div>
-              <h2>{post.title}</h2>
+              <h2>
+                <Link className={styles.postLink} to={{ pathname: '/help/' + post.id, search: params.toString() }}
+                  aria-label={t('list.openNamed', { title: post.title })}>
+                  {post.title}
+                </Link>
+              </h2>
               <div className={styles.metadata}>
-                <time dateTime={post.publishedAt}>{date.format(new Date(post.publishedAt))}</time>
+                <time dateTime={post.publishedAt}>{formatHelpDate(post.publishedAt, language)}</time>
                 <span>{t('list.responses', { count: post.responseCount, number: number.format(post.responseCount) })}</span>
               </div>
             </li>

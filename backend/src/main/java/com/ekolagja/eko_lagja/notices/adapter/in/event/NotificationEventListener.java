@@ -13,6 +13,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import com.ekolagja.eko_lagja.notices.application.port.in.CreateNotificationUseCase;
 import com.ekolagja.eko_lagja.notices.domain.NotificationType;
 import com.ekolagja.eko_lagja.shared.events.ComplaintStatusChanged;
+import com.ekolagja.eko_lagja.shared.events.HelpPostResponseCreated;
 
 @Component
 class NotificationEventListener {
@@ -32,6 +33,11 @@ class NotificationEventListener {
 	@TransactionalEventListener(fallbackExecution = true)
 	void on(ComplaintStatusChanged event) {
 		notify(NotificationType.COMPLAINT_STATUS_CHANGED, event.residentId(), event.complaintId());
+	}
+
+	@TransactionalEventListener
+	void on(HelpPostResponseCreated event) {
+		notify(NotificationType.HELP_RESPONSE, event.authorId(), event.helpPostId());
 	}
 
 	private void notify(NotificationType type, Long recipientId, Long itemId) {

@@ -2,6 +2,7 @@ package com.ekolagja.eko_lagja.help;
 
 import java.time.Clock;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -14,7 +15,8 @@ import com.ekolagja.eko_lagja.help.application.service.HelpPostService;
 class HelpConfiguration {
 
 	@Bean
-	HelpPostService helpPostService(HelpPosts helpPosts, CurrentUser currentUser, ResidentDirectory residents) {
-		return new HelpPostService(helpPosts, currentUser, residents, Clock.systemUTC());
+	HelpPostService helpPostService(HelpPosts helpPosts, CurrentUser currentUser, ResidentDirectory residents,
+			ApplicationEventPublisher events) {
+		return new HelpPostService(helpPosts, currentUser, residents, events, Clock.systemUTC());
 	}
 }

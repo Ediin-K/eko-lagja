@@ -11,6 +11,7 @@ import CategoriesPage from './complaints/categories/CategoriesPage'
 import ComplaintDetailPage from './complaints/detail/ComplaintDetailPage'
 import ComplaintsListPage from './complaints/list/ComplaintsListPage'
 import ReportProblemPage from './complaints/report/ReportProblemPage'
+import HelpPostDetailPage from './help/HelpPostDetailPage'
 import HelpPostFormPage from './help/HelpPostFormPage'
 import HelpPostListPage from './help/HelpPostListPage'
 import HomePage from './home/HomePage'
@@ -43,6 +44,7 @@ export default function App() {
             <Route path="admin/officials" element={<OfficialsPage />} />
             <Route path="help" element={<HelpPostListPage />} />
             <Route path="help/new" element={<HelpPostFormPage />} />
+            <Route path="help/:id" element={<HelpPostDetailPage />} />
           </Route>
           <Route path="polls" element={<PollsPage />} />
           <Route
