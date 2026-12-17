@@ -39,8 +39,10 @@ export default function HelpPostFormPage() {
     active.current = controller
     setBusy(true)
     try {
-      await publishHelpPost(post, controller.signal)
-      if (!controller.signal.aborted) navigate({ pathname: '/help', search: language === 'en' ? '?lang=en' : '' }, { replace: true, state: { published: true } })
+      const { id } = await publishHelpPost(post, controller.signal)
+      if (!controller.signal.aborted) {
+        navigate({ pathname: '/help/' + id, search: params.toString() }, { replace: true, state: { published: true } })
+      }
     } catch (problem) {
       if (!controller.signal.aborted) setError(problem)
     } finally {

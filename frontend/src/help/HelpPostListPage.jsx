@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { getHelpText, helpLanguage } from './helpText'
 import { listHelpPosts } from './helpApi'
 import { HELP_STATUSES, HELP_TYPES } from './helpOptions'
@@ -16,7 +16,6 @@ function readPage(value) {
 
 export default function HelpPostListPage() {
   const [params, setParams] = useSearchParams()
-  const { state } = useLocation()
   const language = helpLanguage(params)
   const t = (key, values) => getHelpText(language, key, values)
   const date = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'long' })
@@ -58,7 +57,6 @@ export default function HelpPostListPage() {
           {t('actions.newPost')}
         </Link>
       )}
-      {state?.published && <p className={styles.feedback} role="status">{t('form.published')}</p>}
       <div className={styles.filters}>
         <label className={styles.field}>
           {t('fields.type')}
@@ -91,7 +89,12 @@ export default function HelpPostListPage() {
                 <span className={styles.type}>{t('types.' + post.type)}</span>
                 <span className={styles.badge}>{t('statuses.' + post.status)}</span>
               </div>
-              <h2>{post.title}</h2>
+              <h2>
+                <Link className={styles.postLink} to={{ pathname: '/help/' + post.id, search: params.toString() }}
+                  aria-label={t('list.openNamed', { title: post.title })}>
+                  {post.title}
+                </Link>
+              </h2>
               <div className={styles.metadata}>
                 <time dateTime={post.publishedAt}>{date.format(new Date(post.publishedAt))}</time>
                 <span>{t('list.responses', { count: post.responseCount, number: number.format(post.responseCount) })}</span>

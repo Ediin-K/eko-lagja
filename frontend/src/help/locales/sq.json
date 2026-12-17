@@ -11,14 +11,16 @@
       "zero": "Pa përgjigje",
       "one": "{{number}} përgjigje",
       "other": "{{number}} përgjigje"
-    }
+    },
+    "openNamed": "Shiko detajet për “{{title}}”"
   },
   "fields": {
     "type": "Lloji i postimit",
     "status": "Gjendja",
     "title": "Titulli",
     "category": "Kategoria",
-    "description": "Përshkrimi"
+    "description": "Përshkrimi",
+    "message": "Mesazhi"
   },
   "types": {
     "REQUEST": "Kërkesë për ndihmë",
@@ -34,7 +36,14 @@
     "newPost": "Postim i ri",
     "publish": "Publiko",
     "publishing": "Po publikohet…",
-    "cancel": "Anulo"
+    "cancel": "Anulo",
+    "back": "Kthehu te postimet",
+    "respond": "Dërgo përgjigjen",
+    "responding": "Po dërgohet…",
+    "accept": "Prano",
+    "decline": "Refuzo",
+    "close": "Mbyll postimin",
+    "confirmClose": "Konfirmo mbylljen"
   },
   "pager": {
     "label": "Faqet e postimeve",
@@ -57,5 +66,26 @@
   "form": {
     "title": "Publiko një postim",
     "published": "Postimi u publikua."
+  },
+  "detail": {
+    "title": "Detajet e postimit",
+    "loading": "Po ngarkohet postimi…",
+    "responses": "Përgjigjet",
+    "yourResponse": "Përgjigjja jote",
+    "noResponses": "Nuk ka ende përgjigje.",
+    "replyTitle": "Përgjigju postimit",
+    "messagePrivacy": "Mesazhin tënd e sheh vetëm autori i postimit.",
+    "responded": "Përgjigjja u dërgua.",
+    "accepted": "Përgjigjja u pranua.",
+    "declined": "Përgjigjja u refuzua.",
+    "closed": "Postimi u mbyll.",
+    "confirmClose": "Pas mbylljes, postimi nuk pranon më përgjigje. Përgjigjet në pritje do të refuzohen.",
+    "acceptNamed": "Prano përgjigjen {{number}}",
+    "declineNamed": "Refuzo përgjigjen {{number}}"
+  },
+  "responseStatuses": {
+    "OFFERED": "Në pritje",
+    "ACCEPTED": "E pranuar",
+    "DECLINED": "E refuzuar"
   }
 }

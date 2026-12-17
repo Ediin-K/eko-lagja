@@ -202,3 +202,63 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
+
+.detailLayout {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.detailLayout > * {
+  min-width: 0;
+}
+
+.back {
+  justify-self: start;
+}
+
+.postLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--leaf-text);
+  overflow-wrap: anywhere;
+}
+
+.postText {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.responses ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.response,
+.confirm {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.confirm {
+  margin-top: 10px;
+}
+
+.confirm p {
+  margin: 0;
+}
+
+@media (min-width: 760px) {
+  .detailLayout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

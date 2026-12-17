@@ -4,6 +4,7 @@ import ComplaintsPage from './pages/ComplaintsPage'
 import NoticesPage from './pages/NoticesPage'
 import HelpPostListPage from './help/HelpPostListPage'
 import HelpPostFormPage from './help/HelpPostFormPage'
+import HelpPostDetailPage from './help/HelpPostDetailPage'
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="complaints" element={<ComplaintsPage />} />
         <Route path="help" element={<HelpPostListPage />} />
         <Route path="help/new" element={<HelpPostFormPage />} />
+        <Route path="help/:id" element={<HelpPostDetailPage />} />
       </Route>
     </Routes>
   )
