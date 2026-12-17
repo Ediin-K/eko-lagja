@@ -87,5 +87,17 @@
     "OFFERED": "Pending",
     "ACCEPTED": "Accepted",
     "DECLINED": "Declined"
+  },
+  "notification": {
+    "title": "Notifications",
+    "label": "Notifications, {{number}} unread",
+    "close": "Close",
+    "loading": "Loading notifications…",
+    "error": "Notifications could not be loaded.",
+    "retry": "Try again",
+    "readError": "The notification could not be marked as read.",
+    "empty": "You have no response notifications.",
+    "new": "New",
+    "received": "A neighbour replied to your help post."
   }
 }

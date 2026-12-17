@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { getHelpText } from '../help/helpText'
+import HelpNotificationBell from '../help/HelpNotificationBell'
 
 export default function Layout() {
   return (
@@ -11,6 +12,7 @@ export default function Layout() {
           <NavLink to="/complaints">Complaints</NavLink>
           <NavLink to="/help">{getHelpText('sq', 'list.title')}</NavLink>
         </nav>
+        <HelpNotificationBell />
       </header>
       <main className="main">
         <Outlet />

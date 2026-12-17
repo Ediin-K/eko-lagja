@@ -87,5 +87,17 @@
     "OFFERED": "Në pritje",
     "ACCEPTED": "E pranuar",
     "DECLINED": "E refuzuar"
+  },
+  "notification": {
+    "title": "Njoftimet",
+    "label": "Njoftimet, {{number}} të palexuara",
+    "close": "Mbyll",
+    "loading": "Po ngarkohen njoftimet…",
+    "error": "Njoftimet nuk u ngarkuan.",
+    "retry": "Provo përsëri",
+    "readError": "Njoftimi nuk u shënua si i lexuar.",
+    "empty": "Nuk ke njoftime për përgjigje.",
+    "new": "I ri",
+    "received": "Një fqinj iu përgjigj postimit tënd për ndihmë."
   }
 }
