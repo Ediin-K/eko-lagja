@@ -11,13 +11,14 @@ import com.ekolagja.eko_lagja.users.application.port.in.EmailTakenException;
 import com.ekolagja.eko_lagja.users.application.port.in.NeighbourhoodView;
 import com.ekolagja.eko_lagja.users.application.port.out.NeighbourhoodCatalog;
 import com.ekolagja.eko_lagja.users.application.port.out.Neighbourhoods;
+import com.ekolagja.eko_lagja.users.application.port.out.Officials;
 import com.ekolagja.eko_lagja.users.application.port.out.Residents;
 import com.ekolagja.eko_lagja.users.application.port.out.Users;
 import com.ekolagja.eko_lagja.users.domain.User;
 import com.ekolagja.eko_lagja.users.domain.UserRole;
 
 @Component("usersPersistenceAdapter")
-class UserPersistenceAdapter implements Users, Residents, Neighbourhoods, NeighbourhoodCatalog {
+class UserPersistenceAdapter implements Users, Residents, Neighbourhoods, NeighbourhoodCatalog, Officials {
 
 	private final UserJpaRepository users;
 	private final NeighbourhoodJpaRepository neighbourhoods;
@@ -59,6 +60,14 @@ class UserPersistenceAdapter implements Users, Residents, Neighbourhoods, Neighb
 	@Override
 	public Set<Long> idsIn(Set<Long> neighbourhoodIds) {
 		return neighbourhoodIds.isEmpty() ? Set.of() : users.findIdsByRoleIn(UserRole.RESIDENT, neighbourhoodIds);
+	}
+
+	@Override
+	public Set<Long> idsFor(Long departmentId, Long neighbourhoodId) {
+		if (departmentId == null || neighbourhoodId == null) {
+			return Set.of();
+		}
+		return new java.util.TreeSet<>(users.findOfficialIdsFor(departmentId, neighbourhoodId));
 	}
 
 	@Override

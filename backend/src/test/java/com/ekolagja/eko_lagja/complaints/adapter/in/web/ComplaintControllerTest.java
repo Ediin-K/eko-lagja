@@ -19,12 +19,14 @@ import java.util.List;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.event.ApplicationEvents;
 import org.springframework.test.context.event.RecordApplicationEvents;
@@ -36,6 +38,7 @@ import com.ekolagja.eko_lagja.complaints.application.port.out.Complaints;
 import com.ekolagja.eko_lagja.complaints.domain.Complaint;
 import com.ekolagja.eko_lagja.complaints.domain.StatusChange;
 import com.ekolagja.eko_lagja.shared.events.ComplaintStatusChanged;
+import com.ekolagja.eko_lagja.complaints.adapter.out.users.ComplaintsStaffFixture;
 import com.jayway.jsonpath.JsonPath;
 
 @SpringBootTest
@@ -70,6 +73,14 @@ class ComplaintControllerTest {
 
 	@Autowired
 	private MockMvc mvc;
+
+	@Autowired
+	private JdbcTemplate jdbc;
+
+	@BeforeEach
+	void addStaff() {
+		ComplaintsStaffFixture.insert(jdbc);
+	}
 
 	@Autowired
 	private Complaints complaints;
