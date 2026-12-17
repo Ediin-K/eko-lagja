@@ -15,7 +15,10 @@
   },
   "fields": {
     "type": "Lloji i postimit",
-    "status": "Gjendja"
+    "status": "Gjendja",
+    "title": "Titulli",
+    "category": "Kategoria",
+    "description": "Përshkrimi"
   },
   "types": {
     "REQUEST": "Kërkesë për ndihmë",
@@ -27,7 +30,11 @@
     "CLOSED": "I mbyllur"
   },
   "actions": {
-    "retry": "Provo përsëri"
+    "retry": "Provo përsëri",
+    "newPost": "Postim i ri",
+    "publish": "Publiko",
+    "publishing": "Po publikohet…",
+    "cancel": "Anulo"
   },
   "pager": {
     "label": "Faqet e postimeve",
@@ -46,5 +53,9 @@
     "RESPONSE_NOT_ALLOWED": "Kjo përgjigje nuk mund të ruhet ose të ndryshohet.",
     "RESPONSE_NOT_OFFERED": "Kjo përgjigje nuk është më në pritje.",
     "CONFLICT": "Postimi ndryshoi ndërkohë. Kontrollo gjendjen dhe provo përsëri nëse veprimi është ende i mundur."
+  },
+  "form": {
+    "title": "Publiko një postim",
+    "published": "Postimi u publikua."
   }
 }

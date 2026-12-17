@@ -149,3 +149,56 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.form {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.formFields {
+  display: grid;
+  gap: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary {
+  justify-self: start;
+  padding: 0 14px;
+  color: var(--leaf-ink);
+  background: var(--leaf);
+}
+
+.field input,
+.field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  border-color: var(--control-line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.fieldError {
+  color: var(--danger);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
