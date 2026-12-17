@@ -12,6 +12,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.ekolagja.eko_lagja.complaints.adapter.out.users.ComplaintsStaffFixture;
 import com.ekolagja.eko_lagja.users.UsersApi;
 
 @SpringBootTest
@@ -35,6 +36,7 @@ class UsersApiTest {
 
 	@BeforeEach
 	void addPeople() {
+		ComplaintsStaffFixture.insert(jdbc);
 		addNeighbourhood(CENTER);
 		addNeighbourhood(SUNNY_HILL);
 		addNeighbourhood(EMPTY);
@@ -73,6 +75,23 @@ class UsersApiTest {
 	void everyNeighbourhoodMustExist() {
 		assertThat(users.neighbourhoodsExist(Set.of(CENTER, SUNNY_HILL))).isTrue();
 		assertThat(users.neighbourhoodsExist(Set.of(CENTER, 9999L))).isFalse();
+	}
+
+	@Test
+	void departmentsAreListedAndNamed() {
+		assertThat(users.departmentIds()).containsExactly(1L, 2L, 3L);
+		assertThat(users.departmentExists(2L)).isTrue();
+		assertThat(users.departmentExists(99L)).isFalse();
+		assertThat(users.departmentNameOf(1L)).contains("Sektori i rrugëve");
+		assertThat(users.departmentNameOf(99L)).isEmpty();
+	}
+
+	@Test
+	void officialsAreFoundByDepartmentAndNeighbourhood() {
+		assertThat(users.officialIdsFor(1L, 1L)).containsExactly(11L, 12L);
+		assertThat(users.officialIdsFor(1L, 2L)).containsExactly(11L, 13L);
+		assertThat(users.officialIdsFor(99L, 1L)).isEmpty();
+		assertThat(users.officialIdsFor(null, 1L)).isEmpty();
 	}
 
 	private void addNeighbourhood(Long id) {
