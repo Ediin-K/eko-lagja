@@ -18,8 +18,12 @@ export const MENU_ITEMS = [
   })),
 ]
 
-export function activeMenuIndex(pathname) {
-  return MENU_ITEMS.findIndex((item) =>
+export function menuItemsFor(user) {
+  return MENU_ITEMS.filter((item) => item.module !== 'help' || !user || user.role === 'RESIDENT')
+}
+
+export function activeMenuIndex(pathname, items = MENU_ITEMS) {
+  return items.findIndex((item) =>
     item.path === '/' ? pathname === '/' : pathname === item.path || pathname.startsWith(`${item.path}/`),
   )
 }

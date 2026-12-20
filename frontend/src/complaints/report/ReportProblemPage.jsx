@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Navigate } from 'react-router-dom'
+import { currentUser } from '../../api/client'
 import { cx } from '../../common/cx'
 import { getCurrentResident } from '../../common/data/summaries'
 import Icon from '../../common/icons/Icon'
@@ -37,6 +39,11 @@ function useReportData(language) {
 }
 
 export default function ReportProblemPage() {
+  const role = currentUser()?.role
+  return role && role !== 'RESIDENT' ? <Navigate to="/complaints" replace /> : <ReportProblem />
+}
+
+function ReportProblem() {
   const { t, i18n } = useTranslation('complaints')
   const { status, categories, resident, notAllowed, retry } = useReportData(i18n.resolvedLanguage)
   const [sent, setSent] = useState(null)

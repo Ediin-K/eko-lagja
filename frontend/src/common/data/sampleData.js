@@ -7,10 +7,6 @@ const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR
 const loadedAt = Date.now()
 
-function ago(milliseconds) {
-  return new Date(loadedAt - milliseconds).toISOString()
-}
-
 function later(milliseconds) {
   return new Date(loadedAt + milliseconds).toISOString()
 }
@@ -33,5 +29,4 @@ export const sample = {
       myVote: null,
     },
   ],
-  helpPosts: [{ id: 23, createdAt: ago(2 * HOUR) }],
 }

@@ -12,13 +12,5 @@
         "83": "Near the bus stop"
       }
     }
-  },
-  "helpPosts": {
-    "23": {
-      "title": "Help needed with the weekly shopping",
-      "description": "A neighbour in entrance B is looking for someone to help on Saturday morning.",
-      "place": "Entrance B",
-      "authorInitial": "B"
-    }
   }
 }

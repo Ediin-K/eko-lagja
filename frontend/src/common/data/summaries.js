@@ -1,9 +1,9 @@
 import { currentUser, request } from '../../api/client'
 import { getSession } from '../../auth/session'
 import { getComplaint, listComplaints } from '../../complaints/complaintsApi'
+import { getHelpPost, listHelpPosts } from '../../help/helpApi'
 import { getNotice, listNoticesFor } from '../../notices/noticesApi'
 import { TYPE_MODULE } from '../notifications/notificationsContext'
-import { sample, sampleTexts } from './sampleData'
 
 export const USES_SAMPLE_DATA = true
 
@@ -22,7 +22,7 @@ export async function getCurrentResident() {
   const user = getSession()?.user
   if (!user) return null
   const name = (user.fullName ?? '').trim()
-  return { id: user.id, firstName: name.split(/\s+/)[0] || null, neighbourhood: null }
+  return { id: user.id, firstName: name.split(/\s+/)[0] || null, neighbourhoodId: user.neighbourhoodId ?? null, neighbourhood: null }
 }
 
 async function listNotifications() {
@@ -88,8 +88,20 @@ export async function getOpenPoll() {
   }
 }
 
-export async function getLatestHelpPost(language) {
-  const post = sample.helpPosts[0]
-  if (!post) return null
-  return { ...post, ...sampleTexts(language).helpPosts[post.id] }
+export async function getLatestHelpPost() {
+  try {
+    const [latest] = await listHelpPosts({ status: 'OPEN', size: 1 })
+    if (!latest) return null
+    const post = await getHelpPost(latest.id)
+    return {
+      id: post.id,
+      title: post.title,
+      description: post.description,
+      createdAt: post.publishedAt,
+      place: post.category,
+      authorInitial: post.title.trim().charAt(0).toUpperCase(),
+    }
+  } catch {
+    return null
+  }
 }

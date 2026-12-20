@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { currentUser } from '../api/client'
 import Icon from '../common/icons/Icon'
 import styles from './HomeHero.module.css'
 
@@ -30,16 +31,18 @@ export default function HomeHero({ resident, markerRef }) {
             </span>
           )}
         </div>
-        <Link to="/complaints/new" className={`${styles.report} rise`} style={{ '--delay': 1 }}>
-          <span className={styles.plus}>
-            <Icon name="add" />
-          </span>
-          <span className={styles.reportText}>
-            <strong>{t('report.title')}</strong>
-            <small>{t('report.examples')}</small>
-          </span>
-          <Icon name="chevron_right" className={styles.go} />
-        </Link>
+        {(!currentUser()?.role || currentUser()?.role === 'RESIDENT') && (
+          <Link to="/complaints/new" className={`${styles.report} rise`} style={{ '--delay': 1 }}>
+            <span className={styles.plus}>
+              <Icon name="add" />
+            </span>
+            <span className={styles.reportText}>
+              <strong>{t('report.title')}</strong>
+              <small>{t('report.examples')}</small>
+            </span>
+            <Icon name="chevron_right" className={styles.go} />
+          </Link>
+        )}
       </div>
     </>
   )

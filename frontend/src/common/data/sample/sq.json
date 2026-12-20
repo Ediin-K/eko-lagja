@@ -12,13 +12,5 @@
         "83": "Pranë stacionit të autobusit"
       }
     }
-  },
-  "helpPosts": {
-    "23": {
-      "title": "Kërkohet ndihmë me pazarin e javës",
-      "description": "Një fqinj në hyrjen B kërkon dikë që ta ndihmojë të shtunën në mëngjes.",
-      "place": "Hyrja B",
-      "authorInitial": "B"
-    }
   }
 }

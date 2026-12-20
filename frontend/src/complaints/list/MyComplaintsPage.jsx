@@ -12,6 +12,11 @@ import styles from './MyComplaints.module.css'
 import Pager from './Pager'
 import { useListPosition, usePageOfList } from './useListPosition'
 
+function canReport() {
+  const role = currentUser()?.role
+  return !role || role === 'RESIDENT'
+}
+
 const RECENT = 6 * 24 * 60 * 60 * 1000
 
 function sentWhen(value, language, now = new Date()) {
@@ -66,9 +71,11 @@ function ListEmpty() {
       </span>
       <h2 className={styles.messageTitle}>{t('list.empty.title')}</h2>
       <p className={styles.messageText}>{t('list.empty.body')}</p>
-      <Link to="/complaints/new" className={styles.outline}>
-        {t('list.report')}
-      </Link>
+      {canReport() && (
+        <Link to="/complaints/new" className={styles.outline}>
+          {t('list.report')}
+        </Link>
+      )}
     </div>
   )
 }
@@ -128,10 +135,12 @@ export default function MyComplaintsPage() {
               <span className={styles.leadText}>{t('list.lead')}</span>
             </p>
           </div>
-          <Link to="/complaints/new" className={cx(styles.report, 'rise')} style={{ '--delay': 2 }}>
-            <Icon name="add" />
-            <span>{t('list.report')}</span>
-          </Link>
+          {canReport() && (
+            <Link to="/complaints/new" className={cx(styles.report, 'rise')} style={{ '--delay': 2 }}>
+              <Icon name="add" />
+              <span>{t('list.report')}</span>
+            </Link>
+          )}
         </div>
       </PageBand>
       <div className={cx('wrap', styles.content)}>

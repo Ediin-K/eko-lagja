@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { acceptHelpResponse, closeHelpPost, declineHelpResponse, getHelpPost, respondToHelpPost } from './helpApi'
 import { formatHelpDate, getHelpText, useHelpLanguage } from './helpText'
 import { useHelpData } from './useHelpData'
+import PageBand from '../common/layout/PageBand'
 import styles from './Help.module.css'
 
 export default function HelpPostDetailPage() {
@@ -76,9 +77,14 @@ function HelpPostDetail({ id }) {
   return (
     <section className={styles.page} lang={language} aria-labelledby="help-detail-heading">
       <title>{post?.title ?? t('detail.title')}</title>
-      <header className={styles.heading}>
-        <h1 ref={heading} id="help-detail-heading" tabIndex={-1}>{post?.title ?? t('detail.title')}</h1>
-      </header>
+      <PageBand>
+        <div className={'wrap ' + styles.band}>
+          <div className={styles.bandText}>
+            <h1 ref={heading} id="help-detail-heading" className={styles.title} tabIndex={-1}>{post?.title ?? t('detail.title')}</h1>
+          </div>
+        </div>
+      </PageBand>
+      <div className={'wrap ' + styles.content}>
       <Link to={{ pathname: '/help', search }} className={styles.button + ' ' + styles.back}>{t('actions.back')}</Link>
       {loading && <p className={styles.feedback} role="status">{t('detail.loading')}</p>}
       {(error || actionError) && (
@@ -208,6 +214,7 @@ function HelpPostDetail({ id }) {
           )}
         </div>
       )}
+      </div>
     </section>
   )
 }

@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { publishHelpPost } from './helpApi'
 import { HELP_TYPES } from './helpOptions'
 import { getHelpText, useHelpLanguage } from './helpText'
+import PageBand from '../common/layout/PageBand'
 import styles from './Help.module.css'
 
 const TEXT_FIELDS = ['category', 'title', 'description']
@@ -87,9 +88,14 @@ export default function HelpPostFormPage() {
   return (
     <section className={styles.page} lang={language} aria-labelledby="help-form-heading">
       <title>{t('form.title')}</title>
-      <header className={styles.heading}>
-        <h1 ref={heading} id="help-form-heading" tabIndex={-1}>{t('form.title')}</h1>
-      </header>
+      <PageBand>
+        <div className={'wrap ' + styles.band}>
+          <div className={styles.bandText}>
+            <h1 ref={heading} id="help-form-heading" className={styles.title} tabIndex={-1}>{t('form.title')}</h1>
+          </div>
+        </div>
+      </PageBand>
+      <div className={'wrap ' + styles.content}>
       <form className={styles.form} onSubmit={submit} onChange={clearFieldError} noValidate aria-busy={busy}>
         <div className={styles.formFields}>
           <div className={styles.field}>
@@ -123,6 +129,7 @@ export default function HelpPostFormPage() {
           <Link to={{ pathname: '/help', search: params.toString() }} className={styles.button}>{t('actions.cancel')}</Link>
         </div>
       </form>
+      </div>
     </section>
   )
 }

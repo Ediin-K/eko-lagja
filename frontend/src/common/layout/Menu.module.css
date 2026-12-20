@@ -7,7 +7,7 @@
   bottom: 0;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--count, 5), minmax(0, 1fr));
   padding-top: 6px;
   padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
   padding-inline: max(0px, calc((100% - 640px) / 2));
@@ -19,7 +19,7 @@
   position: absolute;
   top: 10px;
   left: max(0px, calc((100% - 640px) / 2));
-  width: min(20%, 128px);
+  width: min(calc(100% / var(--count, 5)), calc(640px / var(--count, 5)));
   height: 30px;
   pointer-events: none;
   transform: translateX(calc(var(--index, 0) * 100%));
