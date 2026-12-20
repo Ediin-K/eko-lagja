@@ -20,7 +20,6 @@ import com.ekolagja.eko_lagja.polls.application.port.out.CurrentUser;
 import com.ekolagja.eko_lagja.polls.application.port.out.Polls;
 import com.ekolagja.eko_lagja.polls.application.port.out.ResidentDirectory;
 import com.ekolagja.eko_lagja.polls.domain.Poll;
-import com.ekolagja.eko_lagja.polls.domain.PollOption;
 import com.ekolagja.eko_lagja.polls.domain.Vote;
 import com.ekolagja.eko_lagja.shared.events.PollOpened;
 
@@ -62,20 +61,13 @@ public class PollsService implements CreatePollUseCase, CastVoteUseCase, GetPoll
         if (!currentUser.isOfficial()) {
             throw new NotAllowedException();
         }
-        if (options == null) {
-            throw new IllegalArgumentException("Poll must have at least two options.");
-        }
-        List<PollOption> pollOptions = options.stream()
-                .map(PollOption::new)
-                .toList();
-
-        Poll poll = new Poll(
+        Poll poll = Poll.create(
                 question,
                 description,
                 startDate,
                 endDate,
                 anonymous,
-                pollOptions
+                options
         );
 
         Poll saved = polls.save(poll);
@@ -116,7 +108,7 @@ public class PollsService implements CreatePollUseCase, CastVoteUseCase, GetPoll
 
         Vote vote;
         try {
-            vote = poll.castVote(optionId, residentId, LocalDateTime.now());
+            vote = poll.castVote(residentId, optionId, LocalDateTime.now());
         } catch (IllegalStateException exception) {
             if (!poll.isOpen(LocalDateTime.now())) {
                 throw new PollConflictException("POLL_CLOSED");
@@ -137,7 +129,7 @@ public class PollsService implements CreatePollUseCase, CastVoteUseCase, GetPoll
                 .orElseThrow(() ->
                         new PollNotFoundException());
 
-        if (LocalDateTime.now().isBefore(poll.getEndDate())) {
+        if (!poll.isClosed(LocalDateTime.now())) {
             throw new PollConflictException("RESULTS_NOT_AVAILABLE");
         }
 

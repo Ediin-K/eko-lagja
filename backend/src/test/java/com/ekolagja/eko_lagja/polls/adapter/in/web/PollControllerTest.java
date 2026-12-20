@@ -54,7 +54,7 @@ class PollControllerTest {
         Poll poll = new Poll("Choose a park", "Community poll", LocalDateTime.now().minusDays(3),
                 LocalDateTime.now().minusDays(1), true,
                 List.of(new PollOption("Park A"), new PollOption("Park B")));
-        poll.castVote(poll.getOptions().get(0).getId(), "resident-private-id", LocalDateTime.now().minusDays(2));
+        poll.castVote("resident-private-id", poll.getOptions().get(0).getId(), LocalDateTime.now().minusDays(2));
         return polls.save(poll);
     }
 
