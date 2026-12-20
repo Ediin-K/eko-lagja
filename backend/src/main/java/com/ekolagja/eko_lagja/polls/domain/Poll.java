@@ -3,7 +3,9 @@ package com.ekolagja.eko_lagja.polls.domain;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public class Poll {
@@ -55,6 +57,23 @@ public class Poll {
         this.votes = new ArrayList<>();
     }
 
+    public static Poll create(
+            String question,
+            String description,
+            LocalDateTime startDate,
+            LocalDateTime endDate,
+            boolean anonymous,
+            List<String> optionTexts
+    ) {
+        if (optionTexts == null) {
+            throw new IllegalArgumentException("Poll must have at least two options.");
+        }
+        List<PollOption> options = optionTexts.stream()
+                .map(PollOption::new)
+                .toList();
+        return new Poll(question, description, startDate, endDate, anonymous, options);
+    }
+
     // Konstruktor për rikthimin e sondazhit nga databaza
     public Poll(
             UUID id,
@@ -99,7 +118,7 @@ public class Poll {
         this.votes = new ArrayList<>(votes);
     }
 
-    public Vote castVote(UUID optionId, String residentId, LocalDateTime now) {
+    public Vote castVote(String residentId, UUID optionId, LocalDateTime now) {
 
         if (residentId == null || residentId.isBlank()) {
             throw new IllegalArgumentException("Resident ID cannot be empty.");
@@ -139,6 +158,21 @@ public class Poll {
 
     public boolean isOpen(LocalDateTime now) {
         return !now.isBefore(startDate) && now.isBefore(endDate);
+    }
+
+    public boolean isClosed(LocalDateTime now) {
+        return !now.isBefore(endDate);
+    }
+
+    public Map<PollOption, Integer> getResults(LocalDateTime now) {
+        if (now == null || !isClosed(now)) {
+            throw new IllegalStateException("Poll results are not available yet.");
+        }
+        Map<PollOption, Integer> results = new LinkedHashMap<>();
+        for (PollOption option : options) {
+            results.put(option, getVoteCountForOption(option.getId()));
+        }
+        return Collections.unmodifiableMap(results);
     }
 
     public int getVoteCountForOption(UUID optionId) {

@@ -4,8 +4,12 @@ package com.ekolagja.eko_lagja.polls;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 import com.ekolagja.eko_lagja.polls.domain.Poll;
@@ -53,10 +57,10 @@ class PollTest {
 
         String residentId = "resident-123";
 
-        poll.castVote(option1.getId(), residentId, LocalDateTime.now());
+        poll.castVote(residentId, option1.getId(), LocalDateTime.now());
 
         assertThrows(IllegalStateException.class, () ->
-                poll.castVote(option2.getId(), residentId, LocalDateTime.now())
+                poll.castVote(residentId, option2.getId(), LocalDateTime.now())
         );
     }
 
@@ -78,8 +82,8 @@ class PollTest {
 
         assertThrows(IllegalStateException.class, () ->
                 pollNotStarted.castVote(
-                        option1.getId(),
                         "resident-123",
+                        option1.getId(),
                         now
                 )
         );
@@ -95,8 +99,8 @@ class PollTest {
 
         assertThrows(IllegalStateException.class, () ->
                 pollEnded.castVote(
-                        option1.getId(),
                         "resident-456",
+                        option1.getId(),
                         now
                 )
         );
@@ -123,10 +127,77 @@ class PollTest {
 
         assertThrows(IllegalArgumentException.class, () ->
                 poll.castVote(
-                        foreignOption.getId(),
                         "resident-123",
+                        foreignOption.getId(),
                         LocalDateTime.now()
                 )
         );
+    }
+
+    @Test
+    void createBuildsPollWithOptionsAndNoVotes() {
+        LocalDateTime start = LocalDateTime.now();
+
+        Poll poll = Poll.create("A jeni dakord?", null, start, start.plusDays(1), false, List.of("Po", "Jo"));
+
+        assertEquals(2, poll.getOptions().size());
+        assertEquals("Po", poll.getOptions().get(0).getText());
+        assertTrue(poll.getVotes().isEmpty());
+    }
+
+    @Test
+    void createRejectsFewerThanTwoOptionsOrBlankOptionOrBadDates() {
+        LocalDateTime start = LocalDateTime.now();
+
+        assertThrows(IllegalArgumentException.class, () ->
+                Poll.create("Pyetje", null, start, start.plusDays(1), false, List.of("Po")));
+        assertThrows(IllegalArgumentException.class, () ->
+                Poll.create("Pyetje", null, start, start.plusDays(1), false, List.of("Po", " ")));
+        assertThrows(IllegalArgumentException.class, () ->
+                Poll.create("Pyetje", null, start, start.plusDays(1), false, null));
+        assertThrows(IllegalArgumentException.class, () ->
+                Poll.create("Pyetje", null, start, start, false, List.of("Po", "Jo")));
+    }
+
+    @Test
+    void isClosedOnlyFromEndDate() {
+        LocalDateTime start = LocalDateTime.now();
+        LocalDateTime end = start.plusDays(1);
+        Poll poll = Poll.create("Pyetje", null, start, end, false, List.of("Po", "Jo"));
+
+        assertFalse(poll.isClosed(start));
+        assertFalse(poll.isClosed(end.minusSeconds(1)));
+        assertTrue(poll.isClosed(end));
+        assertTrue(poll.isClosed(end.plusDays(1)));
+    }
+
+    @Test
+    void getResultsCountsVotesPerOptionAfterClose() {
+        LocalDateTime start = LocalDateTime.now().minusDays(2);
+        LocalDateTime end = start.plusDays(1);
+        Poll poll = Poll.create("Pyetje", null, start, end, false, List.of("Po", "Jo", "Ndoshta"));
+        PollOption yes = poll.getOptions().get(0);
+        PollOption no = poll.getOptions().get(1);
+        PollOption maybe = poll.getOptions().get(2);
+        poll.castVote("resident-1", yes.getId(), start.plusHours(1));
+        poll.castVote("resident-2", yes.getId(), start.plusHours(2));
+        poll.castVote("resident-3", no.getId(), start.plusHours(3));
+
+        Map<PollOption, Integer> results = poll.getResults(end);
+
+        assertEquals(3, results.size());
+        assertEquals(2, results.get(yes));
+        assertEquals(1, results.get(no));
+        assertEquals(0, results.get(maybe));
+        assertEquals(3, poll.getVotes().size());
+    }
+
+    @Test
+    void getResultsRejectedBeforeClose() {
+        LocalDateTime start = LocalDateTime.now();
+        LocalDateTime end = start.plusDays(1);
+        Poll poll = Poll.create("Pyetje", null, start, end, false, List.of("Po", "Jo"));
+
+        assertThrows(IllegalStateException.class, () -> poll.getResults(end.minusSeconds(1)));
     }
 }
